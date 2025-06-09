@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@theme {
+    /* — Fonts — */
+    --font-sans: "Inter", "IranSans", ui-sans-serif, system-ui, sans-serif;
+
+    /* — Brand colours — */
+    --color-main-green:  #006a71;   /* bg-main-green  | text-main-green  | … */
+    --color-side-green:  #11aba9;   /* bg-side-green  | text-side-green  | … */
+    --color-main-yellow: #ffde60;   /* bg-main-yellow | text-main-yellow | … */
+}
+
+.ant-tabs-nav-list       { width: 100% !important; }
+.ant-tabs-tab            { flex: 1 1 50% !important; justify-content: center; }
+
+html[dir="rtl"] .ant-btn                  { direction: rtl; }
+html[dir="rtl"] .ant-input-affix-wrapper  { direction: rtl; }
