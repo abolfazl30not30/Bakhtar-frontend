@@ -26,7 +26,7 @@ declare module "next-auth/jwt" {
 /* ─── NextAuth options ──────────────────────────────────── */
 const authOptions: NextAuthOptions = {
     pages: {
-        signIn: "/fa/auth", // or "/en/auth"
+        signIn: "/fa", // or "/en/auth"
     },
     providers: [
         Credentials({

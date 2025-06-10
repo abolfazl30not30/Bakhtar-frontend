@@ -1,16 +1,28 @@
+
 {
   "auth": {
-    "title":      "Sign-in",
-    "tabEmail":   "Log-in with Email",
-    "tabPhone":   "Log-in with Phone",
-    "email":      "Email",
-    "phone":      "Phone number",
-    "captcha": "captcha",
-    "otp":        "OTP code",
-    "sendEmail":  "Send code by email",
-    "sendSms":    "Send code by SMS",
-    "login":      "Log in",
-    "noAccount":  "Don’t have an account?",
-    "register":   "Register here"
+    "title": "Sign-in",
+    "tabEmail": "Log-in with Email",
+    "tabPhone": "Log-in with Phone",
+    "email": "Email",
+    "phone": "Phone number",
+    "captcha": "Captcha",
+    "refresh": "Refresh",
+    "otp": "OTP code",
+    "sendEmail": "Send code by email",
+    "sendSms": "Send code by SMS",
+    "login": "Log in",
+    "noAccount": "Don’t have an account?",
+    "register": "Register here",
+    "sendEmailDone": "OTP code sent via email",
+    "sendSmsDone": "OTP code sent via SMS",
+    "errorEmailRequired": "Please enter your email",
+    "errorEmailInvalid": "Invalid email format",
+    "errorPhoneRequired": "Please enter your phone number",
+    "errorPhoneInvalid": "Invalid phone number format",
+    "errorCaptchaRequired": "Captcha is required",
+    "errorCaptchaInvalid": "Invalid captcha",
+    "errorOtpRequired": "OTP code is required",
+    "errorOtpInvalid": "Invalid OTP code"
   }
 }

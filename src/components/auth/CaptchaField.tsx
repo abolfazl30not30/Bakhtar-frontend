@@ -38,7 +38,15 @@ export default function CaptchaField<
         <div>
             <label className="block mb-1 text-sm font-semibold">{t('captcha')}</label>
             <Row gutter={8} align="middle">
-                <Col flex="120px">
+                <Col flex="auto">
+                    <Input
+                        {...field}
+                        size="large"
+                        dir="ltr"
+                        placeholder={t('captcha')}
+                    />
+                </Col>
+                <Col className="mt-2" flex="120px">
                     {loading ? (
                         <Spin />
                     ) : imgSrc ? (
@@ -53,14 +61,6 @@ export default function CaptchaField<
                             />
                         </Tooltip>
                     ) : null}
-                </Col>
-                <Col flex="auto">
-                    <Input
-                        {...field}
-                        size="large"
-                        dir="ltr"
-                        placeholder={t('captcha')}
-                    />
                 </Col>
                 <Col>
                     <Button

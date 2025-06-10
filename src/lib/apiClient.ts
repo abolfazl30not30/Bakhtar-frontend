@@ -19,12 +19,11 @@ apiClient.interceptors.response.use(
     (res) => res,
     async (error) => {
         const { status, data } = error.response ?? {};
-        const msg =
-            data?.message || data?.title || error.message || "Something went wrong";
+        const msg = data?.detail || data?.title || error.message || "Something went wrong";
 
         if (status === 401 || status === 403) {
             toastError("Session expired – please sign-in again");
-            await signOut({ callbackUrl: "/sign-in" });
+            await signOut({ callbackUrl: "/fa" });
         } else {
             toastError(msg);
         }
