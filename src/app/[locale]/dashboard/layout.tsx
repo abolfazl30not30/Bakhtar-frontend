@@ -1,5 +1,5 @@
 "use client";
-
+import Image from 'next/image';
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { Menu } from "antd";
@@ -67,7 +67,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <aside className="w-64 p-4 flex-shrink-0">
                 <div className="shadow-lg p-4 rounded-xl bg-side-green">
                     <div className="bg-white rounded-xl mb-6 text-center">
-                        <img src="/bakhtarLogo.png" alt="Bakhtar" className="mx-auto h-20" />
+                        <Image fill src="/bakhtarLogo.png" alt="Bakhtar" className="mx-auto h-20" />
                     </div>
 
                     <Menu
