@@ -67,7 +67,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <aside className="w-64 p-4 flex-shrink-0">
                 <div className="shadow-lg p-4 rounded-xl bg-side-green">
                     <div className="bg-white rounded-xl mb-6 text-center">
-                        <Image fill src="/bakhtarLogo.png" alt="Bakhtar" className="mx-auto h-20" />
+                        <Image width={150} height={70} src="/bakhtarLogo.png" alt="Bakhtar" className="mx-auto h-20" />
                     </div>
 
                     <Menu
