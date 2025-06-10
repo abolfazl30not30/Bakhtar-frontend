@@ -1,44 +1,50 @@
 // src/components/auth/CaptchaField.tsx
-"use client";
+'use client';
 
-import React from "react";
-import Image from "next/image";
-import { Input, Button, Row, Col, Spin, Tooltip } from "antd";
-import { FaSyncAlt } from "react-icons/fa";
-import { ControllerRenderProps } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import React from 'react';
+import { Row, Col, Input, Button, Spin, Tooltip } from 'antd';
+import { FaSyncAlt } from 'react-icons/fa';
+import { ControllerRenderProps, FieldValues, Path } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
-interface CaptchaFieldProps {
-    field: ControllerRenderProps;
+export interface CaptchaFieldProps<TFieldValues extends FieldValues> {
+    /** the RHF field controller passed in from <Controller> */
+    field: ControllerRenderProps<TFieldValues, Path<TFieldValues>>;
+    /** any validation error message */
     error?: string;
+    /** object-URL or URL string for the captcha image */
     imgSrc?: string;
-    loading: boolean;
+    /** true while fetching key or blob */
+    loading?: boolean;
+    /** call to refetch key + image */
     onRefresh: () => void;
+    /** current locale, for any RTL/LTR tweaking if needed */
+    locale?: 'fa' | 'en';
 }
 
-export default function CaptchaField({
-                                         field,
-                                         error,
-                                         imgSrc,
-                                         loading,
-                                         onRefresh,
-                                     }: CaptchaFieldProps) {
-    const t = useTranslations("auth");
+export default function CaptchaField<
+    TFieldValues extends FieldValues = FieldValues
+    >({
+          field,
+          error,
+          imgSrc,
+          loading,
+          onRefresh,
+      }: CaptchaFieldProps<TFieldValues>) {
+    const t = useTranslations('auth');
 
     return (
         <div>
             <label className="block mb-1 text-sm font-semibold">{t('captcha')}</label>
             <Row gutter={8} align="middle">
-                <Col flex="auto">
-                    <Input {...field} size="large" dir="ltr" />
-                </Col>
                 <Col flex="120px">
                     {loading ? (
                         <Spin />
-                    ) : (
-                        <Tooltip title={t('refresh')}>
+                    ) : imgSrc ? (
+                        <Tooltip title={t('refresh')} placement="top">
                             <Image
-                                src={imgSrc || "/placeholder.png"}
+                                src={imgSrc}
                                 alt="captcha"
                                 width={120}
                                 height={40}
@@ -46,15 +52,25 @@ export default function CaptchaField({
                                 onClick={onRefresh}
                             />
                         </Tooltip>
-                    )}
+                    ) : null}
+                </Col>
+                <Col flex="auto">
+                    <Input
+                        {...field}
+                        size="large"
+                        dir="ltr"
+                        placeholder={t('captcha')}
+                    />
                 </Col>
                 <Col>
-                    <Button icon={<FaSyncAlt />} onClick={onRefresh} disabled={loading} />
+                    <Button
+                        icon={<FaSyncAlt />}
+                        onClick={onRefresh}
+                        disabled={loading}
+                    />
                 </Col>
             </Row>
-            {error && (
-                <p className="text-red-500 text-xs mt-1">{error}</p>
-            )}
+            {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
         </div>
     );
 }

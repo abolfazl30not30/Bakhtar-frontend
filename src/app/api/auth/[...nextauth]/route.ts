@@ -1,40 +1,77 @@
-// for app router: src/app/api/auth/[...nextauth]/route.ts
-import NextAuth, { CredentialsSignin } from "next-auth";
+// src/app/api/auth/[...nextauth]/route.ts
+import NextAuth, {
+    DefaultSession,
+    DefaultUser,
+    NextAuthOptions,
+} from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { login } from "@/api/auth/authService";
+import {LoginPayload} from "@/types/types";
 
-const handler = NextAuth({
-    pages: { signIn: "/fa/auth" },   // or /en/auth etc.
+/* ─── Module augmentation ───────────────────────────────── */
+declare module "next-auth" {
+    interface Session extends DefaultSession {
+        accessToken: string;
+    }
+    interface User extends DefaultUser {
+        accessToken: string;
+    }
+}
+declare module "next-auth/jwt" {
+    interface JWT {
+        accessToken?: string;
+    }
+}
+
+/* ─── NextAuth options ──────────────────────────────────── */
+const authOptions: NextAuthOptions = {
+    pages: {
+        signIn: "/fa/auth", // or "/en/auth"
+    },
     providers: [
         Credentials({
             id: "credentials",
             name: "OTP",
             credentials: {
-                phonenumber: { label: "phonenumber", type: "text" },
-                email:       { label: "email",       type: "text" },
-                otp:         { label: "otp",         type: "text" },
-                accessToken: { label: "token",       type: "hidden" },
+                phonenumber: { label: "Phone", type: "text" },
+                email:       { label: "Email", type: "text" },
+                otp:         { label: "OTP",   type: "text" },
+                accessToken: { label: "Token", type: "hidden" },
             },
-            async authorize(creds, req) {
-                /* If token already pre-fetched (useOtpLogin) we skip network */
-                if (creds?.accessToken) {
-                    return { id: creds.phonenumber ?? creds.email!, accessToken: creds.accessToken };
+            async authorize(credentials) {
+                if (!credentials) return null;
+                const { phonenumber, email, otp, accessToken } = credentials;
+                const id = phonenumber ?? email;
+                if (!id || !otp) return null;
+
+                // If token already provided by the client, skip API call
+                if (accessToken) {
+                    return { id, accessToken };
                 }
-                /* Fallback: call login right here */
-                const res = await login(creds as LoginPayload);
-                return { id: creds?.phonenumber ?? creds?.email!, accessToken: res.access_token };
+
+                // Otherwise call login endpoint
+                const res = await login({ phonenumber, email, otp } as LoginPayload);
+                return { id, accessToken: res.access_token };
             },
         }),
     ],
+
     callbacks: {
         async jwt({ token, user }) {
-            if (user?.accessToken) token.accessToken = user.accessToken;
+            // user is type-augmented to include accessToken
+            if (user) {
+                token.accessToken = user.accessToken;
+            }
             return token;
         },
         async session({ session, token }) {
-            session.accessToken = token.accessToken as string;
+            // session is type-augmented to include accessToken
+            session.accessToken = token.accessToken!;
             return session;
         },
     },
-});
+};
+
+/* ─── Export only the route handlers ───────────────────── */
+const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST };

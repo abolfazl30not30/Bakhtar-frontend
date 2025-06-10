@@ -9,6 +9,7 @@ import {
 } from "@/api/auth/authService";
 import { signIn } from "next-auth/react";
 import {CaptchaKey, LoginPayload, LoginResponse, SendCodePayload} from "@/types/types";
+import React from "react";
 
 export function useCaptcha() {
     return useQuery<CaptchaKey, Error>({
@@ -19,16 +20,25 @@ export function useCaptcha() {
 }
 
 export function useCaptchaImage(captchaKey: string | undefined) {
-    return useQuery({
-        queryKey: ["captchaImg", captchaKey],
+    const queryResult = useQuery<string, Error>({
+        queryKey: ['captchaImg', captchaKey],
         enabled: !!captchaKey,
         queryFn: async () => {
-            const blob  = await getCaptchaBlob(captchaKey!);
-            return URL.createObjectURL(blob);          // string src for <img>
+            const blob = await getCaptchaBlob(captchaKey!);
+
+            return URL.createObjectURL(blob);
         },
-        // revoke the object-URL when cache entry is garbage-collected
-        onSuccess: (url) => () => URL.revokeObjectURL(url),
     });
+
+    React.useEffect(() => {
+        return () => {
+            if (queryResult.data) {
+                URL.revokeObjectURL(queryResult.data);
+            }
+        };
+    }, [queryResult.data]);
+
+    return queryResult;
 }
 
 export function useSendMobileCode() {
