@@ -60,7 +60,7 @@ export default function AuthPage() {
             .required(t('errorCaptchaRequired')),
         otp: yup
             .string()
-            .length(6, t('errorOtpInvalid'))
+            .length(5, t('errorOtpInvalid'))
             .required(t('errorOtpRequired')),
     });
 
@@ -76,7 +76,7 @@ export default function AuthPage() {
             .required(t('errorCaptchaRequired')),
         otpPhone: yup
             .string()
-            .length(6, t('errorOtpInvalid'))
+            .length(5, t('errorOtpInvalid'))
             .required(t('errorOtpRequired')),
     });
 
@@ -162,13 +162,13 @@ export default function AuthPage() {
     const onEmailLogin = handleEmailSubmit((d) =>
         otpLogin.mutate(
             { email: d.email, otp: d.otp },
-            { onSuccess: () => router.push(`/${locale}/dashboard`) }
+            { onSuccess: () => router.push(`${locale}/dashboard`) }
         )
     );
     const onPhoneLogin = handlePhoneSubmit((d) =>
         otpLogin.mutate(
             { phonenumber: d.phone, otp: d.otpPhone },
-            { onSuccess: () => router.push(`/${locale}/dashboard`) }
+            { onSuccess: () => router.push(`${locale}/dashboard`) }
         )
     );
 
