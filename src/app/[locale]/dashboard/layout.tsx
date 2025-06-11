@@ -83,11 +83,10 @@ export default function DashboardLayout({children}: {children: React.ReactNode})
 
     return (
         <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen flex bg-gray-50">
-            {/* ---------- ثابت: سایدبار دسکتاپ ---------- */}
             <aside className="hidden lg:block w-64 p-4 flex-shrink-0">
                 <div className="shadow-lg p-4 rounded-xl bg-side-green">
-                    <div className="bg-white rounded-xl mb-6 text-center">
-                        <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70}/>
+                    <div className="flex justify-center bg-white rounded-xl m-4 mb-6 text-center">
+                        <Image src="/bakhtarLogo.png" alt="Bakhtar" width={130} height={70}/>
                     </div>
                     <Menu
                         mode="inline"
@@ -98,15 +97,8 @@ export default function DashboardLayout({children}: {children: React.ReactNode})
                 </div>
             </aside>
 
-            {/* ---------- موبایل: دکمه + دراور ---------- */}
             {showDrawerBtn && (
                 <>
-                    <Button
-                        type="text"
-                        icon={<MenuOutlined className="!text-xl" />}
-                        className="mt-8 fixed top-4 start-4 z-50 lg:hidden"
-                        onClick={toggleDrawer}
-                    />
                     <Drawer
                         placement={isRtl ? "right" : "left"}
                         open={open}
@@ -115,8 +107,8 @@ export default function DashboardLayout({children}: {children: React.ReactNode})
                         bodyStyle={{padding: 0}}
                         className="!bg-side-green"
                     >
-                        <div className="bg-side-green h-full">
-                            <div className="bg-white rounded-xl m-4 mb-6 text-center">
+                        <div className="p-2 bg-side-green h-full">
+                            <div className="flex justify-center bg-white rounded-xl m-4 mb-6 text-center">
                                 <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70}/>
                             </div>
                             <Menu
@@ -132,13 +124,24 @@ export default function DashboardLayout({children}: {children: React.ReactNode})
             )}
 
             {/* ---------- Main ---------- */}
-            <div className={clsx("flex-1 p-8", isRtl ? "text-right" : "text-left")}>
+            <div className={clsx("flex-1 p-3 md:p-8", isRtl ? "text-right" : "text-left")}>
+                {
+                    showDrawerBtn && (
+                        <div className="mb-5">
+                            <Button
+                                type="text"
+                                icon={<MenuOutlined className="!text-xl" />}
+                                className="lg:hidden"
+                                onClick={toggleDrawer}
+                            />
+                        </div>
+                    )
+                }
                 {/* header */}
-                <div className="flex items-center justify-between mb-6">
-                    <div className="w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium">
+                <div className="flex gap-4 flex-col-reverse flex-col  md:flex-row items-center justify-between mb-6">
+                    <div className="w-full md:w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium">
                         {STEPS.find(s => s.key === currentSlug)?.label}
                     </div>
-
                     <div className="flex items-center gap-2">
                         {/* language picker */}
                         <Select
@@ -163,12 +166,12 @@ export default function DashboardLayout({children}: {children: React.ReactNode})
                         </Button>
                     </div>
                 </div>
-
                 {/* page body */}
                 <div className="bg-white rounded-lg shadow p-6 min-h-[60vh]">
                     {children}
                 </div>
             </div>
+
         </div>
     );
 }

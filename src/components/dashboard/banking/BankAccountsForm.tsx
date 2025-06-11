@@ -7,15 +7,14 @@ import {
     Checkbox,
     Button,
     Table,
-    Typography,
     Divider,
     Space,
-    message,
 } from "antd";
 import { FaPen, FaTrashCan } from "react-icons/fa6";
 import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import { toastSuccess } from "@/lib/toast";
 
 /* ---------- types & validation ---------- */
 export interface BankAccount {
@@ -28,6 +27,7 @@ export interface BankAccount {
     comments?: string;
     is_primary_account: boolean;
 }
+const getStatus = (err?: any) => (err ? "error" : "");
 
 const schema = yup.object({
     bank_name: yup.string().required("نام بانک الزامی است"),
@@ -36,14 +36,8 @@ const schema = yup.object({
         .string()
         .matches(/^\d+$/, "فقط عدد مجاز است")
         .required("شماره حساب الزامی است"),
-    iban_number: yup
-        .string()
-        .length(24, "شبا باید ۲۴ رقم باشد")
-        .required("شماره شبا الزامی است"),
-    card_number: yup
-        .string()
-        .length(16, "کارت باید ۱۶ رقم باشد")
-        .required("شماره کارت الزامی است"),
+    iban_number: yup.string().required("شماره شبا الزامی است"),
+    card_number: yup.string().required("شماره کارت الزامی است"),
     comments: yup.string().max(500),
     is_primary_account: yup.boolean(),
 });
@@ -53,7 +47,6 @@ export default function BankAccountsForm() {
     const [accounts, setAccounts] = useState<BankAccount[]>([]);
     const [editingId, setEditingId] = useState<number | null>(null);
 
-    /* react-hook-form */
     const {
         handleSubmit,
         control,
@@ -73,22 +66,19 @@ export default function BankAccountsForm() {
         },
     });
 
-    /* ---------- helpers ---------- */
     const onSubmit = (data: Omit<BankAccount, "id">) => {
         if (editingId) {
-            // ویرایش
             setAccounts((prev) =>
                 prev.map((acc) =>
                     acc.id === editingId ? { ...acc, ...data } : acc
                 )
             );
-            message.success("حساب ویرایش شد");
+            toastSuccess("حساب ویرایش شد");
             setEditingId(null);
         } else {
-            // افزودن
             const newAcc: BankAccount = { id: Date.now(), ...data };
             setAccounts((prev) => [...prev, newAcc]);
-            message.success("حساب ذخیره شد");
+            toastSuccess("حساب ذخیره شد");
         }
         reset();
     };
@@ -102,16 +92,15 @@ export default function BankAccountsForm() {
 
     const deleteAccount = (id: number) => {
         setAccounts((prev) => prev.filter((acc) => acc.id !== id));
-        message.success("حساب حذف شد");
+        toastSuccess("حساب حذف شد");
     };
 
-    /* ---------- columns for AntD Table ---------- */
     const columns = [
         { title: "نام بانک", dataIndex: "bank_name" },
         { title: "شعبه", dataIndex: "branch" },
         { title: "شماره حساب", dataIndex: "account_number" },
-        { title: "شبا", dataIndex: "iban_number" },
-        { title: "کارت", dataIndex: "card_number" },
+        { title: "شماره شبا", dataIndex: "iban_number" },
+        { title: "شماره کارت", dataIndex: "card_number" },
         {
             title: "حساب اصلی",
             dataIndex: "is_primary_account",
@@ -138,131 +127,152 @@ export default function BankAccountsForm() {
         },
     ];
 
-    /* ---------- JSX ---------- */
     return (
-        <div dir="rtl" className="bg-white p-6 rounded-lg shadow w-full">
-            <Typography.Title level={4} className="!text-right">
-                حساب‌های بانکی
-            </Typography.Title>
-
-            {/* form */}
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* bank_name */}
-                    <Controller
-                        name="bank_name"
-                        control={control}
-                        render={({ field }) => (
-                            <Input
-                                {...field}
-                                placeholder="نام بانک"
-                                status={errors.bank_name ? "error" : ""}
+        <>
+            <div dir="rtl" className="w-full">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                    <div className="text-[0.9rem] text-right grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {/* نام بانک */}
+                        <div>
+                            <label className="block mb-1">نام بانک</label>
+                            <Controller
+                                name="bank_name"
+                                control={control}
+                                render={({ field }) => (
+                                    <Input {...field} status={getStatus(errors.bank_name)} />
+                                )}
                             />
-                        )}
-                    />
+                            {errors.bank_name && (
+                                <span className="text-xs text-red-500">{errors.bank_name.message}</span>
+                            )}
+                        </div>
 
-                    {/* branch */}
-                    <Controller
-                        name="branch"
-                        control={control}
-                        render={({ field }) => (
-                            <Input
-                                {...field}
-                                placeholder="شعبه"
-                                status={errors.branch ? "error" : ""}
+                        {/* شعبه */}
+                        <div>
+                            <label className="block mb-1">شعبه</label>
+                            <Controller
+                                name="branch"
+                                control={control}
+                                render={({ field }) => (
+                                    <Input {...field} status={getStatus(errors.branch)} />
+                                )}
                             />
-                        )}
-                    />
+                            {errors.branch && (
+                                <span className="text-xs text-red-500">{errors.branch.message}</span>
+                            )}
+                        </div>
 
-                    {/* account_number */}
-                    <Controller
-                        name="account_number"
-                        control={control}
-                        render={({ field }) => (
-                            <Input
-                                {...field}
-                                placeholder="شماره حساب"
-                                status={errors.account_number ? "error" : ""}
+                        {/* شماره حساب */}
+                        <div>
+                            <label className="block mb-1">شماره حساب</label>
+                            <Controller
+                                name="account_number"
+                                control={control}
+                                render={({ field }) => (
+                                    <Input {...field} status={getStatus(errors.account_number)} />
+                                )}
                             />
-                        )}
-                    />
+                            {errors.account_number && (
+                                <span className="text-xs text-red-500">
+                {errors.account_number.message}
+              </span>
+                            )}
+                        </div>
 
-                    {/* iban_number */}
-                    <Controller
-                        name="iban_number"
-                        control={control}
-                        render={({ field }) => (
-                            <Input
-                                {...field}
-                                placeholder="شماره شبا"
-                                status={errors.iban_number ? "error" : ""}
+                        {/* شماره شبا */}
+                        <div>
+                            <label className="block mb-1">شماره شبا</label>
+                            <Controller
+                                name="iban_number"
+                                control={control}
+                                render={({ field }) => (
+                                    <Input {...field} status={getStatus(errors.iban_number)} />
+                                )}
                             />
-                        )}
-                    />
+                            {errors.iban_number && (
+                                <span className="text-xs text-red-500">{errors.iban_number.message}</span>
+                            )}
+                        </div>
 
-                    {/* card_number */}
-                    <Controller
-                        name="card_number"
-                        control={control}
-                        render={({ field }) => (
-                            <Input
-                                {...field}
-                                placeholder="شماره کارت"
-                                status={errors.card_number ? "error" : ""}
+                        {/* شماره کارت */}
+                        <div>
+                            <label className="block mb-1">شماره کارت</label>
+                            <Controller
+                                name="card_number"
+                                control={control}
+                                render={({ field }) => (
+                                    <Input {...field} status={getStatus(errors.card_number)} />
+                                )}
                             />
-                        )}
-                    />
-                </div>
+                            {errors.card_number && (
+                                <span className="text-xs text-red-500">{errors.card_number.message}</span>
+                            )}
+                        </div>
 
-                {/* comments */}
-                <Controller
-                    name="comments"
-                    control={control}
-                    render={({ field }) => (
-                        <Input.TextArea
-                            {...field}
-                            rows={3}
-                            placeholder="توضیحات"
-                            status={errors.comments ? "error" : ""}
+                        {/* حساب اصلی */}
+                        <div className="flex items-center mt-6">
+                            <Controller
+                                name="is_primary_account"
+                                control={control}
+                                render={({ field: { value, onChange, ...rest } }) => (
+                                    <Checkbox
+                                        checked={value}
+                                        onChange={(e) => onChange(e.target.checked)}
+                                        {...rest}
+                                    >
+                                        حساب اصلی
+                                    </Checkbox>
+                                )}
+                            />
+                        </div>
+                    </div>
+
+                    {/* توضیحات */}
+                    <div className="text-[0.9rem] text-right">
+                        <label className="block mb-1">توضیحات</label>
+                        <Controller
+                            name="comments"
+                            control={control}
+                            render={({ field }) => (
+                                <Input.TextArea
+                                    {...field}
+                                    rows={3}
+                                    status={getStatus(errors.comments)}
+                                />
+                            )}
                         />
-                    )}
-                />
+                        {errors.comments && (
+                            <span className="text-xs text-red-500">{errors.comments.message}</span>
+                        )}
+                    </div>
 
-                {/* is_primary_account */}
-                <Controller
-                    name="is_primary_account"
-                    control={control}
-                    render={({ field }) => (
-                        <Checkbox
-                            {...field}
-                            checked={field.value}
-                            className="font-medium"
+                    {/* دکمه */}
+                    <div className="mt-6 flex justify-end">
+                        <Button
+                            type="primary"
+                            htmlType="submit"
+                            className="!py-3 !px-8 !bg-main-green hover:!bg-side-green"
                         >
-                            حساب اصلی
-                        </Checkbox>
-                    )}
-                />
+                            {editingId ? "ویرایش اطلاعات" : "درج اطلاعات"}
+                        </Button>
+                    </div>
+                </form>
 
-                {/* submit button */}
-                <Button
-                    type="primary"
-                    htmlType="submit"
-                    className="!bg-main-green hover:!bg-side-green"
-                >
-                    {editingId ? "ویرایش اطلاعات" : "ثبت اطلاعات"}
-                </Button>
-            </form>
+                <Divider />
 
-            <Divider />
-
-            {/* table */}
-            <Table
-                rowKey="id"
-                columns={columns}
-                dataSource={accounts}
-                pagination={{ pageSize: 5 }}
-                scroll={{ x: "max-content" }}
-            />
-        </div>
+                <div className="w-full overflow-x-hidden">
+                    <div className="overflow-x-auto">
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={accounts}
+                            pagination={{ pageSize: 5 }}
+                            className="!min-w-[850px]"
+                            scroll={{ x: true }}
+                        />
+                    </div>
+                </div>
+            </div>
+        </>
     );
 }

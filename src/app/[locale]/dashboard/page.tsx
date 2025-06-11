@@ -7,5 +7,5 @@ interface Props {
 
 export default async function DashboardIndexPage({ params }: Props) {
     const {locale} = await params
-    // redirect(`/${locale}/dashboard/initial-info`);
+    redirect(`/${locale}/dashboard/initial-info`);
 }
