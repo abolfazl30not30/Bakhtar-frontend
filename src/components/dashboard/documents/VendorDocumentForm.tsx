@@ -24,7 +24,7 @@ interface DocumentRecord {
     id: number;
     document_title: string;
     filename: string;
-    comments: string;
+    comments?: string;
     document_type_id: number;
 }
 
@@ -99,7 +99,7 @@ export default function VendorDocumentForm() {
 
     const startEdit = (rec: DocumentRecord) => {
         setEditingId(rec.id);
-        const { id, ...editable } = rec;
+        const { ...editable } = rec;
         (Object.entries(editable) as [keyof FormValues, unknown][]).forEach(
             ([k, v]) => setValue(k, v as never)
         );
