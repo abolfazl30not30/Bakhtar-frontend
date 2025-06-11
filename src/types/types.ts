@@ -75,3 +75,13 @@ export interface PaginatedResponse<T> {
 /* ------------------------------------------------------------------
    Feel free to extend these types as the backend contract evolves.
    ------------------------------------------------------------------ */
+export interface BankAccount {
+    id: number;
+    bank_name: string;
+    branch: string;
+    account_number: string;
+    iban_number: string;
+    card_number: string;
+    comments?: string;
+    is_primary_account: boolean;
+}

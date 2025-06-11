@@ -11,10 +11,12 @@ import {
     Space,
 } from "antd";
 import { FaPen, FaTrashCan } from "react-icons/fa6";
-import { Controller, useForm } from "react-hook-form";
+import {Controller, type FieldError, useForm} from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toastSuccess } from "@/lib/toast";
+import type { ColumnsType } from "antd/es/table"
+import {ObjectSchema} from "yup";
 
 /* ---------- types & validation ---------- */
 export interface BankAccount {
@@ -25,11 +27,12 @@ export interface BankAccount {
     iban_number: string;
     card_number: string;
     comments?: string;
-    is_primary_account: boolean;
+    is_primary_account?: boolean;
 }
-const getStatus = (err?: any) => (err ? "error" : "");
 
-const schema = yup.object({
+const getStatus = (err?: FieldError) => (err ? "error" : "");
+
+const schema :ObjectSchema<Omit<BankAccount, "id">>  = yup.object({
     bank_name: yup.string().required("نام بانک الزامی است"),
     branch: yup.string().required("نام شعبه الزامی است"),
     account_number: yup
@@ -85,17 +88,18 @@ export default function BankAccountsForm() {
 
     const startEdit = (record: BankAccount) => {
         setEditingId(record.id);
-        Object.entries(record).forEach(([k, v]) =>
-            k !== "id" && setValue(k as keyof BankAccount, v as never)
-        );
+
+        (Object.entries(record) as [keyof Omit<BankAccount, "id">, unknown][])
+            .forEach(([k, v]) => setValue(k, v as never));
     };
+
 
     const deleteAccount = (id: number) => {
         setAccounts((prev) => prev.filter((acc) => acc.id !== id));
         toastSuccess("حساب حذف شد");
     };
 
-    const columns = [
+    const columns:ColumnsType<BankAccount> = [
         { title: "نام بانک", dataIndex: "bank_name" },
         { title: "شعبه", dataIndex: "branch" },
         { title: "شماره حساب", dataIndex: "account_number" },
@@ -109,7 +113,7 @@ export default function BankAccountsForm() {
         {
             title: "عملیات",
             key: "actions",
-            render: (_: any, record: BankAccount) => (
+            render: (_: unknown, record) => (
                 <Space>
                     <Button
                         type="text"
