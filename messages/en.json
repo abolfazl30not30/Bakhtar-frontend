@@ -1,5 +1,20 @@
 
 {
+  "dashboard": {
+    "save":       "Save",
+    "complete":   "Complete",
+    "steps": {
+      "initialInfo": "Initial info",
+      "activity":    "Business activity",
+      "related":     "Related persons",
+      "brands":      "Brands",
+      "agencies":    "Agencies",
+      "addresses":   "Addresses",
+      "documents":   "Documents",
+      "banking":     "Banking info"
+    }
+  },
+
   "auth": {
     "title": "Sign-in",
     "tabEmail": "Log-in with Email",

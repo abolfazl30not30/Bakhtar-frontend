@@ -398,19 +398,13 @@ export default function AuthPage() {
                                 {
                                     value: 'fa',
                                     label: (
-                                        <span className="flex items-center gap-1">
-                      <CountryFlag countryCode="IR" svg style={{ width: 20 }} />{' '}
-                                            FA
-                    </span>
+                                        <span className="flex items-center gap-1"><CountryFlag countryCode="IR" svg style={{ width: 20 }} />{' '}FA</span>
                                     ),
                                 },
                                 {
                                     value: 'en',
                                     label: (
-                                        <span className="flex items-center gap-1">
-                      <CountryFlag countryCode="GB" svg style={{ width: 20 }} />{' '}
-                                            EN
-                    </span>
+                                        <span className="flex items-center gap-1"><CountryFlag countryCode="GB" svg style={{ width: 20 }} />{' '}EN</span>
                                     ),
                                 },
                             ]}

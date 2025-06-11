@@ -1,5 +1,19 @@
 
 {
+  "dashboard": {
+    "save":       "ذخیره",
+    "complete":   "ثبت نهایی",
+    "steps": {
+      "initialInfo": "اطلاعات اولیه",
+      "activity":    "حوزه فعالیت",
+      "related":     "افراد مرتبط",
+      "brands":      "برندها",
+      "agencies":    "نمایندگی ها",
+      "addresses":   "آدرس ها",
+      "documents":   "مستندات",
+      "banking":     "اطلاعات بانکی"
+    }
+  },
   "auth": {
     "title": "ورود به سامانه",
     "tabEmail": "ورود با ایمیل",

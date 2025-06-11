@@ -25,6 +25,7 @@ declare module "next-auth/jwt" {
 
 /* ─── NextAuth options ──────────────────────────────────── */
 const authOptions: NextAuthOptions = {
+    secret:process.env.NEXTAUTH_SECRET,
     pages: {
         signIn: "/fa", // or "/en/auth"
     },

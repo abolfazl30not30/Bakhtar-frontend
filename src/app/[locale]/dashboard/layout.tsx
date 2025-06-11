@@ -1,8 +1,17 @@
 "use client";
-import Image from 'next/image';
-import Link from "next/link";
-import { useParams, usePathname } from "next/navigation";
-import { Menu } from "antd";
+
+import Image from "next/image";
+import {Link, useRouter, usePathname} from "@/i18n/navigation";
+import {useLocale, useTranslations} from "next-intl";
+import {
+    Menu,
+    Select,
+    Drawer,
+    Button,
+    message
+} from "antd";
+import {MenuOutlined} from "@ant-design/icons";
+import CountryFlag from "react-country-flag";
 import {
     AiOutlineInfoCircle,
     AiOutlineAppstore,
@@ -11,95 +20,151 @@ import {
     AiOutlineHome,
     AiOutlineFileText,
     AiOutlineFileDone,
-    AiOutlineBank,
+    AiOutlineBank
 } from "react-icons/ai";
-import React from "react";
+import clsx from "clsx";
+import React, {useState} from "react";
+import useBreakpoint from "antd/es/grid/hooks/useBreakpoint";
+import {toastSuccess} from "@/lib/toast";
 
-const steps = [
-    { key: "initial-info", label: "اطلاعات اولیه", icon: <AiOutlineInfoCircle fontSize="1.2rem"/> },
-    { key: "activity",     label: "حوزه فعالیت",    icon: <AiOutlineAppstore fontSize="1.2rem"/> },
-    { key: "related",      label: "افراد مرتبط",    icon: <AiOutlineTeam fontSize="1.2rem"/> },
-    { key: "brands",       label: "برندها",        icon: <AiOutlineShopping fontSize="1.2rem"/> },
-    { key: "agencies",     label: "نمایندگی ها",   icon: <AiOutlineHome fontSize="1.2rem"/> },
-    { key: "addresses",    label: "آدرس ها",       icon: <AiOutlineFileText fontSize="1.2rem"/> },
-    { key: "documents",    label: "مستندات",       icon: <AiOutlineFileDone fontSize="1.2rem"/> },
-    { key: "banking",      label: "اطلاعات بانکی",  icon: <AiOutlineBank fontSize="1.2rem"/> },
-];
+/* helper for translations */
+const tx = (ns: string) => useTranslations(ns);
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-    const { locale } = useParams();
-    const path = usePathname();
-    const current = path?.split("/").pop() || "initial-info";
+export default function DashboardLayout({children}: {children: React.ReactNode}) {
+    /* ---------- locale / routing ---------- */
+    const router      = useRouter();
+    const pathname    = usePathname();          // "/dashboard/initial-info" (بدون locale)
+    const locale      = useLocale();
+    const trDash      = tx("dashboard");
+    const isRtl       = locale === "fa";
+    const currentSlug = pathname.split("/").pop() || "initial-info";
 
-    const currentStep = steps.find((s) => s.key === current);
-    const currentLabel = currentStep?.label || "";
+    /* ---------- step list ---------- */
+    const STEPS = [
+        {key: "initial-info", label: trDash("steps.initialInfo"), icon: <AiOutlineInfoCircle fontSize="1.2rem" />},
+        {key: "activity",     label: trDash("steps.activity"),    icon: <AiOutlineAppstore  fontSize="1.2rem" />},
+        {key: "related",      label: trDash("steps.related"),     icon: <AiOutlineTeam      fontSize="1.2rem" />},
+        {key: "brands",       label: trDash("steps.brands"),      icon: <AiOutlineShopping  fontSize="1.2rem" />},
+        {key: "agencies",     label: trDash("steps.agencies"),    icon: <AiOutlineHome      fontSize="1.2rem" />},
+        {key: "addresses",    label: trDash("steps.addresses"),   icon: <AiOutlineFileText  fontSize="1.2rem" />},
+        {key: "documents",    label: trDash("steps.documents"),   icon: <AiOutlineFileDone  fontSize="1.2rem" />},
+        {key: "banking",      label: trDash("steps.banking"),     icon: <AiOutlineBank      fontSize="1.2rem" />}
+    ];
 
-    const items = steps.map(({ key, label, icon }) => {
-        const isActive = key === current;
-        return {
-            key,
-            label: (
-                <Link href={`/${locale}/dashboard/${key}`}>
-                    <div className="w-full h-full flex items-center gap-2">
-                        {icon}
-                        <span>{label}</span>
-                    </div>
-                </Link>
-            ),
-            className: [
-                "!p-4",
-                "!mb-2",
-                "!border",
-                "!border-white",
-                "!rounded-lg",
-                "!text-white",
-                "!transition-colors",
-                isActive
-                    ? "!bg-main-green"
-                    : "!hover:bg-main-green/20",
-            ].join(" "),
-        };
-    });
+    /* ---------- Menu items (یکسان برای سایدبار و دراور) ---------- */
+    const menuItems = STEPS.map(({key, label, icon}) => ({
+        key,
+        label: (
+            <Link href={`/dashboard/${key}`}>
+                <div className="w-full h-full flex items-center gap-2">
+                    {icon}
+                    <span>{label}</span>
+                </div>
+            </Link>
+        ),
+        className: clsx(
+            "!p-4 !mb-2 !border !border-white !rounded-lg !text-white !transition-colors",
+            key === currentSlug ? "!bg-main-green" : "!hover:bg-main-green/20"
+        )
+    }));
+
+    /* ---------- responsive Drawer ---------- */
+    const [open, setOpen] = useState(false);
+    const screens = useBreakpoint();        // antd ≤ lg ⇒ true برای نمایش موبایل
+    const showDrawerBtn = !screens.lg;      // دکمه فقط در عرض < lg
+
+    const toggleDrawer = () => setOpen(!open);
+
+    /* ---------- locale switch ---------- */
+    const changeLocale = (lng: string) => {
+        if (lng === locale) return;
+        router.push(pathname, {locale: lng});
+    };
 
     return (
-        <div className="min-h-screen flex bg-gray-50">
-            {/* Sidebar */}
-            <aside className="w-64 p-4 flex-shrink-0">
+        <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen flex bg-gray-50">
+            {/* ---------- ثابت: سایدبار دسکتاپ ---------- */}
+            <aside className="hidden lg:block w-64 p-4 flex-shrink-0">
                 <div className="shadow-lg p-4 rounded-xl bg-side-green">
                     <div className="bg-white rounded-xl mb-6 text-center">
-                        <Image width={150} height={70} src="/bakhtarLogo.png" alt="Bakhtar" className="mx-auto h-20" />
+                        <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70}/>
                     </div>
-
                     <Menu
                         mode="inline"
-                        inlineIndent={0}
-                        selectedKeys={[current]}
+                        selectedKeys={[currentSlug]}
                         className="!bg-transparent border-none"
-                        items={items}
+                        items={menuItems}
                     />
                 </div>
             </aside>
 
-            {/* Main Content */}
-            <div className="flex-1 p-8">
-                {/* ——— Header with buttons + gradient title ——— */}
+            {/* ---------- موبایل: دکمه + دراور ---------- */}
+            {showDrawerBtn && (
+                <>
+                    <Button
+                        type="text"
+                        icon={<MenuOutlined className="!text-xl" />}
+                        className="mt-8 fixed top-4 start-4 z-50 lg:hidden"
+                        onClick={toggleDrawer}
+                    />
+                    <Drawer
+                        placement={isRtl ? "right" : "left"}
+                        open={open}
+                        onClose={toggleDrawer}
+                        width={250}
+                        bodyStyle={{padding: 0}}
+                        className="!bg-side-green"
+                    >
+                        <div className="bg-side-green h-full">
+                            <div className="bg-white rounded-xl m-4 mb-6 text-center">
+                                <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70}/>
+                            </div>
+                            <Menu
+                                mode="inline"
+                                selectedKeys={[currentSlug]}
+                                items={menuItems}
+                                className="!bg-transparent"
+                                onClick={toggleDrawer}   /* بستن بعد از انتخاب آیتم */
+                            />
+                        </div>
+                    </Drawer>
+                </>
+            )}
+
+            {/* ---------- Main ---------- */}
+            <div className={clsx("flex-1 p-8", isRtl ? "text-right" : "text-left")}>
+                {/* header */}
                 <div className="flex items-center justify-between mb-6">
-                    {/* Right gradient title */}
                     <div className="w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium">
-                        {currentLabel}
+                        {STEPS.find(s => s.key === currentSlug)?.label}
                     </div>
-                    {/* Left buttons */}
-                    <div className="flex gap-2">
-                        <button className="px-4 py-2 bg-main-green text-white rounded-md hover:bg-main-green/90 transition">
-                            ذخیره
-                        </button>
-                        <button className="px-4 py-2 bg-green-700 text-white rounded-md hover:bg-green-700/90 transition">
-                            ثبت نهایی
-                        </button>
+
+                    <div className="flex items-center gap-2">
+                        {/* language picker */}
+                        <Select
+                            value={locale}
+                            onChange={changeLocale}
+                            className="w-28"
+                            options={[
+                                {value: "fa", label: <span className="flex items-center gap-1"><CountryFlag countryCode="IR" svg style={{width: 20}}/> FA</span>},
+                                {value: "en", label: <span className="flex items-center gap-1"><CountryFlag countryCode="GB" svg style={{width: 20}}/> EN</span>}
+                            ]}
+                        />
+
+                        {/* buttons */}
+                        <Button className="!bg-main-green !text-white !rounded-md hover:!bg-main-green/90 transition">
+                            {trDash("save")}
+                        </Button>
+                        <Button
+                            className="!bg-green-700 !text-white !rounded-md hover:!bg-green-700/90 transition"
+                            onClick={() => toastSuccess("ثبت نهایی با موفقیت انجام شد")}
+                        >
+                            {trDash("complete")}
+                        </Button>
                     </div>
                 </div>
 
-                {/* where each step’s form will render */}
+                {/* page body */}
                 <div className="bg-white rounded-lg shadow p-6 min-h-[60vh]">
                     {children}
                 </div>
