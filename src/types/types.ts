@@ -276,3 +276,79 @@ export interface BankInformationPayload
     extends Omit<BankInformation, "id"> {
     vendor_id: number;
 }
+
+/* ---------------------------------------------------------------
+ *  Document
+ * ------------------------------------------------------------- */
+export interface Document {
+    id: number;
+    document_title: string;
+    filename: string;
+    comments: string;
+    document_type: LookupItem;
+}
+
+export interface DocumentPayload
+    extends Omit<Document, "id" | "document_type"> {
+    vendor_id: number;
+    document_type_id: number;
+}
+
+/* ---------------------------------------------------------------
+ *  Supported Brand
+ * ------------------------------------------------------------- */
+export interface SupportedBrand {
+    id: number;
+    manual_brand_name: string;
+    comments: string;
+    brand: LookupItem;
+}
+
+export interface SupportedBrandPayload
+    extends Omit<SupportedBrand, "id" | "brand"> {
+    vendor_id: number;
+    brand_id: number;
+}
+
+/* ---------------------------------------------------------------
+ *  Agency Brand
+ * ------------------------------------------------------------- */
+export interface AgencyBrand {
+    id: number;
+    filename: string;
+    manual_brand_name: string;
+    start_date: string;   // ISO
+    end_date: string;     // ISO
+    brand: LookupItem;
+    agency_type: LookupItem;
+}
+
+export interface AgencyBrandPayload
+    extends Omit<AgencyBrand, "id" | "brand" | "agency_type"> {
+    vendor_id: number;
+    brand_id: number;
+    agency_type_id: number;
+}
+
+/* ---------------------------------------------------------------
+ *  Activity  (فایل، نوع فعالیت، عمومی، اختصاصی)
+ * ------------------------------------------------------------- */
+export interface Activity {
+    id: number;
+    filename: string;
+    comments: string;
+    activity_type: LookupItem;
+    general_activity: LookupItem;
+    specific_activity: LookupItem;
+}
+
+export interface ActivityPayload
+    extends Omit<
+        Activity,
+        "id" | "activity_type" | "general_activity" | "specific_activity"
+        > {
+    vendor_id: number;
+    activity_type_id: number;
+    general_activity_id: number;
+    specific_activity_id: number;
+}
