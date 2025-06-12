@@ -157,7 +157,7 @@ export interface Vendor {
     legal_entity_type: LookupItem;
 }
 
-/** داده‌ای که برای POST ارسال می‌کنیم */
+
 export interface VendorCreatePayload
     extends Omit<
         Vendor,
@@ -178,5 +178,81 @@ export interface VendorCreatePayload
     legal_entity_type_id: number;
 }
 
-/** داده‌ای که برای PUT ارسال می‌کنیم (همان ساختار POST) */
 export type VendorUpdatePayload = VendorCreatePayload;
+
+/* ---------------------------------------------------------------
+ *  Address
+ * ------------------------------------------------------------- */
+export interface AddressTypeRef {
+    id: number;
+    title: string;
+    en_title: string;
+}
+
+export interface Address {
+    id: number;
+    manual_country: string;
+    manual_province: string;
+    manual_city: string;
+    district: string;
+    postal_code: string;
+    phone_number: string;
+    phone_number_1: string;
+    phone_number_2: string;
+    phone_number_3: string;
+    mobile_number: string;
+    fax: string;
+    address: string;
+    is_primary_address: boolean;
+    address_type: AddressTypeRef;
+    country: CountryItem | null;
+    province: ProvinceItem | null;
+    city: CityItem | null;
+}
+
+
+export interface AddressPayload
+    extends Omit<
+        Address,
+        | "id"
+        | "address_type"
+        | "country"
+        | "province"
+        | "city"
+        > {
+    vendor_id: number;
+    address_type_id: number;
+    country_id: number;
+    province_id: number;
+    city_id: number;
+}
+
+/* ---------------------------------------------------------------
+ *  Staff
+ * ------------------------------------------------------------- */
+export interface Staff {
+    id: number;
+    first_name: string;
+    last_name: string;
+    national_id: string;
+    passport_number: string;
+    phone_number: string;
+    mobile_number: string;
+    email: string;
+    comments: string;
+    gender: LookupItem;
+    education_degree: LookupItem;
+    position: LookupItem;
+}
+
+/** دادهٔ POST / PUT */
+export interface StaffPayload
+    extends Omit<
+        Staff,
+        "id" | "gender" | "education_degree" | "position"
+        > {
+    vendor_id: number;
+    gender_id: number;
+    education_degree_id: number;
+    position_id: number;
+}
