@@ -187,7 +187,7 @@ export default function VendorDocumentForm() {
                                 }}
                                 showUploadList={false}
                             >
-                                <Button icon={<FaUpload />} className="!flex !items-center !gap-2">
+                                <Button icon={<FaUpload />} className="!py-4 !px-10 !text-main-green !bg-main-yellow !flex !items-center !gap-2">
                                     انتخاب فایل
                                 </Button>
                             </Upload>
