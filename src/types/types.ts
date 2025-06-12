@@ -90,3 +90,28 @@ export interface LookupItem {
     title: string;
     en_title: string;
 }
+
+export interface GeneralActivityItem extends LookupItem {
+    activity_type_id: number;
+}
+
+export interface SpecificActivityItem extends LookupItem {
+    general_activity_id: number;
+}
+
+export interface CountryItem {
+    id: number;
+    code: string;
+    name: string;
+    full_name: string;
+}
+
+export interface ProvinceItem extends Omit<CountryItem, "full_name"> {
+    full_name: string;
+    country_id: number;
+}
+
+export interface CityItem extends Omit<CountryItem, "full_name"> {
+    full_name: string;
+    province_id: number;
+}
