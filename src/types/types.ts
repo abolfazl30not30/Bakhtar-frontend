@@ -256,3 +256,23 @@ export interface StaffPayload
     education_degree_id: number;
     position_id: number;
 }
+
+/* ---------------------------------------------------------------
+ *  Bank Information
+ * ------------------------------------------------------------- */
+export interface BankInformation {
+    id: number;
+    bank_name: string;
+    branch: string;
+    account_number: string;
+    iban_number: string;
+    card_number: string;
+    comments: string;
+    is_primary_account: boolean;
+}
+
+/** دادهٔ POST / PUT */
+export interface BankInformationPayload
+    extends Omit<BankInformation, "id"> {
+    vendor_id: number;
+}
