@@ -1,0 +1,69 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+    getVendors,
+    getMyVendors,
+    getVendor,
+    createVendor,
+    updateVendor,
+    deleteVendor,
+} from "@/api/vendors/vendorService";
+import {
+    VendorCreatePayload,
+    VendorUpdatePayload,
+} from "@/types/types";
+
+/* ----------------------  READ  ------------------------------ */
+
+/** لیست همهٔ وندورها */
+export const useVendors = () =>
+    useQuery({ queryKey: ["vendors"], queryFn: getVendors });
+
+/** لیست وندورهای کاربر فعلی */
+export const useMyVendors = () =>
+    useQuery({ queryKey: ["myVendors"], queryFn: getMyVendors });
+
+/** جزئیات یک وندور بر اساس id */
+export const useVendor = (id: number | undefined) =>
+    useQuery({
+        queryKey: ["vendor", id],
+        enabled: !!id,
+        queryFn: () => getVendor(id!),
+    });
+
+/* ----------------------  WRITE  ----------------------------- */
+
+export const useCreateVendor = () => {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (body: VendorCreatePayload) => createVendor(body),
+        onSuccess: () => {
+            qc.invalidateQueries({ queryKey: ["vendors"] });
+            qc.invalidateQueries({ queryKey: ["myVendors"] });
+        },
+    });
+};
+
+export const useUpdateVendor = () => {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, body }: { id: number; body: VendorUpdatePayload }) =>
+            updateVendor(id, body),
+        onSuccess: (_res, vars) => {
+            qc.invalidateQueries({ queryKey: ["vendor", vars.id] });
+            qc.invalidateQueries({ queryKey: ["vendors"] });
+            qc.invalidateQueries({ queryKey: ["myVendors"] });
+        },
+    });
+};
+
+export const useDeleteVendor = () => {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (id: number) => deleteVendor(id),
+        onSuccess: (_res, id) => {
+            qc.invalidateQueries({ queryKey: ["vendor", id] });
+            qc.invalidateQueries({ queryKey: ["vendors"] });
+            qc.invalidateQueries({ queryKey: ["myVendors"] });
+        },
+    });
+};
