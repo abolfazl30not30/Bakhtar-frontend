@@ -85,3 +85,8 @@ export interface BankAccount {
     comments?: string;
     is_primary_account: boolean;
 }
+export interface LookupItem {
+    id: number;
+    title: string;
+    en_title: string;
+}

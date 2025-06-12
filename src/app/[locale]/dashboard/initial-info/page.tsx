@@ -2,9 +2,11 @@
 import React from "react";
 
 
+
 export default function InitialInfoPage() {
     return (
         <div className="text-center text-gray-500">
+
         </div>
     );
 }
