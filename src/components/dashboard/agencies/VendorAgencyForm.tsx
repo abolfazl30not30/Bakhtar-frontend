@@ -11,7 +11,6 @@ import {
     Table,
     Space,
     Radio,
-    DatePicker,
 } from "antd";
 import { FaUpload, FaPen, FaTrashCan } from "react-icons/fa6";
 import { Controller, useForm } from "react-hook-form";
@@ -21,6 +20,7 @@ import type { ObjectSchema } from "yup";
 import type { ColumnsType } from "antd/es/table";
 import { toastSuccess } from "@/lib/toast";
 import dayjs, { Dayjs } from "dayjs";
+import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
 
 /* ---------- داده‌های ثابت ---------- */
 const yesNo = [
@@ -136,8 +136,8 @@ export default function VendorAgencyForm() {
             id: editingId ?? Date.now(),
             brand_id: data.brand_id,
             manual_brand_name: data.manual_brand_name.trim(),
-            start_date: data.start_date!.toISOString(),
-            end_date: data.end_date!.toISOString(),
+            start_date: data.start_date!.toDate().toISOString(),
+            end_date: data.end_date!.toDate().toISOString(),
             agency_type_id: data.agency_type_id,
             filename: data.filename,
         };
@@ -350,17 +350,13 @@ export default function VendorAgencyForm() {
                             name="start_date"
                             control={control}
                             render={({ field }) => (
-                                <DatePicker
-                                    className="w-full"
-                                    {...field}
-                                    status={getStatus(errors.start_date)}
-                                    placeholder="انتخاب تاریخ"
-                                    onChange={(d) => field.onChange(d)}
+                                <LocaleAwareDatePicker
+                                    value={field.value ?? undefined}     // رشتهٔ ISO یا undefined
+                                    onChange={(iso) => field.onChange(iso)}
                                 />
                             )}
                         />
-                        {errors.start_date && (
-                            <span className="text-xs text-red-500">{errors.start_date.message as string}</span>
+                        {errors.start_date && (<span className="text-xs text-red-500">{errors.start_date.message as string}</span>
                         )}
                     </div>
 
@@ -371,17 +367,13 @@ export default function VendorAgencyForm() {
                             name="end_date"
                             control={control}
                             render={({ field }) => (
-                                <DatePicker
-                                    className="w-full"
-                                    {...field}
-                                    status={getStatus(errors.end_date)}
-                                    placeholder="انتخاب تاریخ"
-                                    onChange={(d) => field.onChange(d)}
+                                <LocaleAwareDatePicker
+                                    value={field.value ?? undefined}
+                                    onChange={(iso) => field.onChange(iso)}
                                 />
                             )}
                         />
-                        {errors.end_date && (
-                            <span className="text-xs text-red-500">{errors.end_date.message as string}</span>
+                        {errors.end_date && (<span className="text-xs text-red-500">{errors.end_date.message as string}</span>
                         )}
                     </div>
 
