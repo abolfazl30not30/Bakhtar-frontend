@@ -1,50 +1,62 @@
 "use client";
 
 import Image from "next/image";
-import { Link, useRouter, usePathname } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { Menu, Select, Drawer, Button } from "antd";
-import { MenuOutlined } from "@ant-design/icons";
+import {Link, usePathname, useRouter} from "@/i18n/navigation";
+import {useLocale, useTranslations} from "next-intl";
+import {Button, Drawer, Menu, Select} from "antd";
+import {MenuOutlined} from "@ant-design/icons";
 import CountryFlag from "react-country-flag";
 import {
-    AiOutlineInfoCircle,
     AiOutlineAppstore,
-    AiOutlineTeam,
-    AiOutlineShopping,
-    AiOutlineHome,
-    AiOutlineFileText,
+    AiOutlineBank,
     AiOutlineFileDone,
-    AiOutlineBank
+    AiOutlineFileText,
+    AiOutlineHome,
+    AiOutlineInfoCircle,
+    AiOutlineShopping,
+    AiOutlineTeam
 } from "react-icons/ai";
 import clsx from "clsx";
-import React, { useState } from "react";
+import React, {useState} from "react";
 import useBreakpoint from "antd/es/grid/hooks/useBreakpoint";
-import { toastSuccess } from "@/lib/toast";
+import {toastSuccess} from "@/lib/toast";
+import useBootstrapVendors from "@/hooks/useBootstrapVendors";
+import {useVendorStore} from "@/store/vendorStore";
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({children}: { children: React.ReactNode }) {
     /* ---------- locale / routing ---------- */
     const router = useRouter();
     const pathname = usePathname();              // `/dashboard/...`
     const locale = useLocale();
     const trDash = useTranslations("dashboard");
 
+    /* ---------- Vendor state ---------- */
+    useBootstrapVendors();                        // ← یک‌بار Vendorها را بار می‌کشد
+    const {vendors} = useVendorStore();
+    const hasVendor = vendors.length > 0;        // اگر خالی است یعنی هنوز ثبت‌نام نشده
     const isRtl = locale === "fa";
     const currentSlug = pathname.split("/").pop() || "initial-info";
 
+    React.useEffect(() => {
+        if (!hasVendor && currentSlug !== "initial-info") {
+            router.replace("/dashboard/initial-info");
+        }
+    }, [hasVendor, currentSlug, router]);
+
     /* ---------- step list (with translations) ---------- */
     const STEPS = [
-        { key: "initial-info", label: trDash("steps.initialInfo"), icon: <AiOutlineInfoCircle fontSize="1.2rem" /> },
-        { key: "activity",     label: trDash("steps.activity"),    icon: <AiOutlineAppstore  fontSize="1.2rem" /> },
-        { key: "related",      label: trDash("steps.related"),     icon: <AiOutlineTeam      fontSize="1.2rem" /> },
-        { key: "brands",       label: trDash("steps.brands"),      icon: <AiOutlineShopping  fontSize="1.2rem" /> },
-        { key: "agencies",     label: trDash("steps.agencies"),    icon: <AiOutlineHome      fontSize="1.2rem" /> },
-        { key: "addresses",    label: trDash("steps.addresses"),   icon: <AiOutlineFileText  fontSize="1.2rem" /> },
-        { key: "documents",    label: trDash("steps.documents"),   icon: <AiOutlineFileDone  fontSize="1.2rem" /> },
-        { key: "banking",      label: trDash("steps.banking"),     icon: <AiOutlineBank      fontSize="1.2rem" /> }
+        {key: "initial-info", label: trDash("steps.initialInfo"), icon: <AiOutlineInfoCircle fontSize="1.2rem"/>},
+        {key: "activity", label: trDash("steps.activity"), icon: <AiOutlineAppstore fontSize="1.2rem"/>},
+        {key: "related", label: trDash("steps.related"), icon: <AiOutlineTeam fontSize="1.2rem"/>},
+        {key: "brands", label: trDash("steps.brands"), icon: <AiOutlineShopping fontSize="1.2rem"/>},
+        {key: "agencies", label: trDash("steps.agencies"), icon: <AiOutlineHome fontSize="1.2rem"/>},
+        {key: "addresses", label: trDash("steps.addresses"), icon: <AiOutlineFileText fontSize="1.2rem"/>},
+        {key: "documents", label: trDash("steps.documents"), icon: <AiOutlineFileDone fontSize="1.2rem"/>},
+        {key: "banking", label: trDash("steps.banking"), icon: <AiOutlineBank fontSize="1.2rem"/>}
     ];
 
     /* ---------- Menu items (مشترک برای سایدبار و دراور) ---------- */
-    const menuItems = STEPS.map(({ key, label, icon }) => ({
+    const menuItems = STEPS.map(({key, label, icon}) => ({
         key,
         label: (
             <Link href={`/dashboard/${key}`}>
@@ -54,9 +66,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </div>
             </Link>
         ),
+        disabled: !hasVendor && key !== "initial-info",
         className: clsx(
-            "!p-4 !mb-2 !border !border-white !rounded-lg !text-white !transition-colors",
-            key === currentSlug ? "!bg-main-green" : "!hover:bg-main-green/20"
+            "!p-4 !mb-2 !border !border-white !rounded-lg !transition-colors",
+            key === currentSlug
+                ? "!bg-main-green !text-white"
+                : "!text-white " +
+                (!hasVendor && key !== "initial-info"
+                    ? "!opacity-40 cursor-not-allowed"
+                    : "!hover:bg-main-green/20")
         )
     }));
 
@@ -70,7 +88,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     /* ---------- locale switch ---------- */
     const changeLocale = (lng: string) => {
         if (lng === locale) return;
-        router.push(pathname, { locale: lng });
+        router.push(pathname, {locale: lng});
     };
 
     return (
@@ -80,7 +98,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <aside className="hidden lg:block w-64 p-4 flex-shrink-0">
                 <div className="shadow-lg p-4 rounded-xl bg-side-green">
                     <div className="flex justify-center bg-white rounded-xl m-4 mb-6">
-                        <Image src="/bakhtarLogo.png" alt="Bakhtar" width={130} height={70} />
+                        <Image src="/bakhtarLogo.png" alt="Bakhtar" width={130} height={70}/>
                     </div>
                     <Menu
                         mode="inline"
@@ -96,7 +114,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <>
                     <Button
                         type="text"
-                        icon={<MenuOutlined className="!text-xl" />}
+                        icon={<MenuOutlined className="!text-xl"/>}
                         className="lg:hidden mb-4"
                         onClick={toggleDrawer}
                     />
@@ -106,12 +124,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         onClose={toggleDrawer}
                         width={250}
                         /* ←← FIX: bodyStyle → styles.body */
-                        styles={{ body: { padding: 0 } }}
+                        styles={{body: {padding: 0}}}
                         className="!bg-side-green"
                     >
                         <div className="p-2 bg-side-green h-full">
                             <div className="flex justify-center bg-white rounded-xl m-4 mb-6">
-                                <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70} />
+                                <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70}/>
                             </div>
                             <Menu
                                 mode="inline"
@@ -130,7 +148,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                 {/* Header */}
                 <div className="flex gap-4 flex-col md:flex-row items-center justify-between mb-6">
-                    <div className="w-full md:w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium">
+                    <div
+                        className="w-full md:w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium">
                         {STEPS.find((s) => s.key === currentSlug)?.label}
                     </div>
 
@@ -141,8 +160,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             onChange={changeLocale}
                             className="w-28"
                             options={[
-                                { value: "fa", label: <span className="flex items-center gap-1"><CountryFlag countryCode="IR" svg style={{ width: 20 }} /> FA</span> },
-                                { value: "en", label: <span className="flex items-center gap-1"><CountryFlag countryCode="GB" svg style={{ width: 20 }} /> EN</span> }
+                                {
+                                    value: "fa",
+                                    label: <span className="flex items-center gap-1"><CountryFlag countryCode="IR" svg
+                                                                                                  style={{width: 20}}/> FA</span>
+                                },
+                                {
+                                    value: "en",
+                                    label: <span className="flex items-center gap-1"><CountryFlag countryCode="GB" svg
+                                                                                                  style={{width: 20}}/> EN</span>
+                                }
                             ]}
                         />
 

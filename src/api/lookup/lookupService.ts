@@ -1,13 +1,22 @@
+
+//src/api/lookup/lookupService.ts
+
 import apiClient from "@/lib/apiClient";
 import {
-    CityItem,
-    CountryItem,
+    /* ساختار پایه تمام lookup‌ها */
+    LookupItem,
+
+    /* اکتیویتی‌ها */
     GeneralActivityItem,
+    SpecificActivityItem,
+
+    /* مکان‌ها */
+    CountryItem,
     ProvinceItem,
-    SpecificActivityItem
+    CityItem,
 } from "@/types/types";
 
-/* helper کوچک برای کاهش تکرار */
+
 const fetchLookup =
     <T,>(path: string) =>
         async () => {
@@ -15,21 +24,47 @@ const fetchLookup =
             return data;
         };
 
+export const getLegalEntityTypes = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/legal_entity_types"
+);
+export const getVendorCategories = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/vendor_categories"
+);
+export const getVendorTitles = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/vendor_titles"
+);
+export const getVendorTypes = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/vendor_types"
+);
+export const getAddressTypes = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/address_types"
+);
+export const getGenders = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/genders"
+);
+export const getEducationDegrees = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/education_degrees"
+);
+export const getStaffPositions = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/staff_positions"
+);
+export const getAgencyTypes = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/agency_types"
+);
+export const getDocumentTypes = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/document_types"
+);
+export const getBrands = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/brands"
+);
 
-export const getLegalEntityTypes  = fetchLookup("/api/v1/lookup/legal_entity_types");
-export const getVendorCategories  = fetchLookup("/api/v1/lookup/vendor_categories");
-export const getVendorTitles      = fetchLookup("/api/v1/lookup/vendor_titles");
-export const getVendorTypes       = fetchLookup("/api/v1/lookup/vendor_types");
-export const getAddressTypes      = fetchLookup("/api/v1/lookup/address_types");
-export const getGenders           = fetchLookup("/api/v1/lookup/genders");
-export const getEducationDegrees  = fetchLookup("/api/v1/lookup/education_degrees");
-export const getStaffPositions    = fetchLookup("/api/v1/lookup/staff_positions");
-export const getAgencyTypes       = fetchLookup("/api/v1/lookup/agency_types");
-export const getDocumentTypes     = fetchLookup("/api/v1/lookup/document_types");
-export const getBrands            = fetchLookup("/api/v1/lookup/brands");
-export const getActivityTypes = fetchLookup("/api/v1/lookup/activity_types");
 
-/** /api/v1/lookup/general_activities/by_activity_type/{id} */
+/* لیست نوعِ فعالیت */
+export const getActivityTypes = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/activity_types"
+);
+
+/* لیست فعالیت‌های عمومی بر اساس نوع فعالیت */
 export async function getGeneralActivities(
     activityTypeId: number
 ): Promise<GeneralActivityItem[]> {
@@ -39,9 +74,7 @@ export async function getGeneralActivities(
     return data;
 }
 
-
-
-/** /api/v1/lookup/specific_activities/by_general_activity/{id} */
+/* لیست فعالیت‌های اختصاصی بر اساس فعالیت عمومی */
 export async function getSpecificActivities(
     generalActivityId: number
 ): Promise<SpecificActivityItem[]> {
@@ -51,12 +84,14 @@ export async function getSpecificActivities(
     return data;
 }
 
-/** /api/v1/lookup/countries */
+/* ---------------------------------------------------------------------------
+ *  گروه ۳: کشور / استان / شهر
+ * ------------------------------------------------------------------------- */
+
 export const getCountries = fetchLookup<CountryItem[]>(
     "/api/v1/lookup/countries"
 );
 
-/** /api/v1/lookup/countries/{country_id}/provinces */
 export async function getProvinces(
     countryId: number
 ): Promise<ProvinceItem[]> {
@@ -66,7 +101,6 @@ export async function getProvinces(
     return data;
 }
 
-/** /api/v1/lookup/provinces/{province_id}/cities */
 export async function getCities(
     provinceId: number
 ): Promise<CityItem[]> {

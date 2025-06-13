@@ -14,12 +14,26 @@ import {
     getGeneralActivities,
     getSpecificActivities, getCountries, getProvinces, getCities,
 } from "@/api/lookup/lookupService";
+import { UseQueryResult } from "@tanstack/react-query";
+import {
+    CityItem,
+    CountryItem,
+    GeneralActivityItem,
+    LookupItem,
+    ProvinceItem,
+    SpecificActivityItem
+} from "@/types/types";
 
-function makeLookupHook<TQueryFn extends () => unknown>(
+function makeLookupHook(
     queryKey: string,
-    queryFn: TQueryFn
+    queryFn: () => Promise<LookupItem[]>
 ) {
-    return () => useQuery({ queryKey: [queryKey], queryFn });
+    return function useLookup(): UseQueryResult<LookupItem[], Error> {
+        return useQuery<LookupItem[], Error>({
+            queryKey: [queryKey],
+            queryFn,
+        });
+    };
 }
 
 export const useLegalEntityTypes = makeLookupHook("legalEntityTypes", getLegalEntityTypes);
@@ -35,41 +49,46 @@ export const useDocumentTypes    = makeLookupHook("documentTypes",    getDocumen
 export const useBrands           = makeLookupHook("brands",           getBrands);
 
 
-export const useCountries = makeLookupHook("countries", getCountries);
 
-export const useActivityTypes = makeLookupHook(
-    "activityTypes",
-    getActivityTypes
-);
 
-export function useGeneralActivities(activityTypeId: number | undefined) {
-    return useQuery({
+export const useActivityTypes = () =>
+    useQuery<LookupItem[], Error>({
+        queryKey: ["activityTypes"],
+        queryFn: getActivityTypes,
+    });
+
+
+export const useGeneralActivities = (activityTypeId: number | undefined) =>
+    useQuery<GeneralActivityItem[], Error>({
         queryKey: ["generalActivities", activityTypeId],
         enabled: !!activityTypeId,
         queryFn: () => getGeneralActivities(activityTypeId!),
     });
-}
 
-export function useSpecificActivities(generalActivityId: number | undefined) {
-    return useQuery({
+
+export const useSpecificActivities = (generalActivityId: number | undefined) =>
+    useQuery<SpecificActivityItem[], Error>({
         queryKey: ["specificActivities", generalActivityId],
         enabled: !!generalActivityId,
         queryFn: () => getSpecificActivities(generalActivityId!),
     });
-}
 
-export function useProvinces(countryId: number | undefined) {
-    return useQuery({
+export const useCountries = () =>
+    useQuery<CountryItem[], Error>({
+        queryKey: ["countries"],
+        queryFn: getCountries,
+    });
+
+export const useProvinces = (countryId: number | undefined) =>
+    useQuery<ProvinceItem[], Error>({
         queryKey: ["provinces", countryId],
         enabled: !!countryId,
         queryFn: () => getProvinces(countryId!),
     });
-}
 
-export function useCities(provinceId: number | undefined) {
-    return useQuery({
+export const useCities = (provinceId: number | undefined) =>
+    useQuery<CityItem[], Error>({
         queryKey: ["cities", provinceId],
         enabled: !!provinceId,
         queryFn: () => getCities(provinceId!),
     });
-}

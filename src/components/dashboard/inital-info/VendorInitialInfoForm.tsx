@@ -1,22 +1,26 @@
 // src/components/dashboard/inital-info/VendorInitialInfoForm.tsx
 "use client";
 
-import React, { useEffect } from "react";
-import {
-    Controller,
-    SubmitHandler,
-    useForm,
-    useWatch,
-} from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import React, {useEffect} from "react";
+import {Controller, SubmitHandler, useForm, useWatch,} from "react-hook-form";
+import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { Button, Divider, Input, Select } from "antd";
-import type { Dayjs } from "dayjs";
+import {Button, Divider, Input, Select} from "antd";
+import type {Dayjs} from "dayjs";
 import dayjs from "dayjs";
 import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
 
 
-const { Option } = Select;
+import {
+    useEducationDegrees,
+    useGenders,
+    useLegalEntityTypes,
+    useVendorCategories,
+    useVendorTitles
+} from "@/hooks/lookup/useLookup";
+import {LookupItem} from "@/types/types";
+
+const {Option} = Select;
 
 /* ---------- انواع ---------- */
 type LEType = 1 | 2 | 3 | 4 | 5;
@@ -144,10 +148,25 @@ const dynamicSchema = yup.lazy((v: FormValues) => {
 const grid = "grid grid-cols-1 md:grid-cols-3 gap-4";
 
 export default function VendorInitialInfoForm() {
-    const { control, handleSubmit, reset } = useForm<FormValues>({
+    const {control, handleSubmit, reset} = useForm<FormValues>({
         resolver: yupResolver(dynamicSchema),
-        defaultValues: { legal_entity_type_id: 5 },
+        defaultValues: {legal_entity_type_id: 3},
     });
+
+    const {data: genderOpts = [], isLoading: gL} = useGenders();
+    const {data: vendorTitleOpts = [], isLoading: tL} = useVendorTitles();
+    const {data: vendorCategoryOpts = [], isLoading: cL} = useVendorCategories();
+    const {data: educationDegreeOpts = [], isLoading: eL} = useEducationDegrees();
+    const {data: LegalEntityOpts = [], isLoading: lL} = useLegalEntityTypes();
+
+    console.log(vendorTitleOpts)
+
+    const renderOptions = (list?: LookupItem[]) =>
+        list?.map((o) => (
+            <Option key={o.id} value={o.id}>
+                {o.title}
+            </Option>
+        ));
 
     const entityType = useWatch({
         control,
@@ -155,7 +174,7 @@ export default function VendorInitialInfoForm() {
     });
 
     /* وقتی نوع شخصیت عوض می‌شود، بقیهٔ فیلدها پاک شوند */
-    useEffect(() => reset({ legal_entity_type_id: entityType }), [entityType, reset]);
+    useEffect(() => reset({legal_entity_type_id: entityType}), [entityType, reset]);
 
     const onSubmit: SubmitHandler<FormValues> = (data) => {
         const payload = {
@@ -165,22 +184,6 @@ export default function VendorInitialInfoForm() {
         };
         console.log(payload);
     };
-
-    /* ---------- لیست گزینه‌های ساختگی برای سِلکت‌ها ---------- */
-    const vendorTitles = [
-        { value: 1, label: "تولیدی" },
-        { value: 2, label: "توزیع‌کننده" },
-        { value: 3, label: "فروشگاه زنجیره‌ای" },
-    ];
-    const vendorCategories = [
-        { value: 1, label: "سهامی خاص" },
-        { value: 2, label: "مسئولیت محدود" },
-    ];
-    const educations = [
-        { value: 1, label: "دیپلم" },
-        { value: 2, label: "کارشناسی" },
-        { value: 3, label: "کارشناسی‌ارشد" },
-    ];
 
     /* ---------- فرم ---------- */
     return (
@@ -195,14 +198,10 @@ export default function VendorInitialInfoForm() {
                 <Controller
                     name="legal_entity_type_id"
                     control={control}
-                    render={({ field,fieldState  }) => (
+                    render={({field, fieldState}) => (
                         <>
-                            <Select {...field} status={fieldState.error ? "error" : ""} className="w-1/2">
-                                <Option value={5}>فروشگاهی</Option>
-                                <Option value={3}>حقوقی ایرانی</Option>
-                                <Option value={2}>حقوقی خارجی</Option>
-                                <Option value={4}>حقیقی ایرانی</Option>
-                                <Option value={1}>حقیقی خارجی</Option>
+                            <Select {...field} loading={lL} status={fieldState.error ? "error" : ""} className="w-1/2">
+                                {renderOptions(LegalEntityOpts)}
                             </Select>
                             {fieldState.error && (
                                 <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -212,7 +211,7 @@ export default function VendorInitialInfoForm() {
                 />
             </div>
 
-            <Divider />
+            <Divider/>
 
             {/* ------------------ فروشگاهی ------------------ */}
             {entityType === 5 && (
@@ -223,19 +222,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_title_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={tL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorTitles.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorTitleOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -251,7 +247,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="company_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -272,16 +268,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="gender_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={gL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        <Option value={1}>آقا</Option>
-                                        <Option value={2}>خانم</Option>
+                                        {renderOptions(genderOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -297,7 +293,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="first_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -318,7 +314,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="last_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -339,7 +335,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="national_id_code"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -360,7 +356,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="birth_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value ?? null}
@@ -381,19 +377,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="education_degree_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={eL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {educations.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(educationDegreeOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -409,7 +402,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="email"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -430,7 +423,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -451,7 +444,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -472,7 +465,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="fax"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -493,7 +486,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="comments"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input.TextArea
                                         {...field}
@@ -519,19 +512,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_title_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={tL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorTitles.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorTitleOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -547,7 +537,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="company_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -568,19 +558,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_category_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={cL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorCategories.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorCategoryOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -596,7 +583,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="company_english_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -617,7 +604,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="trade_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -638,7 +625,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="economic_code"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -659,7 +646,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="national_id_code"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -680,7 +667,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="registration_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -701,7 +688,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="registration_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value ?? null}
@@ -722,7 +709,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="workshop_insurance_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -743,7 +730,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vat_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -764,7 +751,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -785,7 +772,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_2"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -806,7 +793,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_3"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -827,7 +814,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -848,7 +835,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="fax"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -869,7 +856,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="website"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -890,7 +877,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="email"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -911,7 +898,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="comments"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input.TextArea
                                         {...field}
@@ -938,19 +925,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_title_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={tL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorTitles.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorTitleOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -966,7 +950,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="company_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -987,19 +971,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_category_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={cL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorCategories.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorCategoryOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1015,7 +996,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="trade_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1036,7 +1017,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="license_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1057,7 +1038,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="tax_registration_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1078,7 +1059,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="registration_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value ?? null}
@@ -1099,7 +1080,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1120,7 +1101,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_2"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1141,7 +1122,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_3"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1162,7 +1143,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1183,7 +1164,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="fax"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1204,7 +1185,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="website"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1225,7 +1206,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="email"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1246,7 +1227,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="comments"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input.TextArea
                                         {...field}
@@ -1264,7 +1245,6 @@ export default function VendorInitialInfoForm() {
             )}
 
 
-
             {/* ------------------ حقیقی داخلی ------------------ */}
             {entityType === 4 && (
                 <div className={grid}>
@@ -1274,19 +1254,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_title_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={tL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorTitles.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorTitleOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1302,16 +1279,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="gender_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={gL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        <Option value={1}>آقا</Option>
-                                        <Option value={2}>خانم</Option>
+                                        {renderOptions(genderOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1327,7 +1304,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="first_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1348,7 +1325,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="last_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1369,7 +1346,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="national_id_code"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1390,7 +1367,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="birth_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value ?? null}
@@ -1411,19 +1388,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="education_degree_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={eL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {educations.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(educationDegreeOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1439,7 +1413,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1460,7 +1434,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1481,7 +1455,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="fax"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1502,7 +1476,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="email"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1523,7 +1497,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="comments"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input.TextArea
                                         {...field}
@@ -1541,7 +1515,6 @@ export default function VendorInitialInfoForm() {
             )}
 
 
-
             {entityType === 1 && (
                 <div className={grid}>
                     {/* عنوان */}
@@ -1550,19 +1523,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="vendor_title_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={tL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {vendorTitles.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(vendorTitleOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1578,16 +1548,16 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="gender_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={gL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        <Option value={1}>Male</Option>
-                                        <Option value={2}>Female</Option>
+                                        {renderOptions(genderOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1603,7 +1573,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="first_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1624,7 +1594,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="last_name"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1645,7 +1615,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="passport_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1666,7 +1636,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="birth_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value ?? null}
@@ -1683,23 +1653,20 @@ export default function VendorInitialInfoForm() {
 
                     {/* تحصیلات */}
                     <div>
-                        <label className="block mb-1">تحصیلات</label>
+                        <label className="block mb-1">مدرك تحصيلی</label>
                         <Controller
                             name="education_degree_id"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Select
                                         {...field}
                                         allowClear
+                                        loading={eL}
                                         className="w-full"
                                         status={fieldState.error ? "error" : ""}
                                     >
-                                        {educations.map((o) => (
-                                            <Option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </Option>
-                                        ))}
+                                        {renderOptions(educationDegreeOpts)}
                                     </Select>
                                     {fieldState.error && (
                                         <span className="text-red-500 text-xs">{fieldState.error.message}</span>
@@ -1715,7 +1682,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1736,7 +1703,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1757,7 +1724,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="fax"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1778,7 +1745,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="email"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input
                                         {...field}
@@ -1799,7 +1766,7 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="comments"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <Input.TextArea
                                         {...field}
