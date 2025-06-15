@@ -31,17 +31,17 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
     const trDash = useTranslations("dashboard");
 
     /* ---------- Vendor state ---------- */
-    useBootstrapVendors();                        // ← یک‌بار Vendorها را بار می‌کشد
+    useBootstrapVendors();
     const {vendors} = useVendorStore();
     const hasVendor = vendors.length > 0;        // اگر خالی است یعنی هنوز ثبت‌نام نشده
     const isRtl = locale === "fa";
     const currentSlug = pathname.split("/").pop() || "initial-info";
 
-    React.useEffect(() => {
-        if (!hasVendor && currentSlug !== "initial-info") {
-            router.replace("/dashboard/initial-info");
-        }
-    }, [hasVendor, currentSlug, router]);
+    // React.useEffect(() => {
+    //     if (!hasVendor && currentSlug !== "initial-info") {
+    //         router.replace("/dashboard/initial-info");
+    //     }
+    // }, [hasVendor, currentSlug, router]);
 
     /* ---------- step list (with translations) ---------- */
     const STEPS = [

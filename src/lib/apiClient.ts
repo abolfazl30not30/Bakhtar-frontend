@@ -2,6 +2,7 @@
 import axios from "axios";
 import { getSession, signOut } from "next-auth/react";
 import { toastError } from "@/lib/toast";
+import {redirect} from "next/navigation";
 
 const apiClient = axios.create({
     baseURL: "https://avl-dev-demo-api.netflowai.com",
@@ -23,7 +24,8 @@ apiClient.interceptors.response.use(
 
         if (status === 401 || status === 403) {
             toastError("Session expired – please sign-in again");
-            await signOut({ callbackUrl: "/fa" });
+            redirect("/")
+            await signOut({ callbackUrl: "/" });
         } else {
             toastError(msg);
         }

@@ -8,8 +8,7 @@ import {
     deleteVendor,
 } from "@/api/vendors/vendorService";
 import {
-    VendorCreatePayload,
-    VendorUpdatePayload,
+    VendorPayload,
 } from "@/types/types";
 
 /* ----------------------  READ  ------------------------------ */
@@ -35,7 +34,7 @@ export const useVendor = (id: number | undefined) =>
 export const useCreateVendor = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: (body: VendorCreatePayload) => createVendor(body),
+        mutationFn: (body: VendorPayload) => createVendor(body),
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: ["vendors"] });
             qc.invalidateQueries({ queryKey: ["myVendors"] });
@@ -46,7 +45,7 @@ export const useCreateVendor = () => {
 export const useUpdateVendor = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, body }: { id: number; body: VendorUpdatePayload }) =>
+        mutationFn: ({ id, body }: { id: number; body: VendorPayload }) =>
             updateVendor(id, body),
         onSuccess: (_res, vars) => {
             qc.invalidateQueries({ queryKey: ["vendor", vars.id] });

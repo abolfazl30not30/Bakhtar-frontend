@@ -9,8 +9,10 @@ import {Button, Divider, Input, Select} from "antd";
 import type {Dayjs} from "dayjs";
 import dayjs from "dayjs";
 import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
+import {useCreateVendor, useUpdateVendor,} from "@/hooks/vendors/useVendors";
+import {useVendorStore} from "@/store/vendorStore";
 
-
+import {useRouter} from "next/navigation";
 import {
     useEducationDegrees,
     useGenders,
@@ -19,11 +21,53 @@ import {
     useVendorTitles
 } from "@/hooks/lookup/useLookup";
 import {LookupItem} from "@/types/types";
+import {vendorToForm} from "@/utils/vendorToFrom";
+import {toastSuccess} from "@/lib/toast";
 
 const {Option} = Select;
 
+function getEmptyForm(type: LEType): FormValues {
+    return {
+        legal_entity_type_id: type,
+
+        vendor_title_id: undefined,
+        vendor_category_id: undefined,
+
+        company_name: "",
+        company_english_name: "",
+        trade_name: "",
+        economic_code: "",
+        national_id_code: "",
+        registration_number: "",
+        registration_date: null,
+        workshop_insurance_number: "",
+        vat_number: "",
+        tax_registration_number: "",
+        license_number: "",
+
+        gender_id: undefined,
+        first_name: "",
+        last_name: "",
+        national_id:"",
+        passport_number: "",
+        birth_date: null,
+        education_degree_id: undefined,
+
+        phone_number_1: "",
+        phone_number_2: "",
+        phone_number_3: "",
+        mobile_number: "",
+        fax: "",
+        website: "",
+        email: "",
+        comments: "",
+    };
+}
+
 /* ---------- انواع ---------- */
 type LEType = 1 | 2 | 3 | 4 | 5;
+
+
 
 /* ---------- اینترفیس ---------- */
 interface FormValues {
@@ -51,6 +95,7 @@ interface FormValues {
     gender_id?: number;
     first_name?: string;
     last_name?: string;
+    national_id?:string;
     passport_number?: string;
     birth_date?: Dayjs | null;
     education_degree_id?: number;
@@ -77,7 +122,7 @@ const schemaByType: Record<LEType, yup.AnySchema> = {
         gender_id: required(yup.number()),
         first_name: required(yup.string()),
         last_name: required(yup.string()),
-        national_id_code: required(yup.string()),
+        national_id: required(yup.string()),
         birth_date: required(yup.mixed<Dayjs>()),
         education_degree_id: required(yup.number()),
         email: required(yup.string().email()),
@@ -120,7 +165,7 @@ const schemaByType: Record<LEType, yup.AnySchema> = {
         gender_id: required(yup.number()),
         first_name: required(yup.string()),
         last_name: required(yup.string()),
-        national_id_code: required(yup.string()),
+        national_id: required(yup.string()),
         birth_date: required(yup.mixed<Dayjs>()),
         education_degree_id: required(yup.number()),
         phone_number_1: required(yup.string()),
@@ -148,18 +193,31 @@ const dynamicSchema = yup.lazy((v: FormValues) => {
 const grid = "grid grid-cols-1 md:grid-cols-3 gap-4";
 
 export default function VendorInitialInfoForm() {
-    const {control, handleSubmit, reset} = useForm<FormValues>({
+    /* ---------- store & router ---------- */
+    const {vendors, setVendors} = useVendorStore();
+    const editingVendor = vendors.length > 0 ? vendors[0] : null;
+    console.log("editingVendor", editingVendor);
+    const router = useRouter();
+
+    const {control, handleSubmit, reset, formState} = useForm<FormValues>({
         resolver: yupResolver(dynamicSchema),
-        defaultValues: {legal_entity_type_id: 3},
+        defaultValues: editingVendor
+            ? vendorToForm(editingVendor)
+            : {legal_entity_type_id: 3},
+        shouldUnregister: true,
     });
+
+
+    /* ---------- mutations ---------- */
+    const createVendor = useCreateVendor();
+    const updateVendor = useUpdateVendor();
+
 
     const {data: genderOpts = [], isLoading: gL} = useGenders();
     const {data: vendorTitleOpts = [], isLoading: tL} = useVendorTitles();
     const {data: vendorCategoryOpts = [], isLoading: cL} = useVendorCategories();
     const {data: educationDegreeOpts = [], isLoading: eL} = useEducationDegrees();
     const {data: LegalEntityOpts = [], isLoading: lL} = useLegalEntityTypes();
-
-    console.log(vendorTitleOpts)
 
     const renderOptions = (list?: LookupItem[]) =>
         list?.map((o) => (
@@ -168,21 +226,52 @@ export default function VendorInitialInfoForm() {
             </Option>
         ));
 
-    const entityType = useWatch({
-        control,
-        name: "legal_entity_type_id",
-    });
+    const entityType = useWatch({control, name: "legal_entity_type_id"});
 
-    /* وقتی نوع شخصیت عوض می‌شود، بقیهٔ فیلدها پاک شوند */
-    useEffect(() => reset({legal_entity_type_id: entityType}), [entityType, reset]);
+    const firstLoadRef = React.useRef(true);
+    useEffect(() => {
+        if (editingVendor && firstLoadRef.current) {
+            reset(vendorToForm(editingVendor));
+            firstLoadRef.current = false;
+        }
+    }, [editingVendor, reset]);
 
     const onSubmit: SubmitHandler<FormValues> = (data) => {
         const payload = {
             ...data,
             registration_date: data.registration_date?.toDate().toISOString(),
             birth_date: data.birth_date?.toDate().toISOString(),
+
+            has_iso_certification: editingVendor?.has_iso_certification ?? false,
+            has_iran_standard: editingVendor?.has_iran_standard ?? false,
+            has_guarantee: editingVendor?.has_guarantee ?? false,
+            has_warranty: editingVendor?.has_warranty ?? false,
+            has_specific_standard: editingVendor?.has_specific_standard ?? false,
         };
-        console.log(payload);
+        if (editingVendor) {
+            /* ----------- PUT ----------- */
+            updateVendor.mutate(
+                {id: editingVendor.id, body: payload},
+                {
+                    onSuccess: (updated) => {
+                        setVendors(
+                            vendors.map((v) => (v.id === updated.id ? updated : v))
+                        );
+                        toastSuccess("ویرایش اطلاعات اولیه با موفقیت انجام شد")
+                        router.push("/dashboard/activity");
+                    },
+                }
+            );
+        } else {
+            /* ----------- POST ----------- */
+            createVendor.mutate(payload, {
+                onSuccess: (created) => {
+                    setVendors([created]);
+                    toastSuccess("ثبت اطلاعات اولیه با موفقیت انجام شد")
+                    router.push("/dashboard/activity");
+                },
+            });
+        }
     };
 
     /* ---------- فرم ---------- */
@@ -200,7 +289,10 @@ export default function VendorInitialInfoForm() {
                     control={control}
                     render={({field, fieldState}) => (
                         <>
-                            <Select {...field} loading={lL} status={fieldState.error ? "error" : ""} className="w-1/2">
+                            <Select {...field} loading={lL} onChange={(val) => {
+                                field.onChange(val);
+                                reset(getEmptyForm(val));
+                            }} status={fieldState.error ? "error" : ""} className="w-1/2">
                                 {renderOptions(LegalEntityOpts)}
                             </Select>
                             {fieldState.error && (
@@ -333,7 +425,7 @@ export default function VendorInitialInfoForm() {
                     <div>
                         <label className="block mb-1">کد ملی</label>
                         <Controller
-                            name="national_id_code"
+                            name="national_id"
                             control={control}
                             render={({field, fieldState}) => (
                                 <>
@@ -1344,7 +1436,7 @@ export default function VendorInitialInfoForm() {
                     <div>
                         <label className="block mb-1">کد ملی</label>
                         <Controller
-                            name="national_id_code"
+                            name="national_id"
                             control={control}
                             render={({field, fieldState}) => (
                                 <>
@@ -1789,7 +1881,9 @@ export default function VendorInitialInfoForm() {
                 <Button htmlType="button" onClick={() => console.log("back")}>
                     ← بازگشت
                 </Button>
-                <Button type="primary" htmlType="submit">
+                <Button type="primary"
+                        loading={createVendor.isPending || updateVendor.isPending || formState.isSubmitting}
+                        htmlType="submit">
                     ثبت و ادامه →
                 </Button>
             </div>

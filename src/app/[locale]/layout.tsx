@@ -5,6 +5,7 @@ import type {Metadata} from "next";
 import {Providers} from "@/components/Providers";
 import "../../styles/globals.css"
 import {iranSans, robotoCondensed} from '@/utils/fonts';
+import React from "react";
 
 export const metadata: Metadata = {
     title: "Bakhtar",

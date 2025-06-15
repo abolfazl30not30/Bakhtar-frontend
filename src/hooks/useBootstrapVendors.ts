@@ -1,32 +1,38 @@
 import { useEffect } from "react";
 import { useMyVendors } from "@/hooks/vendors/useVendors";
 import { useVendorStore } from "@/store/vendorStore";
-import { useRouter } from "next/navigation";
-import { toastError } from "@/lib/toast";
-import { AxiosError } from "axios";
+import { useRouter, usePathname } from "next/navigation";
 
 export default function useBootstrapVendors() {
     const { setVendors, clearVendors } = useVendorStore();
-    const router = useRouter();
+    const router     = useRouter();
+    const pathname   = usePathname();
 
-    const { data, error, isSuccess } = useMyVendors();
+    const { data, isSuccess } = useMyVendors();
 
-    /* موفق: Vendorها را در Store بنویس */
     useEffect(() => {
-        if (isSuccess && data) {
-            setVendors(data);
+        if (!isSuccess) return;
+
+        /** اطمینان از آرایه‌بودن جواب */
+        const list =
+            data == null
+                ? []
+                : Array.isArray(data)
+                    ? data
+                    : [data];
+
+        if (list.length > 0) {
+            /* Vendor وجود دارد */
+            setVendors(list);
+            if (pathname === "/dashboard/initial-info") {
+                router.replace("/dashboard/activity");
+            }
+        } else {
+            /* Vendor وجود ندارد */
+            clearVendors();
+            if (pathname !== "/dashboard/initial-info") {
+                router.replace("/dashboard/initial-info");
+            }
         }
-    }, [isSuccess, data, setVendors]);
-
-    /* خطای 422 ⇒ یعنی Vendor برای این یوزر وجود ندارد */
-        useEffect(() => {
-               const axiosErr = error as AxiosError | undefined;
-
-                    if (axiosErr?.response?.status === 422) {
-                        clearVendors();
-                        router.replace("/dashboard/initial-info");
-                    } else if (axiosErr && axiosErr.response?.status !== 422) {
-                        toastError("خطا در بارگیری اطلاعات تامین‌کننده");
-                    }
-            }, [error, clearVendors, router]);
+    }, [isSuccess, data, setVendors, clearVendors, router, pathname]);
 }

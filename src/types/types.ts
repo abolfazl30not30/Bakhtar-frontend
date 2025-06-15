@@ -126,13 +126,13 @@ export interface Vendor {
     tax_registration_number: string;
     economic_code: string;
     registration_number: string;
-    registration_date: string;  // ISO
+    registration_date: string;
     workshop_insurance_number: string;
     vat_number: string;
     national_id_code: string;
     first_name: string;
     last_name: string;
-    birth_date: string;         // ISO
+    birth_date: string;
     passport_number: string;
     phone_number_1: string;
     phone_number_2: string;
@@ -178,7 +178,7 @@ export interface VendorCreatePayload
     legal_entity_type_id: number;
 }
 
-export type VendorUpdatePayload = VendorCreatePayload;
+export type VendorPayload = Partial<VendorCreatePayload>;
 
 /* ---------------------------------------------------------------
  *  Address

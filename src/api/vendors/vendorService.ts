@@ -1,8 +1,7 @@
 import apiClient from "@/lib/apiClient";
 import {
     Vendor,
-    VendorCreatePayload,
-    VendorUpdatePayload,
+    VendorPayload,
 } from "@/types/types";
 
 /* helper یک خطی برای GET لیستی */
@@ -17,7 +16,7 @@ const fetchList = <T,>(path: string) => async () => {
 export const getVendors = fetchList<Vendor[]>("/api/v1/vendors");
 
 /** POST /api/v1/vendors */
-export async function createVendor(body: VendorCreatePayload) {
+export async function createVendor(body: VendorPayload ) {
     const { data } = await apiClient.post<Vendor>("/api/v1/vendors", body);
     return data;
 }
@@ -29,7 +28,7 @@ export async function getVendor(id: number) {
 }
 
 /** PUT /api/v1/vendors/{id} */
-export async function updateVendor(id: number, body: VendorUpdatePayload) {
+export async function updateVendor(id: number, body: VendorPayload ) {
     const { data } = await apiClient.put<Vendor>(
         `/api/v1/vendors/${id}`,
         body
