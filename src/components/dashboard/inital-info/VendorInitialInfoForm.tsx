@@ -23,6 +23,7 @@ import {
 import {LookupItem} from "@/types/types";
 import {vendorToForm} from "@/utils/vendorToFrom";
 import {toastSuccess} from "@/lib/toast";
+import {useLocale} from "next-intl";
 
 const {Option} = Select;
 
@@ -195,6 +196,7 @@ const grid = "grid grid-cols-1 md:grid-cols-3 gap-4";
 export default function VendorInitialInfoForm() {
     /* ---------- store & router ---------- */
     const {vendors, setVendors} = useVendorStore();
+    const locale = useLocale() as 'fa' | 'en';
     const editingVendor = vendors.length > 0 ? vendors[0] : null;
     console.log("editingVendor", editingVendor);
     const router = useRouter();
@@ -222,7 +224,7 @@ export default function VendorInitialInfoForm() {
     const renderOptions = (list?: LookupItem[]) =>
         list?.map((o) => (
             <Option key={o.id} value={o.id}>
-                {o.title}
+                {locale==="fa"? o.title : o.en_title}
             </Option>
         ));
 

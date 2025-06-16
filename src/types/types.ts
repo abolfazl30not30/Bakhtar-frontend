@@ -335,7 +335,7 @@ export interface AgencyBrandPayload
  * ------------------------------------------------------------- */
 export interface Activity {
     id: number;
-    filename: string;
+    filename?: string;
     comments: string;
     activity_type: LookupItem;
     general_activity: LookupItem;

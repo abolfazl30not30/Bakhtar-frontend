@@ -39,8 +39,6 @@ interface PhoneForm {
 }
 
 
-
-
 export default function AuthPage() {
     const t = useTranslations('auth');
     const locale = useLocale() as 'fa' | 'en';
