@@ -38,5 +38,28 @@
     "errorCaptchaInvalid": "کد امنیتی نامعتبر است",
     "errorOtpRequired": "کد یکبار مصرف الزامی است",
     "errorOtpInvalid": "کد یکبار مصرف نامعتبر است"
+  },
+  "activities": {
+    "selectActivityType": "نوع فعالیت",
+    "selectGeneralActivity": "فعالیت عمومی",
+    "selectSpecificActivity": "فعالیت اختصاصی",
+    "comments": "توضیحات",
+    "operations": "عملیات",
+    "placeholderSelect": "انتخاب کنید",
+    "placeholderComments": "توضیحاتی در این باره بنویسید",
+    "editModeMessage": "شما در حالت ویرایش یک فعالیت هستید",
+    "exitEdit": "خروج از ویرایش",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ویرایش اطلاعات",
+    "toastEditSuccess": "فعالیت ویرایش شد",
+    "toastCreateSuccess": "فعالیت با موفقیت ثبت شد",
+    "toastDeleteSuccess": "حذف شد",
+    "fetchError": "خطا در واکشی فعالیت‌ها",
+    "validation": {
+      "activityTypeRequired": "نوع فعالیت الزامی است",
+      "generalActivityRequired": "فعالیت عمومی الزامی است",
+      "specificActivityRequired": "فعالیت اختصاصی الزامی است",
+      "commentsMax": "حداکثر ۵۰۰ کاراکتر"
+    }
   }
 }

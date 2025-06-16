@@ -1,27 +1,48 @@
-// components/VendorActivitiesForm.tsx
 "use client";
 
-import React, {useEffect, useRef, useState} from "react";
-import {Alert, Button, Divider, Input, Select, Spin, Table,} from "antd";
-import {FaPen, FaTrashCan} from "react-icons/fa6";
-import {Controller, FieldError, useForm, useWatch,} from "react-hook-form";
-import {yupResolver} from "@hookform/resolvers/yup";
-import type {ObjectSchema} from "yup";
+import React, {
+    useEffect,
+    useMemo,
+    useRef,
+    useState
+} from "react";
+import {
+    Alert,
+    Button,
+    Divider,
+    Input,
+    Select,
+    Spin,
+    Table
+} from "antd";
+import { FaPen, FaTrashCan } from "react-icons/fa6";
+import {
+    Controller,
+    FieldError,
+    useForm,
+    useWatch
+} from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import type { ObjectSchema } from "yup";
 import * as yup from "yup";
-import type {ColumnsType} from "antd/es/table";
-import {toastSuccess} from "@/lib/toast";
-import {useActivityTypes, useGeneralActivities, useSpecificActivities,} from "@/hooks/lookup/useLookup";
+import type { ColumnsType } from "antd/es/table";
+import { toastSuccess } from "@/lib/toast";
+import {
+    useActivityTypes,
+    useGeneralActivities,
+    useSpecificActivities
+} from "@/hooks/lookup/useLookup";
 import {
     useActivities,
     useCreateActivity,
     useDeleteActivity,
-    useUpdateActivity,
+    useUpdateActivity
 } from "@/hooks/activities/useActivities";
-import {Activity, ActivityPayload, LookupItem} from "@/types/types";
-import {useVendorStore} from "@/store/vendorStore";
-import {useLocale} from "next-intl";
+import { Activity, ActivityPayload, LookupItem } from "@/types/types";
+import { useVendorStore } from "@/store/vendorStore";
+import { useLocale, useTranslations } from "next-intl";
 
-const {Option} = Select;
+const { Option } = Select;
 
 /* ---------- types ---------- */
 interface ActivityRecordForm {
@@ -31,90 +52,102 @@ interface ActivityRecordForm {
     comments?: string;
 }
 
-/* ---------- validation ---------- */
+/* ---------- helpers ---------- */
 const getStatus = (err?: FieldError) => (err ? "error" : "");
 
-const schema: ObjectSchema<ActivityRecordForm> = yup
-    .object({
-        activity_type_id: yup.number().required("نوع فعالیت الزامی است"),
-        general_activity_id: yup.number().required("فعالیّت عمومی الزامی است"),
-        specific_activity_id: yup.number().required("فعالیّت اختصاصی الزامی است"),
-        comments: yup.string().max(500).optional(),
-    })
-    .required();
-
-/* ---------- component ---------- */
 export default function VendorActivitiesForm() {
-    /* فروشندهٔ انتخاب‌شده در استور */
-    const {vendors} = useVendorStore();
-    const vendorId = vendors[0]?.id;
-
+    /* locale & t() ---------------------------------------------------------- */
+    const t = useTranslations("activities");
     const locale = useLocale() as "fa" | "en";
 
-    /* --- react-hook-form setup --- */
+    /* فروشندهٔ انتخاب‌شده در استور ------------------------------------------- */
+    const { vendors } = useVendorStore();
+    const vendorId = vendors[0]?.id;
+
+    /* ---------- dynamic validation schema (after t is available) ----------- */
+    const schema: ObjectSchema<ActivityRecordForm> = useMemo(
+        () =>
+            yup
+                .object({
+                    activity_type_id: yup
+                        .number()
+                        .required(t("validation.activityTypeRequired")),
+                    general_activity_id: yup
+                        .number()
+                        .required(t("validation.generalActivityRequired")),
+                    specific_activity_id: yup
+                        .number()
+                        .required(t("validation.specificActivityRequired")),
+                    comments: yup
+                        .string()
+                        .max(500, t("validation.commentsMax"))
+                        .optional()
+                })
+                .required(),
+        [t]
+    );
+
+    /* --- react-hook-form setup -------------------------------------------- */
     const {
         handleSubmit,
         control,
         reset,
         setValue,
         clearErrors,
-        formState: {errors},
+        formState: { errors }
     } = useForm<ActivityRecordForm>({
         resolver: yupResolver(schema),
         defaultValues: {
             activity_type_id: undefined,
             general_activity_id: undefined,
             specific_activity_id: undefined,
-            comments: "",
-        },
+            comments: ""
+        }
     });
 
-    /* --- watch dependent selects --- */
+    /* --- watch dependent selects ------------------------------------------ */
     const selectedActivityType = useWatch({
         control,
-        name: "activity_type_id",
+        name: "activity_type_id"
     });
     const selectedGeneralActivity = useWatch({
         control,
-        name: "general_activity_id",
+        name: "general_activity_id"
     });
 
-    /* ---------- lookup queries ---------- */
+    /* ---------- lookup queries -------------------------------------------- */
     const {
         data: activityTypes = [],
-        isLoading: atLoading,
+        isLoading: atLoading
     } = useActivityTypes();
 
     const {
         data: generalActivities = [],
-        isLoading: gaLoading,
+        isLoading: gaLoading
     } = useGeneralActivities(selectedActivityType);
 
     const {
         data: specificActivities = [],
-        isLoading: saLoading,
+        isLoading: saLoading
     } = useSpecificActivities(selectedGeneralActivity);
 
-    /* ---------- CRUD queries ---------- */
+    /* ---------- CRUD queries ---------------------------------------------- */
     const {
         data: activities = [],
         isLoading: actLoading,
-        isError: actError,
+        isError: actError
     } = useActivities(vendorId);
 
     const createMut = useCreateActivity();
     const updateMut = useUpdateActivity();
     const deleteMut = useDeleteActivity();
 
-
+    /* ---------- map rows --------------------------------------------------- */
     const rows = activities.map((a: Activity) => ({
-        /* ---------- ids ---------- */
         id: a.id,
         activity_type_id: a.activity_type.id,
         general_activity_id: a.general_activity.id,
         specific_activity_id: a.specific_activity.id,
-
-        /* ---------- labels ---------- */
         activity_type_label:
             locale === "fa" ? a.activity_type.title : a.activity_type.en_title,
         general_activity_label:
@@ -123,26 +156,18 @@ export default function VendorActivitiesForm() {
             locale === "fa"
                 ? a.specific_activity.title
                 : a.specific_activity.en_title,
+        comments: a.comments
+    }));
 
-        comments: a.comments,
-    }))
-
-    /* ---------- local editing state ---------- */
-    const skipCascadeRef = useRef({
-        general: false,
-        specific: false,
-    });
-
+    /* ---------- local editing state --------------------------------------- */
+    const skipCascadeRef = useRef({ general: false, specific: false });
     const [editingId, setEditingId] = useState<number | null>(null);
 
     const startEdit = (recId: number) => {
-        const rec = rows.find((r) => r.id === recId);
+        const rec = rows.find(r => r.id === recId);
         if (!rec) return;
-
-        // ▶️ از این‌جا به بعد، یک بار پاک‌سازی را رد کن
         skipCascadeRef.current.general = true;
         skipCascadeRef.current.specific = true;
-
         setEditingId(rec.id);
         setValue("activity_type_id", rec.activity_type_id);
         setValue("general_activity_id", rec.general_activity_id);
@@ -155,7 +180,6 @@ export default function VendorActivitiesForm() {
             skipCascadeRef.current.general = false;
             return;
         }
-
         setValue("general_activity_id", undefined);
         setValue("specific_activity_id", undefined);
         clearErrors(["general_activity_id", "specific_activity_id"]);
@@ -166,30 +190,26 @@ export default function VendorActivitiesForm() {
             skipCascadeRef.current.specific = false;
             return;
         }
-
         setValue("specific_activity_id", undefined);
         clearErrors("specific_activity_id");
     }, [selectedGeneralActivity, setValue, clearErrors]);
 
-    /* ---------- helpers ---------- */
+    /* ---------- helpers ---------------------------------------------------- */
     const renderOptions = (list: LookupItem[]) =>
-        list.map((o) => (
+        list.map(o => (
             <Option key={o.id} value={o.id}>
                 {locale === "fa" ? o.title : o.en_title}
             </Option>
         ));
 
     const cancelEdit = () => {
-
         setEditingId(null);
         reset();
-
         skipCascadeRef.current.general = false;
         skipCascadeRef.current.specific = false;
     };
 
-
-    /* ---------- submit ---------- */
+    /* ---------- submit ----------------------------------------------------- */
     const onSubmit = (data: ActivityRecordForm) => {
         if (!vendorId) return;
 
@@ -199,58 +219,59 @@ export default function VendorActivitiesForm() {
             general_activity_id: data.general_activity_id!,
             specific_activity_id: data.specific_activity_id!,
             comments: data.comments ?? "",
-            filename: "",
+            filename: ""
         };
 
         if (editingId) {
             updateMut.mutate(
-                {id: editingId, body: payload},
+                { id: editingId, body: payload },
                 {
                     onSuccess: () => {
-                        toastSuccess("فعالیت ویرایش شد");
+                        toastSuccess(t("toastEditSuccess"));
                         setEditingId(null);
                         reset();
-                    },
+                    }
                 }
             );
         } else {
             createMut.mutate(payload, {
                 onSuccess: () => {
-                    toastSuccess("فعالیت با موفقیت ثبت شد");
+                    toastSuccess(t("toastCreateSuccess"));
                     reset();
-                },
+                }
             });
         }
     };
 
-
     const deleteRow = (id: number) => {
         if (!vendorId) return;
         deleteMut.mutate(
-            {id, vendorId},
-            {
-                onSuccess: () => toastSuccess("حذف شد"),
-            }
+            { id, vendorId },
+            { onSuccess: () => toastSuccess(t("toastDeleteSuccess")) }
         );
     };
 
-    const columns: ColumnsType<typeof rows[number]> =
-        [
+    /* ---------- table columns (memoised) ---------------------------------- */
+    const columns: ColumnsType<typeof rows[number]> = useMemo(
+        () => [
             {
-                title: "نوع فعالیت",
-                dataIndex: "activity_type_label",
+                title: t("selectActivityType"),
+                dataIndex: "activity_type_label"
             },
             {
-                title: "فعالیت عمومی",
-                dataIndex: "general_activity_label",
+                title: t("selectGeneralActivity"),
+                dataIndex: "general_activity_label"
             },
             {
-                title: "فعالیت اختصاصی",
-                dataIndex: "specific_activity_label",
+                title: t("selectSpecificActivity"),
+                dataIndex: "specific_activity_label"
             },
-            {title: "توضیحات", dataIndex: "comments"},
             {
-                title: "عملیات",
+                title: t("comments"),
+                dataIndex: "comments"
+            },
+            {
+                title: t("operations"),
                 key: "actions",
                 render: (_: unknown, record) => {
                     const isEditingRow = record.id === editingId;
@@ -259,14 +280,14 @@ export default function VendorActivitiesForm() {
                             <Button
                                 type="text"
                                 className="!text-yellow-400"
-                                icon={<FaPen/>}
+                                icon={<FaPen />}
                                 disabled={isEditingRow}
                                 onClick={() => !isEditingRow && startEdit(record.id)}
                             />
                             <Button
                                 type="text"
                                 danger
-                                icon={<FaTrashCan/>}
+                                icon={<FaTrashCan />}
                                 disabled={isEditingRow}
                                 onClick={() => !isEditingRow && deleteRow(record.id)}
                                 loading={
@@ -276,10 +297,13 @@ export default function VendorActivitiesForm() {
                             />
                         </div>
                     );
-                },
-            },
-        ]
+                }
+            }
+        ],
+        [t, editingId, deleteMut.isPending, deleteMut.variables]
+    );
 
+    /* ---------------------------------------------------------------------- */
     return (
         <div dir="rtl" className="w-full">
             {/* form */}
@@ -288,69 +312,71 @@ export default function VendorActivitiesForm() {
                     <Alert
                         type="info"
                         showIcon
-                        className="!mb-5 w-full md:w-1/2 "
+                        className="!mb-5 w-full md:w-1/2"
                         message={
                             <div className="flex items-center justify-between">
-                                <span>شما در حالت ویرایش یک فعالیت هستید</span>
+                                <span>{t("editModeMessage")}</span>
                                 <Button size="small" onClick={cancelEdit}>
-                                    خروج از ویرایش
+                                    {t("exitEdit")}
                                 </Button>
                             </div>
                         }
                     />
                 )}
+
                 {/* selects */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[0.9rem] text-right">
                     {/* نوع فعالیت */}
                     <div>
-                        <label className="block mb-1">نوع فعالیت</label>
+                        <label className="block mb-1">
+                            {t("selectActivityType")}
+                        </label>
                         <Controller
                             name="activity_type_id"
                             control={control}
-                            render={({field}) =>
-                                (
-                                    <Select
-                                        {...field}
-                                        allowClear
-                                        loading={atLoading}
-                                        className="w-full"
-                                        placeholder="انتخاب کنید"
-                                        status={getStatus(errors.activity_type_id)}
-                                        showSearch
-                                    >
-                                        {renderOptions(activityTypes)}
-                                    </Select>
-                                )
-                            }
+                            render={({ field }) => (
+                                <Select
+                                    {...field}
+                                    allowClear
+                                    loading={atLoading}
+                                    className="w-full"
+                                    placeholder={t("placeholderSelect")}
+                                    status={getStatus(errors.activity_type_id)}
+                                    showSearch
+                                >
+                                    {renderOptions(activityTypes)}
+                                </Select>
+                            )}
                         />
                         {errors.activity_type_id && (
-                            <span className="text-xs text-red-500">{errors.activity_type_id.message}</span>
+                            <span className="text-xs text-red-500">
+                {errors.activity_type_id.message}
+              </span>
                         )}
                     </div>
 
                     {/* فعالیت عمومی */}
                     <div>
-                        <label className="block mb-1">فعالیت عمومی</label>
+                        <label className="block mb-1">
+                            {t("selectGeneralActivity")}
+                        </label>
                         <Controller
                             name="general_activity_id"
                             control={control}
-                            render={({field}) =>
-                                (
-
-                                    <Select
-                                        {...field}
-                                        allowClear
-                                        loading={gaLoading}
-                                        className="w-full"
-                                        placeholder="انتخاب کنید"
-                                        status={getStatus(errors.general_activity_id)}
-                                        disabled={!selectedActivityType}
-                                        showSearch
-                                    >
-                                        {renderOptions(generalActivities)}
-                                    </Select>
-                                )
-                            }
+                            render={({ field }) => (
+                                <Select
+                                    {...field}
+                                    allowClear
+                                    loading={gaLoading}
+                                    className="w-full"
+                                    placeholder={t("placeholderSelect")}
+                                    status={getStatus(errors.general_activity_id)}
+                                    disabled={!selectedActivityType}
+                                    showSearch
+                                >
+                                    {renderOptions(generalActivities)}
+                                </Select>
+                            )}
                         />
                         {errors.general_activity_id && (
                             <span className="text-xs text-red-500">
@@ -361,17 +387,19 @@ export default function VendorActivitiesForm() {
 
                     {/* فعالیت اختصاصی */}
                     <div>
-                        <label className="block mb-1">فعالیت اختصاصی</label>
+                        <label className="block mb-1">
+                            {t("selectSpecificActivity")}
+                        </label>
                         <Controller
                             name="specific_activity_id"
                             control={control}
-                            render={({field}) => (
+                            render={({ field }) => (
                                 <Select
                                     {...field}
                                     allowClear
-                                    loading={gaLoading}
+                                    loading={saLoading}
                                     className="w-full"
-                                    placeholder="انتخاب کنید"
+                                    placeholder={t("placeholderSelect")}
                                     status={getStatus(errors.specific_activity_id)}
                                     disabled={!selectedGeneralActivity}
                                     showSearch
@@ -390,15 +418,15 @@ export default function VendorActivitiesForm() {
 
                 {/* توضیحات */}
                 <div className="text-[0.9rem] text-right">
-                    <label className="block mb-1">توضیحات</label>
+                    <label className="block mb-1">{t("comments")}</label>
                     <Controller
                         name="comments"
                         control={control}
-                        render={({field}) => (
+                        render={({ field }) => (
                             <Input.TextArea
                                 {...field}
                                 rows={4}
-                                placeholder="توضیحاتی در این باره بنویسید"
+                                placeholder={t("placeholderComments")}
                                 status={getStatus(errors.comments)}
                             />
                         )}
@@ -415,7 +443,11 @@ export default function VendorActivitiesForm() {
                     <Button
                         type="primary"
                         htmlType="submit"
-                        className={!editingId ? "!py-3 !px-10 !bg-main-green hover:!bg-side-green" : "!py-3 !px-10 !text-black !bg-main-yellow hover:!bg-main-yellow"}
+                        className={
+                            !editingId
+                                ? "!py-3 !px-10 !bg-main-green hover:!bg-side-green"
+                                : "!py-3 !px-10 !text-black !bg-main-yellow hover:!bg-main-yellow"
+                        }
                         disabled={
                             atLoading ||
                             gaLoading ||
@@ -425,18 +457,22 @@ export default function VendorActivitiesForm() {
                         }
                         loading={createMut.isPending || updateMut.isPending}
                     >
-                        {editingId ? "ویرایش اطلاعات" : "درج اطلاعات"}
+                        {editingId ? t("submitEdit") : t("submitInsert")}
                     </Button>
                 </div>
             </form>
 
-            <Divider/>
+            <Divider />
 
             {/* table */}
             {actLoading ? (
-                <Spin/>
+                <Spin />
             ) : actError ? (
-                <Alert type="error" showIcon message="خطا در واکشی فعالیت‌ها"/>
+                <Alert
+                    type="error"
+                    showIcon
+                    message={t("fetchError")}
+                />
             ) : (
                 <div className="w-full overflow-x-hidden">
                     <div className="overflow-x-auto">
@@ -444,10 +480,10 @@ export default function VendorActivitiesForm() {
                             rowKey="id"
                             columns={columns}
                             dataSource={rows}
-                            pagination={{pageSize: 8}}
+                            pagination={{ pageSize: 8 }}
                             className="!min-w-[800px]"
-                            scroll={{x: true}}
-                            rowClassName={(record) =>
+                            scroll={{ x: true }}
+                            rowClassName={record =>
                                 record.id === editingId ? "bg-yellow-100/60" : ""
                             }
                         />

@@ -39,5 +39,28 @@
     "errorCaptchaInvalid": "Invalid captcha",
     "errorOtpRequired": "OTP code is required",
     "errorOtpInvalid": "Invalid OTP code"
+  },
+  "activities": {
+    "selectActivityType": "Activity type",
+    "selectGeneralActivity": "General activity",
+    "selectSpecificActivity": "Specific activity",
+    "comments": "Comments",
+    "operations": "Actions",
+    "placeholderSelect": "Select...",
+    "placeholderComments": "Write some notes here",
+    "editModeMessage": "You are editing an activity",
+    "exitEdit": "Exit edit",
+    "submitInsert": "Add record",
+    "submitEdit": "Update record",
+    "toastEditSuccess": "Activity updated",
+    "toastCreateSuccess": "Activity saved successfully",
+    "toastDeleteSuccess": "Deleted",
+    "fetchError": "Failed to fetch activities",
+    "validation": {
+      "activityTypeRequired": "Activity type is required",
+      "generalActivityRequired": "General activity is required",
+      "specificActivityRequired": "Specific activity is required",
+      "commentsMax": "Maximum 500 characters"
+    }
   }
 }
