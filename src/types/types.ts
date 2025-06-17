@@ -252,7 +252,7 @@ export interface StaffPayload
         "id" | "gender" | "education_degree" | "position"
         > {
     vendor_id: number;
-    gender_id: number;
+    gender_id?: number;
     education_degree_id: number;
     position_id: number;
 }
