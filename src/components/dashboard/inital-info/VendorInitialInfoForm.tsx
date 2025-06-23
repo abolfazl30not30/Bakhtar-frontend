@@ -24,6 +24,7 @@ import {LookupItem} from "@/types/types";
 import {vendorToForm} from "@/utils/vendorToFrom";
 import {toastSuccess} from "@/lib/toast";
 import {useLocale} from "next-intl";
+import clsx from "clsx";
 
 
 const {Option} = Select;
@@ -279,9 +280,8 @@ export default function VendorInitialInfoForm() {
 
     /* ---------- فرم ---------- */
     return (
-        <div dir="rtl" className="p-6 bg-white shadow rounded text-[0.9rem] !text-right">
+        <div dir={locale === "fa" ? "rtl" : "ltr"} className={clsx("p-6 bg-white shadow rounded text-[0.9rem]",locale ==="fa" ? "text-right" : "text-left")}>
             <form
-
                 onSubmit={handleSubmit(onSubmit)}
                 className="space-y-6"
             >

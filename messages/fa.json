@@ -62,5 +62,191 @@
       "commentsMax": "حداکثر ۵۰۰ کاراکتر"
     },
     "vendorType": "نوع تامین کننده"
+  },
+  "staff": {
+    "table": {
+      "position": "سمت",
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "idOrPassport": "کدملی/شماره پاسپورت",
+      "educationDegree": "مدرک تحصیلی",
+      "phone": "تلفن",
+      "mobile": "شماره همراه",
+      "operations": "عملیات"
+    },
+    "nationalId": "کد ملی",
+    "passportNumber": "شماره پاسپورت",
+    "email": "ایمیل",
+    "comments": "توضیحات",
+    "placeholderSelect": "انتخاب کنید",
+    "warningLegal": "درج اطلاعات مدیر عامل و تمام اعضای هیئت مدیره اجباری است",
+    "editModeMessage": "شما در حالت ویرایش یک رکورد هستید",
+    "exitEdit": "خروج از ویرایش",
+    "cancel": "لغو",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ویرایش اطلاعات",
+    "toastEditSuccess": "رکورد ویرایش شد",
+    "toastCreateSuccess": "رکورد ذخیره شد",
+    "toastDeleteSuccess": "حذف شد",
+    "fetchError": "خطا در واکشی لیست پرسنل",
+    "confirmDeleteTitle": "حذف سطر",
+    "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
+    "validation": {
+      "positionRequired": "سمت الزامی است",
+      "firstNameRequired": "نام الزامی است",
+      "lastNameRequired": "نام خانوادگی الزامی است",
+      "nationalIdDigits": "کد ملی باید ۱۰ رقم باشد",
+      "nationalIdRequired": "کد ملی الزامی است",
+      "passportRequired": "شماره پاسپورت الزامی است",
+      "educationDegreeRequired": "مدرک تحصیلی الزامی است",
+      "phoneRequired": "شماره تلفن الزامی است",
+      "mobileRequired": "شماره همراه الزامی است",
+      "emailInvalid": "ایمیل نامعتبر است",
+      "commentsMax": "حداکثر 500 کارکتر وارد شود"
+    }
+  },
+  "brands": {
+    "table": {
+      "brand": "برند",
+      "comments": "توضیحات",
+      "operations": "عملیات"
+    },
+    "placeholderSelectBrand": "انتخاب برند",
+    "manualBrand": "نام برند (در صورت نبودن)",
+    "placeholderManualBrand": "نام برند را وارد کنید",
+    "comments": "توضیحات",
+    "helper": {
+      "noAgencyNeeded": "برندهایی که در قسمت نمایندگی وارد شده است نیازی به درج در این قسمت ندارند.",
+      "emailAdmin": "در صورت عدم وجود برند در لیست از طریق ایمیل example@google.com با ادمین در ارتباط باشید."
+    },
+    "editModeMessage": "شما در حالت ویرایش هستید",
+    "exitEdit": "خروج از ویرایش",
+    "cancel": "لغو",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ویرایش اطلاعات",
+    "toastEditSuccess": "رکورد ویرایش شد",
+    "toastCreateSuccess": "رکورد ذخیره شد",
+    "toastDeleteSuccess": "حذف شد",
+    "fetchError": "خطا در بارگذاری داده‌ها",
+    "confirmDeleteTitle": "حذف برند",
+    "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
+    "validation": {
+      "brandOrManual": "حداقل یکی از دو فیلد «برند» یا «نام دستی» باید پر شود"
+    }
+  },
+  "agencies": {
+    "yes": "بله",
+    "no": "خیر",
+    "table": {
+      "brand": "برند",
+      "agencyType": "نوع نمایندگی",
+      "start": "شروع",
+      "end": "پایان",
+      "file": "فایل",
+      "operations": "عملیات"
+    },
+    "placeholderSelectBrand": "انتخاب برند",
+    "placeholderSelectAgencyType": "انتخاب نوع نمایندگی",
+    "upload": {
+      "title": "بارگذاری نامه نمایندگی یا اسناد",
+      "subtitle": "فایل را بکشید یا انتخاب کنید"
+    },
+    "questions": {
+      "isoCert": "آیا گواهینامه‌های مدیریت کیفیت، زیست‌محیطی و ... را اخذ نموده‌اید؟",
+      "iranStd": "آیا محصول تولیدی دارای کد استاندارد ایران می‌باشد؟",
+      "guarantee": "آیا محصول دارای ضمانت‌نامه کیفیت (گارانتی) می‌باشد؟",
+      "warranty": "آیا محصول خدمات پس از فروش (وارنتی) دارد؟",
+      "specStd": "آیا محصول بر اساس استاندارد خاصی ارائه می‌شود؟"
+    },
+    "editModeMessage": "شما در حالت ویرایش هستید",
+    "exitEdit": "خروج از ویرایش",
+    "cancel": "لغو",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ثبت اطلاعات",
+    "toastEditSuccess": "رکورد ویرایش شد",
+    "toastCreateSuccess": "رکورد ذخیره شد",
+    "toastDeleteSuccess": "حذف شد",
+    "downloadError": "دانلود نشد",
+    "fetchError": "خطا در بارگذاری داده‌ها",
+    "confirmDeleteTitle": "حذف نمایندگی",
+    "confirmDeleteContent": "از حذف این سطر مطمئن هستید؟",
+    "validation": {
+      "brandRequired": "انتخاب برند الزامی است",
+      "startRequired": "تاریخ شروع الزامی است",
+      "endRequired": "تاریخ پایان الزامی است",
+      "agencyTypeRequired": "نوع نمایندگی الزامی است"
+    }
+  },
+  "addresses": {
+    "table": {
+      "addressType": "نوع آدرس",
+      "country": "کشور",
+      "province": "استان",
+      "provinceDistrict": "استان / منطقه",
+      "district": "منطقه",
+      "city": "شهر",
+      "postal": "کدپستی",
+      "phone1": "تلفن ۱",
+      "phone2": "تلفن ۲",
+      "phone3": "تلفن ۳",
+      "mobile": "موبایل",
+      "fax": "فکس",
+      "address": "نشانی",
+      "operations": "عملیات"
+    },
+    "editModeMessage": "شما در حالت ویرایش یک آدرس هستید",
+    "exitEdit": "خروج از ویرایش",
+    "cancel": "لغو",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ثبت اطلاعات",
+    "toastEditSuccess": "آدرس ویرایش شد",
+    "toastCreateSuccess": "آدرس ذخیره شد",
+    "toastDeleteSuccess": "آدرس حذف شد",
+    "fetchError": "خطا در بارگذاری آدرس‌ها",
+    "confirmDeleteTitle": "حذف آدرس",
+    "confirmDeleteContent": "آیا از حذف این آدرس مطمئن هستید؟",
+    "validation": {
+      "addressTypeRequired": "نوع آدرس الزامی است",
+      "countryRequired": "کشور الزامی است",
+      "provinceRequired": "استان الزامی است",
+      "cityRequired": "شهر الزامی است",
+      "districtRequired": "منطقه الزامی است",
+      "postalInvalid": "کدپستی نامعتبر است",
+      "postalRequired": "کدپستی الزامی است",
+      "phoneRequired": "تلفن ۱ الزامی است",
+      "addressRequired": "نشانی الزامی است"
+    }
+  },
+  "bank": {
+    "yes": "بله",
+    "table": {
+      "bank": "نام بانک",
+      "branch": "شعبه",
+      "account": "شماره حساب",
+      "iban": "شماره شبا",
+      "card": "شماره کارت",
+      "primary": "حساب اصلی",
+      "comments": "توضیحات",
+      "operations": "عملیات"
+    },
+    "editModeMessage": "شما در حالت ویرایش یک حساب هستید",
+    "exitEdit": "خروج از ویرایش",
+    "cancel": "لغو",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ثبت اطلاعات",
+    "toastEditSuccess": "حساب ویرایش شد",
+    "toastCreateSuccess": "حساب ذخیره شد",
+    "toastDeleteSuccess": "حذف شد",
+    "fetchError": "خطا در بارگذاری اطلاعات",
+    "confirmDeleteTitle": "حذف حساب",
+    "confirmDeleteContent": "آیا از حذف این حساب مطمئن هستید؟",
+    "validation": {
+      "bankRequired": "نام بانک الزامی است",
+      "branchRequired": "نام شعبه الزامی است",
+      "accountRequired": "شماره حساب الزامی است",
+      "ibanRequired": "شماره شبا الزامی است",
+      "cardRequired": "شماره کارت الزامی است",
+      "numbersOnly": "فقط عدد مجاز است"
+    }
   }
 }

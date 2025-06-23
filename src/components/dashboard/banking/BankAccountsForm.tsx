@@ -1,66 +1,95 @@
-// components/BankAccountsForm.tsx
 "use client";
 
-import React, {useCallback, useMemo, useState} from "react";
-import {Alert, Button, Checkbox, Divider, Input, Space, Spin, Table,} from "antd";
-import {FaPen, FaTrashCan} from "react-icons/fa6";
-import {Controller, FieldError, useForm,} from "react-hook-form";
-import {yupResolver} from "@hookform/resolvers/yup";
-import type {ObjectSchema} from "yup";
+import React, { useCallback, useMemo, useState } from "react";
+import {
+    Alert,
+    Button,
+    Checkbox,
+    Divider,
+    Input,
+    Space,
+    Spin,
+    Table
+} from "antd";
+import { FaPen, FaTrashCan } from "react-icons/fa6";
+import {
+    Controller,
+    FieldError,
+    useForm
+} from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import type {ColumnsType} from "antd/es/table";
-import {toastSuccess} from "@/lib/toast";
+import type { ObjectSchema } from "yup";
+import type { ColumnsType } from "antd/es/table";
+import { toastSuccess } from "@/lib/toast";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 
 import {
     useBankInformations,
     useCreateBankInformation,
     useDeleteBankInformation,
-    useUpdateBankInformation,
+    useUpdateBankInformation
 } from "@/hooks/bankInformations/useBankInformations";
-import {BankAccount, BankInformationPayload} from "@/types/types";
-import {useVendorStore} from "@/store/vendorStore";
+import { BankAccount, BankInformationPayload } from "@/types/types";
+import { useVendorStore } from "@/store/vendorStore";
+import { useLocale, useTranslations } from "next-intl";
 
 const getStatus = (e?: FieldError) => (e ? "error" : "");
 
 type BankFormValues = Omit<BankAccount, "id">;
 
-const schema: ObjectSchema<BankFormValues> = yup
-    .object({
-        bank_name: yup.string().required("نام بانک الزامی است"),
-        branch: yup.string().required("نام شعبه الزامی است"),
-        account_number: yup
-            .string()
-            .matches(/^\d+$/, "فقط عدد مجاز است")
-            .required("شماره حساب الزامی است"),
-        iban_number: yup.string().required("شماره شبا الزامی است"),
-        card_number: yup.string().required("شماره کارت الزامی است"),
-        comments: yup.string().max(500),
-        is_primary_account: yup.boolean().default(false),
-    })
-    .required();
-
 export default function BankAccountsForm() {
-    const {vendors} = useVendorStore();
+    const t = useTranslations("bank");
+    const locale = useLocale() as "fa" | "en";
+
+    /* ---------- schema ---------- */
+    const schema: ObjectSchema<BankFormValues> = useMemo(
+        () =>
+            yup
+                .object({
+                    bank_name: yup
+                        .string()
+                        .required(t("validation.bankRequired")),
+                    branch: yup.string().required(t("validation.branchRequired")),
+                    account_number: yup
+                        .string()
+                        .matches(/^\d+$/, t("validation.numbersOnly"))
+                        .required(t("validation.accountRequired")),
+                    iban_number: yup
+                        .string()
+                        .required(t("validation.ibanRequired")),
+                    card_number: yup
+                        .string()
+                        .required(t("validation.cardRequired")),
+                    comments: yup.string().max(500),
+                    is_primary_account: yup.boolean().default(false)
+                })
+                .required(),
+        [t]
+    );
+
+    /* ---------- vendor ---------- */
+    const { vendors } = useVendorStore();
     const vendorId = vendors[0]?.id;
 
-    /* lookup و CRUD hooks */
+    /* ---------- CRUD hooks ---------- */
     const {
         data: accounts = [],
         isLoading: listLoading,
-        isError: listError,
+        isError: listError
     } = useBankInformations(vendorId);
+
     const createMut = useCreateBankInformation();
     const updateMut = useUpdateBankInformation();
     const deleteMut = useDeleteBankInformation();
 
-    /* react-hook-form */
+    /* ---------- form ---------- */
     const {
         handleSubmit,
         control,
         reset,
         setValue,
-        formState: {errors},
+        formState: { errors }
     } = useForm<BankFormValues>({
         resolver: yupResolver(schema),
         defaultValues: {
@@ -70,18 +99,17 @@ export default function BankAccountsForm() {
             iban_number: "",
             card_number: "",
             comments: "",
-            is_primary_account: false,
-        },
+            is_primary_account: false
+        }
     });
 
-    /* state برای ویرایش و حذف */
+    /* ---------- editing state ---------- */
     const [editingId, setEditingId] = useState<number | null>(null);
     const [toDeleteId, setToDeleteId] = useState<number | null>(null);
 
-    /* پر کردن فرم در ویرایش */
     const startEdit = useCallback(
         (id: number) => {
-            const rec = accounts.find((a) => a.id === id);
+            const rec = accounts.find(a => a.id === id);
             if (!rec) return;
             setEditingId(id);
             setValue("bank_name", rec.bank_name);
@@ -100,51 +128,49 @@ export default function BankAccountsForm() {
         reset();
     };
 
-    /* ارسال فرم */
+    /* ---------- submit ---------- */
     const onSubmit = (data: BankFormValues) => {
         if (!vendorId) return;
         const payload: BankInformationPayload = {
             vendor_id: vendorId,
             comments: data.comments ?? "",
-            ...data,
+            ...data
         };
+
         if (editingId !== null) {
             updateMut.mutate(
-                {id: editingId, body: payload},
+                { id: editingId, body: payload },
                 {
                     onSuccess: () => {
-                        toastSuccess("حساب ویرایش شد");
+                        toastSuccess(t("toastEditSuccess"));
                         cancelEdit();
-                    },
+                    }
                 }
             );
         } else {
             createMut.mutate(payload, {
                 onSuccess: () => {
-                    toastSuccess("حساب ذخیره شد");
+                    toastSuccess(t("toastCreateSuccess"));
                     reset();
-                },
+                }
             });
         }
     };
 
-    /* ردیف‌ها */
-    const rows = useMemo(() => accounts, [accounts]);
-
-    /* ستون‌ها */
+    /* ---------- table ---------- */
     const columns: ColumnsType<BankAccount> = [
-        {title: "نام بانک", dataIndex: "bank_name"},
-        {title: "شعبه", dataIndex: "branch"},
-        {title: "شماره حساب", dataIndex: "account_number"},
-        {title: "شماره شبا", dataIndex: "iban_number"},
-        {title: "شماره کارت", dataIndex: "card_number"},
+        { title: t("table.bank"), dataIndex: "bank_name" },
+        { title: t("table.branch"), dataIndex: "branch" },
+        { title: t("table.account"), dataIndex: "account_number" },
+        { title: t("table.iban"), dataIndex: "iban_number" },
+        { title: t("table.card"), dataIndex: "card_number" },
         {
-            title: "حساب اصلی",
+            title: t("table.primary"),
             dataIndex: "is_primary_account",
-            render: (val: boolean) => (val ? "بله" : "—"),
+            render: (val: boolean) => (val ? t("yes") : "—")
         },
         {
-            title: "عملیات",
+            title: t("table.operations"),
             key: "actions",
             render: (_: unknown, record) => {
                 const isEditing = record.id === editingId;
@@ -152,7 +178,7 @@ export default function BankAccountsForm() {
                     <Space>
                         <Button
                             type="text"
-                            icon={<FaPen/>}
+                            icon={<FaPen />}
                             disabled={isEditing}
                             className="!text-yellow-400"
                             onClick={() => startEdit(record.id)}
@@ -160,7 +186,7 @@ export default function BankAccountsForm() {
                         <Button
                             type="text"
                             danger
-                            icon={<FaTrashCan/>}
+                            icon={<FaTrashCan />}
                             disabled={isEditing}
                             onClick={() => setToDeleteId(record.id)}
                             loading={
@@ -170,13 +196,14 @@ export default function BankAccountsForm() {
                         />
                     </Space>
                 );
-            },
-        },
+            }
+        }
     ];
 
+    /* ---------- render ---------- */
     return (
-        <div dir="rtl" className="w-full">
-            {/* فرم */}
+        <div dir={locale === "fa" ? "rtl" : "ltr"} className={"w-full text-[0.9rem] rtl:text-right ltr:text-left"}>
+            {/* form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {editingId !== null && (
                     <Alert
@@ -185,27 +212,24 @@ export default function BankAccountsForm() {
                         className="!mb-4 w-full md:w-1/2"
                         message={
                             <div className="flex justify-between items-center">
-                                <span>شما در حالت ویرایش یک حساب هستید</span>
+                                <span>{t("editModeMessage")}</span>
                                 <Button size="small" onClick={cancelEdit}>
-                                    خروج از ویرایش
+                                    {t("exitEdit")}
                                 </Button>
                             </div>
                         }
                     />
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[0.9rem] text-right">
-                    {/* بانک */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {/* bank name */}
                     <div>
-                        <label className="block mb-1">نام بانک</label>
+                        <label className="block mb-1">{t("table.bank")}</label>
                         <Controller
                             name="bank_name"
                             control={control}
-                            render={({field}) => (
-                                <Input
-                                    {...field}
-                                    status={getStatus(errors.bank_name)}
-                                />
+                            render={({ field }) => (
+                                <Input {...field} status={getStatus(errors.bank_name)} />
                             )}
                         />
                         {errors.bank_name && (
@@ -215,17 +239,14 @@ export default function BankAccountsForm() {
                         )}
                     </div>
 
-                    {/* شعبه */}
+                    {/* branch */}
                     <div>
-                        <label className="block mb-1">شعبه</label>
+                        <label className="block mb-1">{t("table.branch")}</label>
                         <Controller
                             name="branch"
                             control={control}
-                            render={({field}) => (
-                                <Input
-                                    {...field}
-                                    status={getStatus(errors.branch)}
-                                />
+                            render={({ field }) => (
+                                <Input {...field} status={getStatus(errors.branch)} />
                             )}
                         />
                         {errors.branch && (
@@ -235,13 +256,13 @@ export default function BankAccountsForm() {
                         )}
                     </div>
 
-                    {/* شماره حساب */}
+                    {/* account number */}
                     <div>
-                        <label className="block mb-1">شماره حساب</label>
+                        <label className="block mb-1">{t("table.account")}</label>
                         <Controller
                             name="account_number"
                             control={control}
-                            render={({field}) => (
+                            render={({ field }) => (
                                 <Input
                                     {...field}
                                     status={getStatus(errors.account_number)}
@@ -255,17 +276,14 @@ export default function BankAccountsForm() {
                         )}
                     </div>
 
-                    {/* شماره شبا */}
+                    {/* iban */}
                     <div>
-                        <label className="block mb-1">شماره شبا</label>
+                        <label className="block mb-1">{t("table.iban")}</label>
                         <Controller
                             name="iban_number"
                             control={control}
-                            render={({field}) => (
-                                <Input
-                                    {...field}
-                                    status={getStatus(errors.iban_number)}
-                                />
+                            render={({ field }) => (
+                                <Input {...field} status={getStatus(errors.iban_number)} />
                             )}
                         />
                         {errors.iban_number && (
@@ -275,17 +293,14 @@ export default function BankAccountsForm() {
                         )}
                     </div>
 
-                    {/* شماره کارت */}
+                    {/* card */}
                     <div>
-                        <label className="block mb-1">شماره کارت</label>
+                        <label className="block mb-1">{t("table.card")}</label>
                         <Controller
                             name="card_number"
                             control={control}
-                            render={({field}) => (
-                                <Input
-                                    {...field}
-                                    status={getStatus(errors.card_number)}
-                                />
+                            render={({ field }) => (
+                                <Input {...field} status={getStatus(errors.card_number)} />
                             )}
                         />
                         {errors.card_number && (
@@ -295,31 +310,31 @@ export default function BankAccountsForm() {
                         )}
                     </div>
 
-                    {/* حساب اصلی */}
+                    {/* primary account */}
                     <div className="flex items-center mt-6">
                         <Controller
                             name="is_primary_account"
                             control={control}
-                            render={({field: {value, onChange, ...rest}}) => (
+                            render={({ field: { value, onChange, ...rest } }) => (
                                 <Checkbox
                                     checked={value}
-                                    onChange={(e) => onChange(e.target.checked)}
+                                    onChange={e => onChange(e.target.checked)}
                                     {...rest}
                                 >
-                                    حساب اصلی
+                                    {t("table.primary")}
                                 </Checkbox>
                             )}
                         />
                     </div>
                 </div>
 
-                {/* توضیحات */}
-                <div className="text-[0.9rem] text-right">
-                    <label className="block mb-1">توضیحات</label>
+                {/* comments */}
+                <div className="text-[0.9rem]">
+                    <label className="block mb-1">{t("table.comments")}</label>
                     <Controller
                         name="comments"
                         control={control}
-                        render={({field}) => (
+                        render={({ field }) => (
                             <Input.TextArea
                                 {...field}
                                 rows={3}
@@ -334,49 +349,45 @@ export default function BankAccountsForm() {
                     )}
                 </div>
 
-                {/* دکمه ثبت/ویرایش */}
+                {/* buttons */}
                 <div className="flex justify-end gap-2 mt-4">
                     {editingId !== null && (
-                        <Button onClick={cancelEdit}>لغو</Button>
+                        <Button onClick={cancelEdit}>{t("cancel")}</Button>
                     )}
                     <Button
                         type="primary"
                         htmlType="submit"
                         className={
-                            editingId
-                                ? "!bg-main-yellow !text-black"
-                                : "!bg-main-green"
+                            editingId ? "!bg-main-yellow !text-black" : "!bg-main-green"
                         }
                         disabled={
-                            listLoading ||
-                            createMut.isPending ||
-                            updateMut.isPending
+                            listLoading || createMut.isPending || updateMut.isPending
                         }
                         loading={createMut.isPending || updateMut.isPending}
                     >
-                        {editingId ? "ثبت اطلاعات" : "درج اطلاعات"}
+                        {editingId ? t("submitEdit") : t("submitInsert")}
                     </Button>
                 </div>
             </form>
 
-            <Divider/>
+            <Divider />
 
-            {/* جدول */}
+            {/* table */}
             {listLoading ? (
-                <Spin/>
+                <Spin />
             ) : listError ? (
-                <Alert type="error" showIcon message="خطا در بارگذاری اطلاعات"/>
+                <Alert type="error" showIcon message={t("fetchError")} />
             ) : (
                 <>
                     <div className="overflow-x-auto">
                         <Table
                             rowKey="id"
                             columns={columns}
-                            dataSource={rows}
-                            pagination={{pageSize: 5}}
+                            dataSource={accounts}
+                            pagination={{ pageSize: 5 }}
                             className="!min-w-[850px]"
-                            scroll={{x: true}}
-                            rowClassName={(r) =>
+                            scroll={{ x: true }}
+                            rowClassName={r =>
                                 r.id === editingId ? "bg-yellow-100/60" : ""
                             }
                         />
@@ -384,14 +395,14 @@ export default function BankAccountsForm() {
 
                     <ConfirmDeleteModal
                         open={toDeleteId !== null}
-                        title="حذف حساب"
-                        content="آیا از حذف این حساب مطمئن هستید؟"
+                        title={t("confirmDeleteTitle")}
+                        content={t("confirmDeleteContent")}
                         onCancel={() => setToDeleteId(null)}
                         onConfirm={() => {
                             if (toDeleteId !== null && vendorId) {
                                 deleteMut.mutate(
-                                    {id: toDeleteId, vendorId},
-                                    {onSuccess: () => toastSuccess("حذف شد")}
+                                    { id: toDeleteId, vendorId },
+                                    { onSuccess: () => toastSuccess(t("toastDeleteSuccess")) }
                                 );
                             }
                             setToDeleteId(null);
@@ -402,5 +413,3 @@ export default function BankAccountsForm() {
         </div>
     );
 }
-
-
