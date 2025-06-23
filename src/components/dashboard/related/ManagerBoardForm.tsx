@@ -1,27 +1,23 @@
 // components/ManagerBoardForm.tsx
 "use client";
 
-import React, { useMemo, useState, useCallback } from "react";
-import { Alert, Button, Divider, Input, Select, Space, Spin, Table } from "antd";
-import { FaPen, FaTrashCan } from "react-icons/fa6";
-import { Controller, FieldError, useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import React, {useCallback, useMemo, useState} from "react";
+import {Alert, Button, Divider, Input, Select, Space, Spin, Table} from "antd";
+import {FaPen, FaTrashCan} from "react-icons/fa6";
+import {Controller, FieldError, useForm} from "react-hook-form";
+import {yupResolver} from "@hookform/resolvers/yup";
+import type {ObjectSchema} from "yup";
 import * as yup from "yup";
-import type { ObjectSchema } from "yup";
-import type { ColumnsType } from "antd/es/table";
-import { toastSuccess } from "@/lib/toast";
+import type {ColumnsType} from "antd/es/table";
+import {toastSuccess} from "@/lib/toast";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 
-import { useStaffPositions, useEducationDegrees } from "@/hooks/lookup/useLookup";
-import {
-    useStaffs,
-    useCreateStaff,
-    useUpdateStaff,
-    useDeleteStaff,
-} from "@/hooks/staffs/useStaffs";
-import { Staff, StaffPayload, LookupItem } from "@/types/types";
-import { useVendorStore } from "@/store/vendorStore";
-import { useLocale } from "next-intl";
+import {useEducationDegrees, useStaffPositions} from "@/hooks/lookup/useLookup";
+import {useCreateStaff, useDeleteStaff, useStaffs, useUpdateStaff,} from "@/hooks/staffs/useStaffs";
+import {LookupItem, Staff, StaffPayload} from "@/types/types";
+import {useVendorStore} from "@/store/vendorStore";
+import {useLocale} from "next-intl";
+import {PiWarningCircleFill} from "react-icons/pi";
 
 /* ---------- helpers ---------- */
 const getStatus = (e?: FieldError) => (e ? "error" : "");
@@ -43,11 +39,12 @@ interface StaffForm {
 /* ---------- component ---------- */
 export default function ManagerBoardForm() {
     /* vendor context */
-    const { vendors } = useVendorStore();
+    const {vendors} = useVendorStore();
     const vendor = vendors[0];
     const vendorId = vendor?.id;
     const legalEntityTypeId = vendor?.legal_entity_type?.id;
     const isDomestic = !(legalEntityTypeId === 1 || legalEntityTypeId === 2); // ایرانی؟
+    const isLegal = legalEntityTypeId === 3 || legalEntityTypeId === 2;
     const [toDeleteId, setToDeleteId] = useState<number | null>(null);
 
     const locale = useLocale() as "fa" | "en";
@@ -103,7 +100,7 @@ export default function ManagerBoardForm() {
         control,
         reset,
         setValue,
-        formState: { errors },
+        formState: {errors},
     } = useForm<StaffForm>({
         resolver: yupResolver(schema),
         defaultValues: {
@@ -212,7 +209,7 @@ export default function ManagerBoardForm() {
 
         if (editingId) {
             updateMut.mutate(
-                { id: editingId, body: payload },
+                {id: editingId, body: payload},
                 {
                     onSuccess: () => {
                         toastSuccess("رکورد ویرایش شد");
@@ -232,16 +229,16 @@ export default function ManagerBoardForm() {
 
     /* ---------- table columns ---------- */
     const columns: ColumnsType<typeof rows[number]> = [
-        { title: "سمت", dataIndex: "position_label" },
-        { title: "نام", dataIndex: "first_name" },
-        { title: "نام خانوادگی", dataIndex: "last_name" },
+        {title: "سمت", dataIndex: "position_label"},
+        {title: "نام", dataIndex: "first_name"},
+        {title: "نام خانوادگی", dataIndex: "last_name"},
         {
-            title:"كدملی/شماره پاسپورت",
-            render: (_, r) => ( r?.national_id || r?.passport_number),
+            title: "كدملی/شماره پاسپورت",
+            render: (_, r) => (r?.national_id || r?.passport_number),
         },
-        { title: "مدرک تحصیلی", dataIndex: "education_degree_label" },
-        { title: "تلفن", dataIndex: "phone_number" },
-        { title: "شماره همراه", dataIndex: "mobile_number" },
+        {title: "مدرک تحصیلی", dataIndex: "education_degree_label"},
+        {title: "تلفن", dataIndex: "phone_number"},
+        {title: "شماره همراه", dataIndex: "mobile_number"},
         {
             title: "عملیات",
             key: "actions",
@@ -253,14 +250,14 @@ export default function ManagerBoardForm() {
                             type="text"
                             disabled={isEditingRow}
                             className="!text-yellow-400"
-                            icon={<FaPen />}
+                            icon={<FaPen/>}
                             onClick={() => startEdit(record.id)}
                         />
                         <Button
                             type="text"
                             danger
                             disabled={isEditingRow}
-                            icon={<FaTrashCan />}
+                            icon={<FaTrashCan/>}
                             // به‌جای حذف مستقیم، آی‌دی را برای نمایش مودال ست می‌کنیم
                             onClick={() => setToDeleteId(record.id)}
                         />
@@ -272,7 +269,15 @@ export default function ManagerBoardForm() {
 
     /* ---------- render ---------- */
     return (
-        <div dir="rtl" className="w-full">
+        <div dir="rtl" className="w-full text-[0.9rem] text-right">
+            {
+                isLegal && (
+                    <div className="mb-5 flex items-center gap-2">
+                        <PiWarningCircleFill className="text-[1.5rem] text-main-yellow"/>
+                        <span className="text-[0.8rem] text-side-green">درج اطلاعات مدیر عامل و تمام اعضای هیئت مدیره اجباری است</span>
+                    </div>
+                )
+            }
             {/* form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {editingId !== null && (
@@ -292,14 +297,14 @@ export default function ManagerBoardForm() {
                 )}
 
                 {/* row 1 */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[0.9rem] text-right">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 ">
                     {/* position */}
                     <div>
                         <label className="block mb-1">سمت</label>
                         <Controller
                             name="position_id"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Select
                                     {...field}
                                     className="w-full"
@@ -326,8 +331,8 @@ export default function ManagerBoardForm() {
                         <Controller
                             name="first_name"
                             control={control}
-                            render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.first_name)} />
+                            render={({field}) => (
+                                <Input {...field} status={getStatus(errors.first_name)}/>
                             )}
                         />
                         {errors.first_name && (
@@ -341,8 +346,8 @@ export default function ManagerBoardForm() {
                         <Controller
                             name="last_name"
                             control={control}
-                            render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.last_name)} />
+                            render={({field}) => (
+                                <Input {...field} status={getStatus(errors.last_name)}/>
                             )}
                         />
                         {errors.last_name && (
@@ -361,7 +366,7 @@ export default function ManagerBoardForm() {
                         <Controller
                             name={isDomestic ? "national_id" : "passport_number"}
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Input
                                     {...field}
                                     status={getStatus(
@@ -388,7 +393,7 @@ export default function ManagerBoardForm() {
                         <Controller
                             name="education_degree_id"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Select
                                     {...field}
                                     className="w-full"
@@ -417,8 +422,8 @@ export default function ManagerBoardForm() {
                         <Controller
                             name="phone_number"
                             control={control}
-                            render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.phone_number)} />
+                            render={({field}) => (
+                                <Input {...field} status={getStatus(errors.phone_number)}/>
                             )}
                         />
                         {errors.phone_number && (
@@ -437,8 +442,8 @@ export default function ManagerBoardForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.mobile_number)} />
+                            render={({field}) => (
+                                <Input {...field} status={getStatus(errors.mobile_number)}/>
                             )}
                         />
                         {errors.mobile_number && (
@@ -454,8 +459,8 @@ export default function ManagerBoardForm() {
                         <Controller
                             name="email"
                             control={control}
-                            render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.email)} />
+                            render={({field}) => (
+                                <Input {...field} status={getStatus(errors.email)}/>
                             )}
                         />
                         {errors.email && (
@@ -470,7 +475,7 @@ export default function ManagerBoardForm() {
                     <Controller
                         name="comments"
                         control={control}
-                        render={({ field }) => <Input.TextArea {...field} rows={4} />}
+                        render={({field}) => <Input.TextArea {...field} rows={4}/>}
                     />
                 </div>
 
@@ -501,13 +506,13 @@ export default function ManagerBoardForm() {
                 </div>
             </form>
 
-            <Divider />
+            <Divider/>
 
             {/* table */}
             {staffLoading ? (
-                <Spin />
+                <Spin/>
             ) : staffError ? (
-                <Alert type="error" showIcon message="خطا در واکشی لیست پرسنل" />
+                <Alert type="error" showIcon message="خطا در واکشی لیست پرسنل"/>
             ) : (
                 <div>
                     {/* … فرم و جدول … */}
@@ -515,9 +520,9 @@ export default function ManagerBoardForm() {
                         rowKey="id"
                         columns={columns}
                         dataSource={rows}
-                        pagination={{ pageSize: 8 }}
+                        pagination={{pageSize: 8}}
                         className="!min-w-[950px]"
-                        scroll={{ x: true }}
+                        scroll={{x: true}}
                         rowClassName={(record) =>
                             record.id === editingId ? "bg-yellow-100/60" : ""
                         }
@@ -532,8 +537,8 @@ export default function ManagerBoardForm() {
                         onConfirm={() => {
                             if (toDeleteId !== null) {
                                 deleteMut.mutate(
-                                    { id: toDeleteId, vendorId },
-                                    { onSuccess: () => toastSuccess("حذف شد") }
+                                    {id: toDeleteId, vendorId},
+                                    {onSuccess: () => toastSuccess("حذف شد")}
                                 );
                             }
                             setToDeleteId(null);

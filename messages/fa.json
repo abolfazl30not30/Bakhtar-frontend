@@ -60,6 +60,7 @@
       "generalActivityRequired": "فعالیت عمومی الزامی است",
       "specificActivityRequired": "فعالیت اختصاصی الزامی است",
       "commentsMax": "حداکثر ۵۰۰ کاراکتر"
-    }
+    },
+    "vendorType": "نوع تامین کننده"
   }
 }

@@ -61,6 +61,7 @@
       "generalActivityRequired": "General activity is required",
       "specificActivityRequired": "Specific activity is required",
       "commentsMax": "Maximum 500 characters"
-    }
+    },
+    "vendorType": "Vendor Type"
   }
 }

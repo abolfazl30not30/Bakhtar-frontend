@@ -104,6 +104,7 @@ export interface CountryItem {
     code: string;
     name: string;
     full_name: string;
+    en_full_name:string;
 }
 
 export interface ProvinceItem extends Omit<CountryItem, "full_name"> {
@@ -226,7 +227,7 @@ export interface AddressPayload
     province_id: number;
     city_id: number;
 }
-
+export type AddressPayloadPartial = Partial<AddressPayload>;
 /* ---------------------------------------------------------------
  *  Staff
  * ------------------------------------------------------------- */
@@ -325,7 +326,7 @@ export interface AgencyBrand {
 
 export interface AgencyBrandPayload
     extends Omit<AgencyBrand, "id" | "brand" | "agency_type"> {
-    vendor_id: number;
+    vendor_id: number ;
     brand_id: number;
     agency_type_id: number;
 }

@@ -2,7 +2,6 @@
 
 import React, {
     useEffect,
-    useMemo,
     useRef,
     useState
 } from "react";
@@ -41,6 +40,7 @@ import {
 import { Activity, ActivityPayload, LookupItem } from "@/types/types";
 import { useVendorStore } from "@/store/vendorStore";
 import { useLocale, useTranslations } from "next-intl";
+import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 
 const { Option } = Select;
 
@@ -59,14 +59,15 @@ export default function VendorActivitiesForm() {
     /* locale & t() ---------------------------------------------------------- */
     const t = useTranslations("activities");
     const locale = useLocale() as "fa" | "en";
+    const isRtl = locale === "fa";
+    const [toDeleteId, setToDeleteId] = useState<number | null>(null);
 
     /* فروشندهٔ انتخاب‌شده در استور ------------------------------------------- */
     const { vendors } = useVendorStore();
     const vendorId = vendors[0]?.id;
 
     /* ---------- dynamic validation schema (after t is available) ----------- */
-    const schema: ObjectSchema<ActivityRecordForm> = useMemo(
-        () =>
+    const schema: ObjectSchema<ActivityRecordForm> =
             yup
                 .object({
                     activity_type_id: yup
@@ -82,10 +83,7 @@ export default function VendorActivitiesForm() {
                         .string()
                         .max(500, t("validation.commentsMax"))
                         .optional()
-                })
-                .required(),
-        [t]
-    );
+                }).required()
 
     /* --- react-hook-form setup -------------------------------------------- */
     const {
@@ -243,17 +241,9 @@ export default function VendorActivitiesForm() {
         }
     };
 
-    const deleteRow = (id: number) => {
-        if (!vendorId) return;
-        deleteMut.mutate(
-            { id, vendorId },
-            { onSuccess: () => toastSuccess(t("toastDeleteSuccess")) }
-        );
-    };
 
     /* ---------- table columns (memoised) ---------------------------------- */
-    const columns: ColumnsType<typeof rows[number]> = useMemo(
-        () => [
+    const columns: ColumnsType<typeof rows[number]> =  [
             {
                 title: t("selectActivityType"),
                 dataIndex: "activity_type_label"
@@ -287,25 +277,19 @@ export default function VendorActivitiesForm() {
                             <Button
                                 type="text"
                                 danger
-                                icon={<FaTrashCan />}
+                                icon={<FaTrashCan/>}
                                 disabled={isEditingRow}
-                                onClick={() => !isEditingRow && deleteRow(record.id)}
-                                loading={
-                                    deleteMut.isPending &&
-                                    deleteMut.variables?.id === record.id
-                                }
+                                onClick={() => setToDeleteId(record.id)}
                             />
                         </div>
                     );
                 }
             }
-        ],
-        [t, editingId, deleteMut.isPending, deleteMut.variables]
-    );
+        ]
 
     /* ---------------------------------------------------------------------- */
     return (
-        <div dir="rtl" className="w-full">
+        <div dir={isRtl ? "rtl" : "ltr"} className="w-full text-[0.9rem] rtl:text-right ltr:text-left">
             {/* form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {editingId !== null && (
@@ -325,7 +309,7 @@ export default function VendorActivitiesForm() {
                 )}
 
                 {/* selects */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[0.9rem] text-right">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {/* نوع فعالیت */}
                     <div>
                         <label className="block mb-1">
@@ -417,7 +401,7 @@ export default function VendorActivitiesForm() {
                 </div>
 
                 {/* توضیحات */}
-                <div className="text-[0.9rem] text-right">
+                <div className="text-[0.9rem]">
                     <label className="block mb-1">{t("comments")}</label>
                     <Controller
                         name="comments"
@@ -439,7 +423,10 @@ export default function VendorActivitiesForm() {
                 </div>
 
                 {/* button */}
-                <div className="mt-6 flex justify-end">
+                <div className="mt-6 flex gap-3 justify-end">
+                    {editingId !== null && (
+                        <Button onClick={cancelEdit}>لغو</Button>
+                    )}
                     <Button
                         type="primary"
                         htmlType="submit"
@@ -488,6 +475,22 @@ export default function VendorActivitiesForm() {
                             }
                         />
                     </div>
+
+                    <ConfirmDeleteModal
+                        open={toDeleteId !== null}
+                        title="حذف فعالیت"
+                        content="آیا از حذف این سطر مطمئن هستید؟"
+                        onCancel={() => setToDeleteId(null)}
+                        onConfirm={() => {
+                            if (toDeleteId !== null) {
+                                deleteMut.mutate(
+                                    {id: toDeleteId, vendorId},
+                                    {onSuccess: () => toastSuccess("حذف شد")}
+                                );
+                            }
+                            setToDeleteId(null);
+                        }}
+                    />
                 </div>
             )}
         </div>

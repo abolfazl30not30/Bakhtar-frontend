@@ -14,7 +14,7 @@ export async function getAgencyBrandsByVendor(
 /* POST /api/v1/agency_brands/{vendor_id} */
 export async function createAgencyBrand(body: AgencyBrandPayload) {
     const { data } = await apiClient.post<AgencyBrand>(
-        `/api/v1/agency_brands/${body.vendor_id}`,
+        `/api/v1/agency_brands`,
         body
     );
     return data;

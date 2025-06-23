@@ -5,7 +5,7 @@ import {
     updateAddress,
     deleteAddress,
 } from "@/api/addresses/addressService";
-import { AddressPayload } from "@/types/types";
+import {AddressPayloadPartial} from "@/types/types";
 
 /* READ: آدرس‌های یک وندور */
 export const useVendorAddresses = (vendorId: number | undefined) =>
@@ -19,7 +19,7 @@ export const useVendorAddresses = (vendorId: number | undefined) =>
 export const useCreateAddress = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: (body: AddressPayload) => createAddress(body),
+        mutationFn: (body: AddressPayloadPartial) => createAddress(body),
         onSuccess: (_res, vars) => {
             qc.invalidateQueries({ queryKey: ["addresses", vars.vendor_id] });
         },
@@ -30,7 +30,7 @@ export const useCreateAddress = () => {
 export const useUpdateAddress = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, body }: { id: number; body: AddressPayload }) =>
+        mutationFn: ({ id, body }: { id: number; body: AddressPayloadPartial }) =>
             updateAddress(id, body),
         onSuccess: (_res, vars) => {
             qc.invalidateQueries({ queryKey: ["addresses", vars.body.vendor_id] });
