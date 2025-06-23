@@ -27,7 +27,7 @@ declare module "next-auth/jwt" {
 const authOptions: NextAuthOptions = {
     secret:process.env.NEXTAUTH_SECRET,
     pages: {
-        signIn: "/fa", // or "/en/auth"
+        signIn: "/", // or "/en/auth"
     },
     providers: [
         Credentials({
@@ -69,6 +69,23 @@ const authOptions: NextAuthOptions = {
             // session is type-augmented to include accessToken
             session.accessToken = token.accessToken!;
             return session;
+        },
+    },
+    events: {
+
+        async signOut({ token }) {
+            if (!token?.accessToken) return;
+            try {
+                await fetch(`https://avl-dev-demo-api.netflowai.com/api/v1/auth/logout`, {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token.accessToken}`,
+                        "Content-Type": "application/json",
+                    },
+                });
+            } catch (err) {
+                console.error("Failed to call /auth/logout:", err);
+            }
         },
     },
 };

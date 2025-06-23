@@ -241,7 +241,6 @@ export default function VendorActivitiesForm() {
         }
     };
 
-
     /* ---------- table columns (memoised) ---------------------------------- */
     const columns: ColumnsType<typeof rows[number]> =  [
             {
@@ -493,6 +492,7 @@ export default function VendorActivitiesForm() {
                     />
                 </div>
             )}
+
         </div>
     );
 }

@@ -235,6 +235,7 @@ export default function VendorAgencyForm() {
                     <Radio.Group
                         options={yesNo}
                         value={isoCert}
+                        disabled={updateMut.isPending}
                         optionType="button"
                         className="flex items-center gap-2"
                         onChange={e => handleBoolChange("has_iso_certification", e.target.value, setIsoCert)}
@@ -243,6 +244,7 @@ export default function VendorAgencyForm() {
                     <Radio.Group
                         options={yesNo}
                         value={iranStd}
+                        disabled={updateMut.isPending}
                         optionType="button"
                         className="flex items-center gap-2"
                         onChange={e => handleBoolChange("has_iran_standard", e.target.value, setIranStd)}
@@ -251,6 +253,7 @@ export default function VendorAgencyForm() {
                     <Radio.Group
                         options={yesNo}
                         value={guarantee}
+                        disabled={updateMut.isPending}
                         optionType="button"
                         className="flex items-center gap-2"
                         onChange={e => handleBoolChange("has_guarantee", e.target.value, setGuarantee)}
@@ -259,6 +262,7 @@ export default function VendorAgencyForm() {
                     <Radio.Group
                         options={yesNo}
                         value={warranty}
+                        disabled={updateMut.isPending}
                         optionType="button"
                         className="flex items-center gap-2"
                         onChange={e => handleBoolChange("has_warranty", e.target.value, setWarranty)}
@@ -267,6 +271,7 @@ export default function VendorAgencyForm() {
                     <Radio.Group
                         options={yesNo}
                         value={specStd}
+                        disabled={updateMut.isPending}
                         optionType="button"
                         className="flex items-center gap-2"
                         onChange={e => handleBoolChange("has_specific_standard", e.target.value, setSpecStd)}
