@@ -367,16 +367,18 @@ export default function VendorDocumentForm() {
                 <Alert type="error" showIcon message="خطا در بارگذاری مدارک"/>
             ) : (
                 <>
-                    <Table
-                        rowKey="id"
-                        columns={columns}
-                        dataSource={rows}
-                        pagination={{pageSize: 5}}
-                        scroll={{x: true}}
-                        rowClassName={(r) =>
-                            r.id === editingId ? "bg-yellow-100/60" : ""
-                        }
-                    />
+                    <div className="overflow-x-auto">
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={rows}
+                            pagination={{pageSize: 5}}
+                            scroll={{x: true}}
+                            rowClassName={(r) =>
+                                r.id === editingId ? "bg-yellow-100/60" : ""
+                            }
+                        />
+                    </div>
                     <ConfirmDeleteModal
                         open={toDeleteId !== null}
                         title="حذف مدرک"

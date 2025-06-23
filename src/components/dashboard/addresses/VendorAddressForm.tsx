@@ -498,6 +498,7 @@ export default function VendorAddressForm() {
                 <Alert type="error" showIcon message="خطا در بارگذاری آدرس‌ها" />
             ) : (
                 <>
+                <div className="overflow-x-auto">
                     <Table
                         rowKey="id"
                         columns={columns}
@@ -506,6 +507,7 @@ export default function VendorAddressForm() {
                         scroll={{ x: true }}
                         rowClassName={(r) => (r.id === editingId ? "bg-yellow-100/60" : "")}
                     />
+                </div>
                     <ConfirmDeleteModal
                         open={toDeleteId !== null}
                         title="حذف آدرس"

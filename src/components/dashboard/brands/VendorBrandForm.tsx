@@ -85,14 +85,14 @@ export default function VendorBrandForm() {
     const [toDeleteId, setToDeleteId] = useState<number | null>(null);
 
     const startEdit = (id: number) => {
-            const rec = items.find((x) => x.id === id);
-            if (!rec) return;
-            setEditingId(id);
-            // مقداردهی فرم
-            setValue("brand_id", rec.brand.id);
-            setValue("manual_brand_name", rec.manual_brand_name);
-            setValue("comments", rec.comments);
-        }
+        const rec = items.find((x) => x.id === id);
+        if (!rec) return;
+        setEditingId(id);
+        // مقداردهی فرم
+        setValue("brand_id", rec.brand.id);
+        setValue("manual_brand_name", rec.manual_brand_name);
+        setValue("comments", rec.comments);
+    }
 
     const cancelEdit = () => {
         setEditingId(null);
@@ -299,18 +299,19 @@ export default function VendorBrandForm() {
                 <Alert type="error" showIcon message="خطا در بارگذاری داده‌ها"/>
             ) : (
                 <>
-                    <Table
-                        rowKey="id"
-                        columns={columns}
-                        dataSource={rows}
-                        pagination={{pageSize: 5}}
-                        className="!min-w-[800px]"
-                        scroll={{x: true}}
-                        rowClassName={(r) =>
-                            r.id === editingId ? "bg-yellow-100/60" : ""
-                        }
-                    />
-
+                    <div className="overflow-x-auto">
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={rows}
+                            pagination={{pageSize: 5}}
+                            className="!min-w-[800px]"
+                            scroll={{x: true}}
+                            rowClassName={(r) =>
+                                r.id === editingId ? "bg-yellow-100/60" : ""
+                            }
+                        />
+                    </div>
                     <ConfirmDeleteModal
                         open={toDeleteId !== null}
                         title="حذف برند"

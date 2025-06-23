@@ -516,17 +516,19 @@ export default function ManagerBoardForm() {
             ) : (
                 <div>
                     {/* … فرم و جدول … */}
-                    <Table
-                        rowKey="id"
-                        columns={columns}
-                        dataSource={rows}
-                        pagination={{pageSize: 8}}
-                        className="!min-w-[950px]"
-                        scroll={{x: true}}
-                        rowClassName={(record) =>
-                            record.id === editingId ? "bg-yellow-100/60" : ""
-                        }
-                    />
+                    <div className="overflow-x-auto">
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={rows}
+                            pagination={{pageSize: 8}}
+                            className="!min-w-[950px]"
+                            scroll={{x: true}}
+                            rowClassName={(record) =>
+                                record.id === editingId ? "bg-yellow-100/60" : ""
+                            }
+                        />
+                    </div>
 
                     {/* مودال تأیید حذف */}
                     <ConfirmDeleteModal

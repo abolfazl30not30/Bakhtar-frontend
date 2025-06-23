@@ -1,38 +1,25 @@
 // components/BankAccountsForm.tsx
 "use client";
 
-import React, { useMemo, useState, useCallback } from "react";
-import {
-    Alert,
-    Button,
-    Checkbox,
-    Divider,
-    Input,
-    Space,
-    Spin,
-    Table,
-} from "antd";
-import { FaPen, FaTrashCan } from "react-icons/fa6";
-import {
-    Controller,
-    FieldError,
-    useForm,
-} from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import React, {useCallback, useMemo, useState} from "react";
+import {Alert, Button, Checkbox, Divider, Input, Space, Spin, Table,} from "antd";
+import {FaPen, FaTrashCan} from "react-icons/fa6";
+import {Controller, FieldError, useForm,} from "react-hook-form";
+import {yupResolver} from "@hookform/resolvers/yup";
+import type {ObjectSchema} from "yup";
 import * as yup from "yup";
-import type { ObjectSchema } from "yup";
-import type { ColumnsType } from "antd/es/table";
-import { toastSuccess } from "@/lib/toast";
+import type {ColumnsType} from "antd/es/table";
+import {toastSuccess} from "@/lib/toast";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 
 import {
     useBankInformations,
     useCreateBankInformation,
-    useUpdateBankInformation,
     useDeleteBankInformation,
+    useUpdateBankInformation,
 } from "@/hooks/bankInformations/useBankInformations";
-import { BankAccount, BankInformationPayload } from "@/types/types";
-import { useVendorStore } from "@/store/vendorStore";
+import {BankAccount, BankInformationPayload} from "@/types/types";
+import {useVendorStore} from "@/store/vendorStore";
 
 const getStatus = (e?: FieldError) => (e ? "error" : "");
 
@@ -54,7 +41,7 @@ const schema: ObjectSchema<BankFormValues> = yup
     .required();
 
 export default function BankAccountsForm() {
-    const { vendors } = useVendorStore();
+    const {vendors} = useVendorStore();
     const vendorId = vendors[0]?.id;
 
     /* lookup و CRUD hooks */
@@ -73,7 +60,7 @@ export default function BankAccountsForm() {
         control,
         reset,
         setValue,
-        formState: { errors },
+        formState: {errors},
     } = useForm<BankFormValues>({
         resolver: yupResolver(schema),
         defaultValues: {
@@ -123,7 +110,7 @@ export default function BankAccountsForm() {
         };
         if (editingId !== null) {
             updateMut.mutate(
-                { id: editingId, body: payload },
+                {id: editingId, body: payload},
                 {
                     onSuccess: () => {
                         toastSuccess("حساب ویرایش شد");
@@ -146,11 +133,11 @@ export default function BankAccountsForm() {
 
     /* ستون‌ها */
     const columns: ColumnsType<BankAccount> = [
-        { title: "نام بانک", dataIndex: "bank_name" },
-        { title: "شعبه", dataIndex: "branch" },
-        { title: "شماره حساب", dataIndex: "account_number" },
-        { title: "شماره شبا", dataIndex: "iban_number" },
-        { title: "شماره کارت", dataIndex: "card_number" },
+        {title: "نام بانک", dataIndex: "bank_name"},
+        {title: "شعبه", dataIndex: "branch"},
+        {title: "شماره حساب", dataIndex: "account_number"},
+        {title: "شماره شبا", dataIndex: "iban_number"},
+        {title: "شماره کارت", dataIndex: "card_number"},
         {
             title: "حساب اصلی",
             dataIndex: "is_primary_account",
@@ -165,7 +152,7 @@ export default function BankAccountsForm() {
                     <Space>
                         <Button
                             type="text"
-                            icon={<FaPen />}
+                            icon={<FaPen/>}
                             disabled={isEditing}
                             className="!text-yellow-400"
                             onClick={() => startEdit(record.id)}
@@ -173,7 +160,7 @@ export default function BankAccountsForm() {
                         <Button
                             type="text"
                             danger
-                            icon={<FaTrashCan />}
+                            icon={<FaTrashCan/>}
                             disabled={isEditing}
                             onClick={() => setToDeleteId(record.id)}
                             loading={
@@ -214,7 +201,7 @@ export default function BankAccountsForm() {
                         <Controller
                             name="bank_name"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Input
                                     {...field}
                                     status={getStatus(errors.bank_name)}
@@ -234,7 +221,7 @@ export default function BankAccountsForm() {
                         <Controller
                             name="branch"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Input
                                     {...field}
                                     status={getStatus(errors.branch)}
@@ -254,7 +241,7 @@ export default function BankAccountsForm() {
                         <Controller
                             name="account_number"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Input
                                     {...field}
                                     status={getStatus(errors.account_number)}
@@ -274,7 +261,7 @@ export default function BankAccountsForm() {
                         <Controller
                             name="iban_number"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Input
                                     {...field}
                                     status={getStatus(errors.iban_number)}
@@ -294,7 +281,7 @@ export default function BankAccountsForm() {
                         <Controller
                             name="card_number"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Input
                                     {...field}
                                     status={getStatus(errors.card_number)}
@@ -313,7 +300,7 @@ export default function BankAccountsForm() {
                         <Controller
                             name="is_primary_account"
                             control={control}
-                            render={({ field: { value, onChange, ...rest } }) => (
+                            render={({field: {value, onChange, ...rest}}) => (
                                 <Checkbox
                                     checked={value}
                                     onChange={(e) => onChange(e.target.checked)}
@@ -332,7 +319,7 @@ export default function BankAccountsForm() {
                     <Controller
                         name="comments"
                         control={control}
-                        render={({ field }) => (
+                        render={({field}) => (
                             <Input.TextArea
                                 {...field}
                                 rows={3}
@@ -372,26 +359,28 @@ export default function BankAccountsForm() {
                 </div>
             </form>
 
-            <Divider />
+            <Divider/>
 
             {/* جدول */}
             {listLoading ? (
-                <Spin />
+                <Spin/>
             ) : listError ? (
-                <Alert type="error" showIcon message="خطا در بارگذاری اطلاعات" />
+                <Alert type="error" showIcon message="خطا در بارگذاری اطلاعات"/>
             ) : (
                 <>
-                    <Table
-                        rowKey="id"
-                        columns={columns}
-                        dataSource={rows}
-                        pagination={{ pageSize: 5 }}
-                        className="!min-w-[850px]"
-                        scroll={{ x: true }}
-                        rowClassName={(r) =>
-                            r.id === editingId ? "bg-yellow-100/60" : ""
-                        }
-                    />
+                    <div className="overflow-x-auto">
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={rows}
+                            pagination={{pageSize: 5}}
+                            className="!min-w-[850px]"
+                            scroll={{x: true}}
+                            rowClassName={(r) =>
+                                r.id === editingId ? "bg-yellow-100/60" : ""
+                            }
+                        />
+                    </div>
 
                     <ConfirmDeleteModal
                         open={toDeleteId !== null}
@@ -401,8 +390,8 @@ export default function BankAccountsForm() {
                         onConfirm={() => {
                             if (toDeleteId !== null && vendorId) {
                                 deleteMut.mutate(
-                                    { id: toDeleteId, vendorId },
-                                    { onSuccess: () => toastSuccess("حذف شد") }
+                                    {id: toDeleteId, vendorId},
+                                    {onSuccess: () => toastSuccess("حذف شد")}
                                 );
                             }
                             setToDeleteId(null);

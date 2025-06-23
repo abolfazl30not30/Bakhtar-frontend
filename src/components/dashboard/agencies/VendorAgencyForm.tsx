@@ -2,39 +2,38 @@
 "use client";
 
 import React, {useEffect, useState} from "react";
-import {
-    Button, Divider, Radio, Select, Space,
-    Tag, Upload, Table, Alert, Spin
-} from "antd";
-import { FaUpload, FaPen, FaTrashCan } from "react-icons/fa6";
-import { Controller, useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import dayjs, { Dayjs } from "dayjs";
+import {Alert, Button, Divider, Radio, Select, Space, Spin, Table, Tag, Upload} from "antd";
+import {FaPen, FaTrashCan, FaUpload} from "react-icons/fa6";
+import {Controller, useForm} from "react-hook-form";
+import {yupResolver} from "@hookform/resolvers/yup";
+import dayjs, {Dayjs} from "dayjs";
 import * as yup from "yup";
-import type { ColumnsType } from "antd/es/table";
+import {ObjectSchema} from "yup";
+import type {ColumnsType} from "antd/es/table";
 
 import {
-    useAgencyBrands, useCreateAgencyBrand,
-    useUpdateAgencyBrand, useDeleteAgencyBrand
+    useAgencyBrands,
+    useCreateAgencyBrand,
+    useDeleteAgencyBrand,
+    useUpdateAgencyBrand
 } from "@/hooks/agencyBrands/useAgencyBrands";
-import { useBrands, useAgencyTypes } from "@/hooks/lookup/useLookup";
-import { useUploadFile } from "@/hooks/fileIO/useFile";
-import { downloadFile } from "@/api/files/fileService";
-import { useVendorStore } from "@/store/vendorStore";
-import { toastError, toastSuccess } from "@/lib/toast";
+import {useAgencyTypes, useBrands} from "@/hooks/lookup/useLookup";
+import {useUploadFile} from "@/hooks/fileIO/useFile";
+import {downloadFile} from "@/api/files/fileService";
+import {useVendorStore} from "@/store/vendorStore";
+import {toastError, toastSuccess} from "@/lib/toast";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
 import {AgencyBrand, AgencyBrandPayload} from "@/types/types";
-import { useLocale } from "next-intl";
+import {useLocale} from "next-intl";
 import {useUpdateVendor} from "@/hooks/vendors/useVendors";
-import {ObjectSchema} from "yup";
 
-const { Dragger } = Upload;
+const {Dragger} = Upload;
 const getStatus = (err?: unknown) => (err ? "error" : "");
 
 const yesNo = [
-    { label: "بله", value: true },
-    { label: "خیر", value: false },
+    {label: "بله", value: true},
+    {label: "خیر", value: false},
 ];
 
 type FormValues = {
@@ -45,7 +44,7 @@ type FormValues = {
     filename?: string;
 };
 
-const schema : ObjectSchema<FormValues> = yup.object({
+const schema: ObjectSchema<FormValues> = yup.object({
     brand_id: yup.number().required("انتخاب برند الزامی است"),
     start_date: yup.mixed<Dayjs>().required("تاریخ شروع الزامی است"),
     end_date: yup.mixed<Dayjs>().nullable().required("تاریخ پایان الزامی است"),
@@ -55,15 +54,15 @@ const schema : ObjectSchema<FormValues> = yup.object({
 
 export default function VendorAgencyForm() {
 
-    const { vendors, setVendors } = useVendorStore();
+    const {vendors, setVendors} = useVendorStore();
     const editingVendor = vendors.length ? vendors[0] : null;
     const vendorId = vendors[0]?.id;
 
-    const [isoCert,     setIsoCert]     = useState<boolean | null>(editingVendor?.has_iso_certification  ?? null);
-    const [iranStd,     setIranStd]     = useState<boolean | null>(editingVendor?.has_iran_standard      ?? null);
-    const [guarantee,   setGuarantee]   = useState<boolean | null>(editingVendor?.has_guarantee          ?? null);
-    const [warranty,    setWarranty]    = useState<boolean | null>(editingVendor?.has_warranty           ?? null);
-    const [specStd,     setSpecStd]     = useState<boolean | null>(editingVendor?.has_specific_standard  ?? null);
+    const [isoCert, setIsoCert] = useState<boolean | null>(editingVendor?.has_iso_certification ?? null);
+    const [iranStd, setIranStd] = useState<boolean | null>(editingVendor?.has_iran_standard ?? null);
+    const [guarantee, setGuarantee] = useState<boolean | null>(editingVendor?.has_guarantee ?? null);
+    const [warranty, setWarranty] = useState<boolean | null>(editingVendor?.has_warranty ?? null);
+    const [specStd, setSpecStd] = useState<boolean | null>(editingVendor?.has_specific_standard ?? null);
     useEffect(() => {
         if (!editingVendor) return;       // هنوز لود نشده
         setIsoCert(editingVendor.has_iso_certification);
@@ -92,14 +91,14 @@ export default function VendorAgencyForm() {
         setter(value);
 
         const updated = vendors.map(v =>
-            v.id === editingVendor.id ? { ...v, [field]: value } : v
+            v.id === editingVendor.id ? {...v, [field]: value} : v
         );
 
         setVendors(updated);
 
         updateVendorMut.mutate({
             id: editingVendor.id,
-            body: { [field]: value },
+            body: {[field]: value},
         });
     };
 
@@ -108,11 +107,11 @@ export default function VendorAgencyForm() {
     const locale = useLocale() as "fa" | "en";
 
     /* -------- داده‌های lookup -------- */
-    const { data: brands = [] } = useBrands();
-    const { data: agencyTypes = [] } = useAgencyTypes();
+    const {data: brands = []} = useBrands();
+    const {data: agencyTypes = []} = useAgencyTypes();
 
     /* -------- CRUD -------- */
-    const { data: agencies = [], isLoading, isError } = useAgencyBrands(vendorId);
+    const {data: agencies = [], isLoading, isError} = useAgencyBrands(vendorId);
     const createMut = useCreateAgencyBrand();
     const updateMut = useUpdateAgencyBrand();
     const deleteMut = useDeleteAgencyBrand();
@@ -122,7 +121,7 @@ export default function VendorAgencyForm() {
 
     /* -------- فرم -------- */
     const {
-        control, handleSubmit, reset, watch, setValue, formState: { errors }
+        control, handleSubmit, reset, watch, setValue, formState: {errors}
     } = useForm<FormValues>({
         resolver: yupResolver(schema),
         defaultValues: {
@@ -137,29 +136,40 @@ export default function VendorAgencyForm() {
     const [editingId, setEditingId] = useState<number | null>(null);
     const [toDeleteId, setToDeleteId] = useState<number | null>(null);
 
-    const cancelEdit = () => { setEditingId(null); reset(); };
+    const cancelEdit = () => {
+        setEditingId(null);
+        reset();
+    };
 
     /* -------- ارسال فرم -------- */
     const onSubmit = (data: FormValues) => {
         if (!vendorId) return;
         const payload: AgencyBrandPayload = {
             vendor_id: vendorId!,
-            brand_id:        data.brand_id!,
-            agency_type_id:  data.agency_type_id!,
-            start_date:      data.start_date!.toISOString(),
-            end_date:        data.end_date!.toISOString(),
-            filename:        data.filename ?? "",
+            brand_id: data.brand_id!,
+            agency_type_id: data.agency_type_id!,
+            start_date: data.start_date!.toISOString(),
+            end_date: data.end_date!.toISOString(),
+            filename: data.filename ?? "",
             manual_brand_name: "",
         };
 
         if (editingId) {
             updateMut.mutate(
-                { id: editingId, body: payload },
-                { onSuccess: () => { toastSuccess("ویرایش شد"); cancelEdit(); } }
+                {id: editingId, body: payload},
+                {
+                    onSuccess: () => {
+                        toastSuccess("ویرایش شد");
+                        cancelEdit();
+                    }
+                }
             );
         } else {
             createMut.mutate(payload, {
-                onSuccess: () => { toastSuccess("ثبت شد"); reset(); }
+                onSuccess: () => {
+                    toastSuccess("ثبت شد");
+                    reset();
+                }
             });
         }
     };
@@ -167,7 +177,7 @@ export default function VendorAgencyForm() {
     /* -------- داده‌های جدول -------- */
     const rows = agencies.map((a: AgencyBrand) => ({
         id: a.id,
-        brand_label: a.brand.title  + "-" +  a.brand.en_title,
+        brand_label: a.brand.title + "-" + a.brand.en_title,
         agency_type_label: locale === "fa" ? a.agency_type.title : a.agency_type.en_title,
         start: dayjs(a.start_date).format("YYYY/MM/DD"),
         end: dayjs(a.end_date).format("YYYY/MM/DD"),
@@ -175,10 +185,10 @@ export default function VendorAgencyForm() {
     }));
 
     const columns: ColumnsType<typeof rows[number]> = [
-        { title: "برند", dataIndex: "brand_label" },
-        { title: "نوع نمایندگی", dataIndex: "agency_type_label" },
-        { title: "شروع", dataIndex: "start" },
-        { title: "پایان", dataIndex: "end" },
+        {title: "برند", dataIndex: "brand_label"},
+        {title: "نوع نمایندگی", dataIndex: "agency_type_label"},
+        {title: "شروع", dataIndex: "start"},
+        {title: "پایان", dataIndex: "end"},
         {
             title: "فایل",
             dataIndex: "filename",
@@ -188,9 +198,13 @@ export default function VendorAgencyForm() {
                         const blob = await downloadFile(f);
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement("a");
-                        a.href = url; a.download = f; a.click();
+                        a.href = url;
+                        a.download = f;
+                        a.click();
                         URL.revokeObjectURL(url);
-                    } catch { toastError("دانلود نشد"); }
+                    } catch {
+                        toastError("دانلود نشد");
+                    }
                 }}>{f}</a>
             )
         },
@@ -199,7 +213,7 @@ export default function VendorAgencyForm() {
             render: (_, r) => (
                 <Space>
                     <Button
-                        type="text" icon={<FaPen />} disabled={editingId === r.id}
+                        type="text" icon={<FaPen/>} disabled={editingId === r.id}
                         onClick={() => {
                             setEditingId(r.id);
                             setValue("brand_id", agencies.find(x => x.id === r.id)!.brand.id);
@@ -211,7 +225,7 @@ export default function VendorAgencyForm() {
                         className="!text-yellow-400"
                     />
                     <Button
-                        type="text" danger icon={<FaTrashCan />}
+                        type="text" danger icon={<FaTrashCan/>}
                         disabled={editingId === r.id}
                         onClick={() => setToDeleteId(r.id)}
                     />
@@ -280,17 +294,18 @@ export default function VendorAgencyForm() {
                 </div>
             </div>
 
-            <Divider />
+            <Divider/>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-right text-[0.9rem]">
                 {/* برند و نوع نمایندگی */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label className="block mb-1">برند</label>
                         <Controller name="brand_id" control={control}
-                                    render={({ field }) => (
+                                    render={({field}) => (
                                         <Select {...field}
-                                            className="w-full" options={brands.map(b => ({
-                                            value: b.id, label:  b?.title + "-" + b?.en_title}))}
+                                                className="w-full" options={brands.map(b => ({
+                                            value: b.id, label: b?.title + "-" + b?.en_title
+                                        }))}
                                                 status={getStatus(errors.brand_id)}
                                         />
                                     )}
@@ -300,9 +315,9 @@ export default function VendorAgencyForm() {
                     <div>
                         <label className="block mb-1">نوع نمایندگی</label>
                         <Controller name="agency_type_id" control={control}
-                                    render={({ field }) => (
+                                    render={({field}) => (
                                         <Select {...field}
-                                            className="w-full"
+                                                className="w-full"
                                                 options={agencyTypes.map(a => ({
                                                     value: a.id, label: locale === "fa" ? a.title : a.en_title
                                                 }))}
@@ -310,17 +325,19 @@ export default function VendorAgencyForm() {
                                         />
                                     )}
                         />
-                        {errors.agency_type_id && (<span className="text-xs text-red-500">{errors.agency_type_id.message}</span>)}
+                        {errors.agency_type_id && (
+                            <span className="text-xs text-red-500">{errors.agency_type_id.message}</span>)}
                     </div>
                     <div>
                         <label className="block mb-1">تاریخ شروع</label>
                         <Controller name="start_date" control={control}
-                                    render={({ field, fieldState }) => (
+                                    render={({field, fieldState}) => (
                                         <>
                                             <LocaleAwareDatePicker
                                                 value={field.value} onChange={v => field.onChange(v)}
-                                                status={fieldState.error ? "error" : undefined} />
-                                            {fieldState.error && <span className="text-xs text-red-500">{fieldState.error.message}</span>}
+                                                status={fieldState.error ? "error" : undefined}/>
+                                            {fieldState.error && <span
+                                                className="text-xs text-red-500">{fieldState.error.message}</span>}
                                         </>
                                     )}
                         />
@@ -328,37 +345,39 @@ export default function VendorAgencyForm() {
                     <div>
                         <label className="block mb-1">تاریخ پایان</label>
                         <Controller name="end_date" control={control}
-                                    render={({ field, fieldState }) => (
+                                    render={({field, fieldState}) => (
                                         <>
                                             <LocaleAwareDatePicker
                                                 value={field.value} onChange={v => field.onChange(v)}
-                                                status={fieldState.error ? "error" : undefined} />
-                                            {fieldState.error && <span className="text-xs text-red-500">{fieldState.error.message}</span>}
+                                                status={fieldState.error ? "error" : undefined}/>
+                                            {fieldState.error && <span
+                                                className="text-xs text-red-500">{fieldState.error.message}</span>}
                                         </>
                                     )}
                         />
                     </div>
                     <div>
                         <Controller name="filename" control={control}
-                                    render={({ field }) => (
+                                    render={({field}) => (
                                         <div className="relative">
                                             <Dragger
                                                 disabled={uploadMut.isPending}
                                                 multiple={false} showUploadList={false}
                                                 beforeUpload={file => {
-                                                    uploadMut.mutate(file, { onSuccess: field.onChange });
+                                                    uploadMut.mutate(file, {onSuccess: field.onChange});
                                                     return false;
                                                 }}
                                             >
                                                 <div className="flex items-center justify-center gap-2">
-                                                    <FaUpload className="my-2 text-main-green" />
+                                                    <FaUpload className="my-2 text-main-green"/>
                                                     <p>بارگذاری نامه نمایندگی یا اسناد</p>
                                                 </div>
                                                 <p className="text-xs text-neutral-400">فایل را بکشید یا انتخاب کنید</p>
                                             </Dragger>
                                             {uploadMut.isPending && (
-                                                <div className="absolute inset-0 bg-white/60 flex items-center justify-center">
-                                                    <Spin />
+                                                <div
+                                                    className="absolute inset-0 bg-white/60 flex items-center justify-center">
+                                                    <Spin/>
                                                 </div>
                                             )}
                                         </div>
@@ -367,7 +386,8 @@ export default function VendorAgencyForm() {
                         {watch("filename") && !uploadMut.isPending && (
                             <Tag className="!p-2 !mt-2 !bg-main-yellow">
                                 <span className="">{watch("filename")}</span>
-                                <button className="cursor-pointer text-[1rem] text- text-red-500 mx-2" onClick={() => setValue("filename", "")}>
+                                <button className="cursor-pointer text-[1rem] text- text-red-500 mx-2"
+                                        onClick={() => setValue("filename", "")}>
                                     <FaTrashCan/>
                                 </button>
                             </Tag>
@@ -387,20 +407,21 @@ export default function VendorAgencyForm() {
                 </div>
             </form>
 
-            <Divider />
+            <Divider/>
 
             {/* === جدول === */}
             {isLoading ? (
-                <Spin />
+                <Spin/>
             ) : isError ? (
-                <Alert type="error" showIcon message="خطا در بارگذاری داده‌ها" />
+                <Alert type="error" showIcon message="خطا در بارگذاری داده‌ها"/>
             ) : (
                 <>
-                    <Table rowKey="id" columns={columns} dataSource={rows}
-                           pagination={{ pageSize: 5 }}
-                           rowClassName={r => r.id === editingId ? "bg-yellow-100/60" : ""}
-                           scroll={{ x: true }} />
-
+                    <div className="overflow-x-auto">
+                        <Table rowKey="id" columns={columns} dataSource={rows}
+                               pagination={{pageSize: 5}}
+                               rowClassName={r => r.id === editingId ? "bg-yellow-100/60" : ""}
+                               scroll={{x: true}}/>
+                    </div>
                     <ConfirmDeleteModal
                         open={toDeleteId !== null}
                         title="حذف نمایندگی"
@@ -409,8 +430,8 @@ export default function VendorAgencyForm() {
                         onConfirm={() => {
                             if (toDeleteId && vendorId)
                                 deleteMut.mutate(
-                                    { id: toDeleteId, vendorId },
-                                    { onSuccess: () => toastSuccess("حذف شد") }
+                                    {id: toDeleteId, vendorId},
+                                    {onSuccess: () => toastSuccess("حذف شد")}
                                 );
                             setToDeleteId(null);
                         }}
