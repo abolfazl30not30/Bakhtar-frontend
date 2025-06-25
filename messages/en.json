@@ -40,6 +40,54 @@
     "errorOtpRequired": "OTP code is required",
     "errorOtpInvalid": "Invalid OTP code"
   },
+  "initial": {
+    "legalEntity": "Supplier legal entity",
+    "title": "Title",
+    "companyType": "Company Type",
+    "companyName": "Company name",
+    "companyNameEn": "Company name (English)",
+    "shopName": "Shop name",
+    "tradeName": "Trade name",
+    "economicCode": "Economic code",
+    "nationalIdCode": "National ID code",
+    "nationalId": "National ID",
+    "registrationNumber": "Registration number",
+    "registrationDate": "Registration date",
+    "insuranceNumber": "Workshop insurance number",
+    "vatNumber": "VAT ID",
+    "taxRegNumber": "Tax registration number",
+    "licenseNumber": "License number",
+    "gender": "Gender",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "passport": "Passport number",
+    "birthDate": "Birth date",
+    "education": "Education degree",
+    "phone1": "Phone 1",
+    "phone2": "Phone 2",
+    "phone3": "Phone 3",
+    "mobile": "Mobile",
+    "fax": "Fax",
+    "website": "Website",
+    "email": "Email",
+    "comments": "Comments",
+    "yes": "Yes",
+    "no": "No",
+
+    "button": {
+      "back": "← Back",
+      "next": "Save & continue →"
+    },
+
+    "toast": {
+      "saved": "Initial information saved successfully",
+      "updated": "Initial information updated successfully"
+    },
+
+    "error": {
+      "required": "This field is required"
+    }
+  },
   "activities": {
     "selectActivityType": "Activity type",
     "selectGeneralActivity": "General activity",

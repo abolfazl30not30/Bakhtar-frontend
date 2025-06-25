@@ -23,7 +23,7 @@ import {
 import {LookupItem} from "@/types/types";
 import {vendorToForm} from "@/utils/vendorToFrom";
 import {toastSuccess} from "@/lib/toast";
-import {useLocale} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import clsx from "clsx";
 
 
@@ -115,87 +115,91 @@ interface FormValues {
 }
 
 /* ---------- ولیدیشن ---------- */
-const required = (schema: yup.AnyObject) => schema.required("این فیلد ضروری است");
 
-const schemaByType: Record<LEType, yup.AnySchema> = {
-    /* فروشگاهی */
-    5: yup.object({
-        vendor_title_id: required(yup.number()),
-        company_name: required(yup.string()),
-        gender_id: required(yup.number()),
-        first_name: required(yup.string()),
-        last_name: required(yup.string()),
-        national_id: required(yup.string()),
-        birth_date: required(yup.mixed<Dayjs>()),
-        education_degree_id: required(yup.number()),
-        email: required(yup.string().email()),
-        phone_number_1: required(yup.string()),
-    }),
-
-    /* حقوقی خارجی */
-    2: yup.object({
-        vendor_title_id: required(yup.number()),
-        company_name: required(yup.string()),
-        vendor_category_id: required(yup.number()),
-        trade_name: required(yup.string()),
-        license_number: required(yup.string()),
-        tax_registration_number: required(yup.string()),
-        registration_date: required(yup.mixed<Dayjs>()),
-        phone_number_1: required(yup.string()),
-        email: required(yup.string().email()),
-    }),
-
-    /* حقوقی داخلی */
-    3: yup.object({
-        vendor_title_id: required(yup.number()),
-        company_name: required(yup.string()),
-        vendor_category_id: required(yup.number()),
-        company_english_name: required(yup.string()),
-        trade_name: required(yup.string()),
-        economic_code: required(yup.string()),
-        national_id_code: required(yup.string()),
-        registration_number: required(yup.string()),
-        registration_date: required(yup.mixed<Dayjs>()),
-        workshop_insurance_number: required(yup.string()),
-        vat_number: required(yup.string()),
-        phone_number_1: required(yup.string()),
-        email: required(yup.string().email()),
-    }),
-
-    /* حقیقی داخلی */
-    4: yup.object({
-        vendor_title_id: required(yup.number()),
-        gender_id: required(yup.number()),
-        first_name: required(yup.string()),
-        last_name: required(yup.string()),
-        national_id: required(yup.string()),
-        birth_date: required(yup.mixed<Dayjs>()),
-        education_degree_id: required(yup.number()),
-        phone_number_1: required(yup.string()),
-        email: required(yup.string().email()),
-    }),
-
-    /* حقیقی خارجی */
-    1: yup.object({
-        vendor_title_id: required(yup.number()),
-        gender_id: required(yup.number()),
-        first_name: required(yup.string()),
-        last_name: required(yup.string()),
-        passport_number: required(yup.string()),
-        birth_date: required(yup.mixed<Dayjs>()),
-        education_degree_id: required(yup.number()),
-        phone_number_1: required(yup.string()),
-        email: required(yup.string().email()),
-    }),
-};
-
-const dynamicSchema = yup.lazy((v: FormValues) => {
-    return schemaByType[v.legal_entity_type_id];
-});
 
 const grid = "flex flex-col md:grid md:grid-cols-3 gap-4";
 
 export default function VendorInitialInfoForm() {
+    const t = useTranslations("initial");
+
+    const required = (schema: yup.AnyObject) => schema.required(t("error.required"));
+
+    const schemaByType: Record<LEType, yup.AnySchema> = {
+        /* فروشگاهی */
+        5: yup.object({
+            vendor_title_id: required(yup.number()),
+            company_name: required(yup.string()),
+            gender_id: required(yup.number()),
+            first_name: required(yup.string()),
+            last_name: required(yup.string()),
+            national_id: required(yup.string()),
+            birth_date: required(yup.mixed<Dayjs>()),
+            education_degree_id: required(yup.number()),
+            email: required(yup.string().email()),
+            phone_number_1: required(yup.string()),
+        }),
+
+        /* حقوقی خارجی */
+        2: yup.object({
+            vendor_title_id: required(yup.number()),
+            company_name: required(yup.string()),
+            vendor_category_id: required(yup.number()),
+            trade_name: required(yup.string()),
+            license_number: required(yup.string()),
+            tax_registration_number: required(yup.string()),
+            registration_date: required(yup.mixed<Dayjs>()),
+            phone_number_1: required(yup.string()),
+            email: required(yup.string().email()),
+        }),
+
+        /* حقوقی داخلی */
+        3: yup.object({
+            vendor_title_id: required(yup.number()),
+            company_name: required(yup.string()),
+            vendor_category_id: required(yup.number()),
+            company_english_name: required(yup.string()),
+            trade_name: required(yup.string()),
+            economic_code: required(yup.string()),
+            national_id_code: required(yup.string()),
+            registration_number: required(yup.string()),
+            registration_date: required(yup.mixed<Dayjs>()),
+            workshop_insurance_number: required(yup.string()),
+            vat_number: required(yup.string()),
+            phone_number_1: required(yup.string()),
+            email: required(yup.string().email()),
+        }),
+
+        /* حقیقی داخلی */
+        4: yup.object({
+            vendor_title_id: required(yup.number()),
+            gender_id: required(yup.number()),
+            first_name: required(yup.string()),
+            last_name: required(yup.string()),
+            national_id: required(yup.string()),
+            birth_date: required(yup.mixed<Dayjs>()),
+            education_degree_id: required(yup.number()),
+            phone_number_1: required(yup.string()),
+            email: required(yup.string().email()),
+        }),
+
+        /* حقیقی خارجی */
+        1: yup.object({
+            vendor_title_id: required(yup.number()),
+            gender_id: required(yup.number()),
+            first_name: required(yup.string()),
+            last_name: required(yup.string()),
+            passport_number: required(yup.string()),
+            birth_date: required(yup.mixed<Dayjs>()),
+            education_degree_id: required(yup.number()),
+            phone_number_1: required(yup.string()),
+            email: required(yup.string().email()),
+        }),
+    };
+
+    const dynamicSchema = yup.lazy((v: FormValues) => {
+        return schemaByType[v.legal_entity_type_id];
+    });
+
     /* ---------- store & router ---------- */
     const {vendors, setVendors} = useVendorStore();
     const locale = useLocale() as 'fa' | 'en';
@@ -261,7 +265,7 @@ export default function VendorInitialInfoForm() {
                         setVendors(
                             vendors.map((v) => (v.id === updated.id ? updated : v))
                         );
-                        toastSuccess("ویرایش اطلاعات اولیه با موفقیت انجام شد")
+                        toastSuccess(t("toast.updated"))
                         router.push("/dashboard/activity");
                     },
                 }
@@ -271,7 +275,7 @@ export default function VendorInitialInfoForm() {
             createVendor.mutate(payload, {
                 onSuccess: (created) => {
                     setVendors([created])
-                    toastSuccess("ثبت اطلاعات اولیه با موفقیت انجام شد")
+                    toastSuccess(t("toast.saved"))
                     router.push("/dashboard/activity");
                 },
             });
@@ -287,7 +291,7 @@ export default function VendorInitialInfoForm() {
             >
                 {/* انتخاب شخصیت حقوقی */}
                 <div>
-                    <label className="block mb-1">شخصیت تامین‌کننده</label>
+                    <label className="block mb-1">{t("legalEntity")}</label>
                     <Controller
                         name="legal_entity_type_id"
                         control={control}
@@ -314,7 +318,7 @@ export default function VendorInitialInfoForm() {
                     <div className={grid}>
                         {/* عنوان */}
                         <div>
-                            <label className="block mb-1">عنوان</label>
+                            <label className="block mb-1">{t("title")}</label>
                             <Controller
                                 name="vendor_title_id"
                                 control={control}
@@ -339,7 +343,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام فروشگاه */}
                         <div>
-                            <label className="block mb-1">نام فروشگاه</label>
+                            <label className="block mb-1">{t("shopName")}</label>
                             <Controller
                                 name="company_name"
                                 control={control}
@@ -360,7 +364,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* جنسیت */}
                         <div>
-                            <label className="block mb-1">جنسیت</label>
+                            <label className="block mb-1">{t("gender")}</label>
                             <Controller
                                 name="gender_id"
                                 control={control}
@@ -385,7 +389,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام */}
                         <div>
-                            <label className="block mb-1">نام</label>
+                            <label className="block mb-1">{t("firstName")}</label>
                             <Controller
                                 name="first_name"
                                 control={control}
@@ -406,7 +410,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام خانوادگی */}
                         <div>
-                            <label className="block mb-1">نام خانوادگی</label>
+                            <label className="block mb-1">{t("lastName")}</label>
                             <Controller
                                 name="last_name"
                                 control={control}
@@ -427,7 +431,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* کد ملی */}
                         <div>
-                            <label className="block mb-1">کد ملی</label>
+                            <label className="block mb-1">{t("nationalId")}</label>
                             <Controller
                                 name="national_id"
                                 control={control}
@@ -448,7 +452,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تاریخ تولد */}
                         <div>
-                            <label className="block mb-1">تاریخ تولد</label>
+                            <label className="block mb-1">{t("birthDate")}</label>
                             <Controller
                                 name="birth_date"
                                 control={control}
@@ -469,7 +473,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* مدرک تحصیلی */}
                         <div>
-                            <label className="block mb-1">مدرک تحصیلی</label>
+                            <label className="block mb-1">{t("education")}</label>
                             <Controller
                                 name="education_degree_id"
                                 control={control}
@@ -494,7 +498,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* ایمیل */}
                         <div>
-                            <label className="block mb-1">ایمیل</label>
+                            <label className="block mb-1">{t("email")}</label>
                             <Controller
                                 name="email"
                                 control={control}
@@ -515,7 +519,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن */}
                         <div>
-                            <label className="block mb-1">تلفن</label>
+                            <label className="block mb-1">{t("phone1")}</label>
                             <Controller
                                 name="phone_number_1"
                                 control={control}
@@ -536,7 +540,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره همراه */}
                         <div>
-                            <label className="block mb-1">شماره همراه</label>
+                            <label className="block mb-1">{t("mobile")}</label>
                             <Controller
                                 name="mobile_number"
                                 control={control}
@@ -557,7 +561,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* فکس */}
                         <div>
-                            <label className="block mb-1">فکس</label>
+                            <label className="block mb-1">{t("fax")}</label>
                             <Controller
                                 name="fax"
                                 control={control}
@@ -578,7 +582,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* توضیحات */}
                         <div className="col-span-3">
-                            <label className="block mb-1">توضیحات</label>
+                            <label className="block mb-1">{t("comments")}</label>
                             <Controller
                                 name="comments"
                                 control={control}
@@ -604,7 +608,7 @@ export default function VendorInitialInfoForm() {
                     <div className={grid}>
                         {/* عنوان */}
                         <div>
-                            <label className="block mb-1">عنوان</label>
+                            <label className="block mb-1">{t("title")}</label>
                             <Controller
                                 name="vendor_title_id"
                                 control={control}
@@ -629,7 +633,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام شرکت */}
                         <div>
-                            <label className="block mb-1">نام شرکت</label>
+                            <label className="block mb-1">{t("companyName")}</label>
                             <Controller
                                 name="company_name"
                                 control={control}
@@ -650,7 +654,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نوع شرکت */}
                         <div>
-                            <label className="block mb-1">نوع شرکت</label>
+                            <label className="block mb-1">{t("companyType")}</label>
                             <Controller
                                 name="vendor_category_id"
                                 control={control}
@@ -675,7 +679,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام انگلیسی شرکت */}
                         <div>
-                            <label className="block mb-1">نام انگلیسی شرکت</label>
+                            <label className="block mb-1">{t("companyNameEn")}</label>
                             <Controller
                                 name="company_english_name"
                                 control={control}
@@ -696,7 +700,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام تجاری */}
                         <div>
-                            <label className="block mb-1">نام تجاری</label>
+                            <label className="block mb-1">{t("tradeName")}</label>
                             <Controller
                                 name="trade_name"
                                 control={control}
@@ -717,7 +721,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* کد اقتصادی */}
                         <div>
-                            <label className="block mb-1">کد اقتصادی</label>
+                            <label className="block mb-1">{t("economicCode")}</label>
                             <Controller
                                 name="economic_code"
                                 control={control}
@@ -738,7 +742,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شناسه ملی */}
                         <div>
-                            <label className="block mb-1">شناسه ملی</label>
+                            <label className="block mb-1">{t("nationalIdCode")}</label>
                             <Controller
                                 name="national_id_code"
                                 control={control}
@@ -759,7 +763,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره ثبت */}
                         <div>
-                            <label className="block mb-1">شماره ثبت</label>
+                            <label className="block mb-1">{t("registrationNumber")}</label>
                             <Controller
                                 name="registration_number"
                                 control={control}
@@ -780,7 +784,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تاریخ ثبت */}
                         <div>
-                            <label className="block mb-1">تاریخ ثبت</label>
+                            <label className="block mb-1">{t("registrationDate")}</label>
                             <Controller
                                 name="registration_date"
                                 control={control}
@@ -801,7 +805,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره بیمه کارگاه */}
                         <div>
-                            <label className="block mb-1">شماره بیمه کارگاه</label>
+                            <label className="block mb-1">{t("insuranceNumber")}</label>
                             <Controller
                                 name="workshop_insurance_number"
                                 control={control}
@@ -822,7 +826,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره شناسایی مالیات بر ارزش افزوده */}
                         <div>
-                            <label className="block mb-1">شماره شناسایی مالیات بر ارزش افزوده</label>
+                            <label className="block mb-1">{t("vatNumber")}</label>
                             <Controller
                                 name="vat_number"
                                 control={control}
@@ -843,7 +847,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 1 */}
                         <div>
-                            <label className="block mb-1">تلفن 1</label>
+                            <label className="block mb-1">{t("phone1")}</label>
                             <Controller
                                 name="phone_number_1"
                                 control={control}
@@ -864,7 +868,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 2 */}
                         <div>
-                            <label className="block mb-1">تلفن 2</label>
+                            <label className="block mb-1">{t("phone2")}</label>
                             <Controller
                                 name="phone_number_2"
                                 control={control}
@@ -885,7 +889,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 3 */}
                         <div>
-                            <label className="block mb-1">تلفن 3</label>
+                            <label className="block mb-1">{t("phone3")}</label>
                             <Controller
                                 name="phone_number_3"
                                 control={control}
@@ -906,7 +910,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره همراه */}
                         <div>
-                            <label className="block mb-1">شماره همراه</label>
+                            <label className="block mb-1">{t("mobile")}</label>
                             <Controller
                                 name="mobile_number"
                                 control={control}
@@ -927,7 +931,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* فکس */}
                         <div>
-                            <label className="block mb-1">فکس</label>
+                            <label className="block mb-1">{t("fax")}</label>
                             <Controller
                                 name="fax"
                                 control={control}
@@ -948,7 +952,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* وبسایت */}
                         <div>
-                            <label className="block mb-1">وبسایت</label>
+                            <label className="block mb-1">{t("website")}</label>
                             <Controller
                                 name="website"
                                 control={control}
@@ -969,7 +973,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* ایمیل */}
                         <div>
-                            <label className="block mb-1">ایمیل</label>
+                            <label className="block mb-1">{t("email")}</label>
                             <Controller
                                 name="email"
                                 control={control}
@@ -990,7 +994,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* توضیحات */}
                         <div className="col-span-3">
-                            <label className="block mb-1">توضیحات</label>
+                            <label className="block mb-1">{t("comments")}</label>
                             <Controller
                                 name="comments"
                                 control={control}
@@ -1017,7 +1021,7 @@ export default function VendorInitialInfoForm() {
                     <div className={grid}>
                         {/* عنوان */}
                         <div>
-                            <label className="block mb-1">عنوان</label>
+                            <label className="block mb-1">{t("title")}</label>
                             <Controller
                                 name="vendor_title_id"
                                 control={control}
@@ -1042,7 +1046,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام شرکت */}
                         <div>
-                            <label className="block mb-1">نام شرکت</label>
+                            <label className="block mb-1">{t("companyName")}</label>
                             <Controller
                                 name="company_name"
                                 control={control}
@@ -1063,7 +1067,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نوع شرکت */}
                         <div>
-                            <label className="block mb-1">نوع شرکت</label>
+                            <label className="block mb-1">{t("companyType")}</label>
                             <Controller
                                 name="vendor_category_id"
                                 control={control}
@@ -1088,7 +1092,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام تجاری */}
                         <div>
-                            <label className="block mb-1">نام تجاری</label>
+                            <label className="block mb-1">{t("tradeName")}</label>
                             <Controller
                                 name="trade_name"
                                 control={control}
@@ -1109,7 +1113,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* License number */}
                         <div>
-                            <label className="block mb-1">License number</label>
+                            <label className="block mb-1">{t("licenseNumber")}</label>
                             <Controller
                                 name="license_number"
                                 control={control}
@@ -1130,7 +1134,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* Tax registration number */}
                         <div>
-                            <label className="block mb-1">Tax registration number</label>
+                            <label className="block mb-1">{t("taxRegNumber")}</label>
                             <Controller
                                 name="tax_registration_number"
                                 control={control}
@@ -1151,7 +1155,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تاریخ ثبت */}
                         <div>
-                            <label className="block mb-1">تاریخ ثبت</label>
+                            <label className="block mb-1">{t("registrationDate")}</label>
                             <Controller
                                 name="registration_date"
                                 control={control}
@@ -1172,7 +1176,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 1 */}
                         <div>
-                            <label className="block mb-1">تلفن 1</label>
+                            <label className="block mb-1">{t("phone1")}</label>
                             <Controller
                                 name="phone_number_1"
                                 control={control}
@@ -1193,7 +1197,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 2 */}
                         <div>
-                            <label className="block mb-1">تلفن 2</label>
+                            <label className="block mb-1">{t("phone2")}</label>
                             <Controller
                                 name="phone_number_2"
                                 control={control}
@@ -1214,7 +1218,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 3 */}
                         <div>
-                            <label className="block mb-1">تلفن 3</label>
+                            <label className="block mb-1">{t("phone3")}</label>
                             <Controller
                                 name="phone_number_3"
                                 control={control}
@@ -1235,7 +1239,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره همراه */}
                         <div>
-                            <label className="block mb-1">شماره همراه</label>
+                            <label className="block mb-1">{t("mobile")}</label>
                             <Controller
                                 name="mobile_number"
                                 control={control}
@@ -1256,7 +1260,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* فکس */}
                         <div>
-                            <label className="block mb-1">فکس</label>
+                            <label className="block mb-1">{t("fax")}</label>
                             <Controller
                                 name="fax"
                                 control={control}
@@ -1277,7 +1281,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* وبسایت */}
                         <div>
-                            <label className="block mb-1">وبسایت</label>
+                            <label className="block mb-1">{t("website")}</label>
                             <Controller
                                 name="website"
                                 control={control}
@@ -1298,7 +1302,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* ایمیل */}
                         <div>
-                            <label className="block mb-1">ایمیل</label>
+                            <label className="block mb-1">{t("email")}</label>
                             <Controller
                                 name="email"
                                 control={control}
@@ -1319,7 +1323,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* توضیحات */}
                         <div className="col-span-3">
-                            <label className="block mb-1">توضیحات</label>
+                            <label className="block mb-1">{t("comments")}</label>
                             <Controller
                                 name="comments"
                                 control={control}
@@ -1346,7 +1350,7 @@ export default function VendorInitialInfoForm() {
                     <div className={grid}>
                         {/* عنوان */}
                         <div>
-                            <label className="block mb-1">عنوان</label>
+                            <label className="block mb-1">{t("title")}</label>
                             <Controller
                                 name="vendor_title_id"
                                 control={control}
@@ -1371,7 +1375,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* جنسیت */}
                         <div>
-                            <label className="block mb-1">جنسیت</label>
+                            <label className="block mb-1">{t("gender")}</label>
                             <Controller
                                 name="gender_id"
                                 control={control}
@@ -1396,7 +1400,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام */}
                         <div>
-                            <label className="block mb-1">نام</label>
+                            <label className="block mb-1">{t("firstName")}</label>
                             <Controller
                                 name="first_name"
                                 control={control}
@@ -1417,7 +1421,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام خانوادگی */}
                         <div>
-                            <label className="block mb-1">نام خانوادگی</label>
+                            <label className="block mb-1">{t("lastName")}</label>
                             <Controller
                                 name="last_name"
                                 control={control}
@@ -1438,7 +1442,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* کد ملی */}
                         <div>
-                            <label className="block mb-1">کد ملی</label>
+                            <label className="block mb-1">{t("nationalId")}</label>
                             <Controller
                                 name="national_id"
                                 control={control}
@@ -1459,7 +1463,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تاریخ تولد */}
                         <div>
-                            <label className="block mb-1">تاریخ تولد</label>
+                            <label className="block mb-1">{t("birthDate")}</label>
                             <Controller
                                 name="birth_date"
                                 control={control}
@@ -1480,7 +1484,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* مدرک تحصیلی */}
                         <div>
-                            <label className="block mb-1">مدرک تحصیلی</label>
+                            <label className="block mb-1">{t("education")}</label>
                             <Controller
                                 name="education_degree_id"
                                 control={control}
@@ -1505,7 +1509,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن 1 */}
                         <div>
-                            <label className="block mb-1">تلفن 1</label>
+                            <label className="block mb-1">{t("phone1")}</label>
                             <Controller
                                 name="phone_number_1"
                                 control={control}
@@ -1526,7 +1530,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره همراه */}
                         <div>
-                            <label className="block mb-1">شماره همراه</label>
+                            <label className="block mb-1">{t("mobile")} </label>
                             <Controller
                                 name="mobile_number"
                                 control={control}
@@ -1547,7 +1551,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* فکس */}
                         <div>
-                            <label className="block mb-1">فکس</label>
+                            <label className="block mb-1">{t("fax")}</label>
                             <Controller
                                 name="fax"
                                 control={control}
@@ -1568,7 +1572,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* ایمیل */}
                         <div>
-                            <label className="block mb-1">ایمیل</label>
+                            <label className="block mb-1">{t("email")}</label>
                             <Controller
                                 name="email"
                                 control={control}
@@ -1589,7 +1593,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* توضیحات */}
                         <div className="col-span-3">
-                            <label className="block mb-1">توضیحات</label>
+                            <label className="block mb-1">{t("comments")}</label>
                             <Controller
                                 name="comments"
                                 control={control}
@@ -1615,7 +1619,7 @@ export default function VendorInitialInfoForm() {
                     <div className={grid}>
                         {/* عنوان */}
                         <div>
-                            <label className="block mb-1">عنوان</label>
+                            <label className="block mb-1">{t("title")}</label>
                             <Controller
                                 name="vendor_title_id"
                                 control={control}
@@ -1640,7 +1644,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* جنسیت */}
                         <div>
-                            <label className="block mb-1">جنسیت</label>
+                            <label className="block mb-1">{t("gender")}</label>
                             <Controller
                                 name="gender_id"
                                 control={control}
@@ -1665,7 +1669,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام */}
                         <div>
-                            <label className="block mb-1">نام</label>
+                            <label className="block mb-1">{t("firstName")}</label>
                             <Controller
                                 name="first_name"
                                 control={control}
@@ -1686,7 +1690,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* نام خانوادگی */}
                         <div>
-                            <label className="block mb-1">نام خانوادگی</label>
+                            <label className="block mb-1">{t("lastName")}</label>
                             <Controller
                                 name="last_name"
                                 control={control}
@@ -1707,7 +1711,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره پاسپورت */}
                         <div>
-                            <label className="block mb-1">شماره پاسپورت</label>
+                            <label className="block mb-1">{t("passport")}</label>
                             <Controller
                                 name="passport_number"
                                 control={control}
@@ -1728,7 +1732,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تاریخ تولد */}
                         <div>
-                            <label className="block mb-1">تاریخ تولد</label>
+                            <label className="block mb-1">{t("birthDate")}</label>
                             <Controller
                                 name="birth_date"
                                 control={control}
@@ -1749,7 +1753,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تحصیلات */}
                         <div>
-                            <label className="block mb-1">مدرك تحصيلی</label>
+                            <label className="block mb-1">{t("education")}</label>
                             <Controller
                                 name="education_degree_id"
                                 control={control}
@@ -1774,7 +1778,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* تلفن */}
                         <div>
-                            <label className="block mb-1">تلفن</label>
+                            <label className="block mb-1">{t("phone1")}</label>
                             <Controller
                                 name="phone_number_1"
                                 control={control}
@@ -1795,7 +1799,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* شماره همراه */}
                         <div>
-                            <label className="block mb-1">شماره همراه</label>
+                            <label className="block mb-1">{t("mobile")}</label>
                             <Controller
                                 name="mobile_number"
                                 control={control}
@@ -1816,7 +1820,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* فکس */}
                         <div>
-                            <label className="block mb-1">فکس</label>
+                            <label className="block mb-1">{t("fax")}</label>
                             <Controller
                                 name="fax"
                                 control={control}
@@ -1837,7 +1841,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* ایمیل */}
                         <div>
-                            <label className="block mb-1">ایمیل</label>
+                            <label className="block mb-1">{t("email")}</label>
                             <Controller
                                 name="email"
                                 control={control}
@@ -1858,7 +1862,7 @@ export default function VendorInitialInfoForm() {
 
                         {/* توضیحات */}
                         <div className="col-span-3">
-                            <label className="block mb-1">توضیحات</label>
+                            <label className="block mb-1">{t("comments")}</label>
                             <Controller
                                 name="comments"
                                 control={control}
@@ -1883,12 +1887,12 @@ export default function VendorInitialInfoForm() {
                 {/* دکمه‌ها */}
                 <div className="flex justify-between pt-6">
                     <Button htmlType="button" onClick={() => console.log("back")}>
-                        ← بازگشت
+                        {t("button.back")}
                     </Button>
                     <Button type="primary"
                             loading={createVendor.isPending || updateVendor.isPending || formState.isSubmitting}
                             htmlType="submit">
-                        ثبت و ادامه →
+                        {t("button.next")}
                     </Button>
                 </div>
             </form>

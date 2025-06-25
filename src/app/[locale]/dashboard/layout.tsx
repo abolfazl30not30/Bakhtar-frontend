@@ -49,8 +49,8 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
         {key: "initial-info", label: trDash("steps.initialInfo"), icon: <AiOutlineInfoCircle fontSize="1.2rem"/>},
         {key: "activity", label: trDash("steps.activity"), icon: <AiOutlineAppstore fontSize="1.2rem"/>},
         {key: "related", label: trDash("steps.related"), icon: <AiOutlineTeam fontSize="1.2rem"/>},
-        {key: "brands", label: trDash("steps.brands"), icon: <AiOutlineShopping fontSize="1.2rem"/>},
         {key: "agencies", label: trDash("steps.agencies"), icon: <AiOutlineHome fontSize="1.2rem"/>},
+        {key: "brands", label: trDash("steps.brands"), icon: <AiOutlineShopping fontSize="1.2rem"/>},
         {key: "addresses", label: trDash("steps.addresses"), icon: <AiOutlineFileText fontSize="1.2rem"/>},
         {key: "documents", label: trDash("steps.documents"), icon: <AiOutlineFileDone fontSize="1.2rem"/>},
         {key: "banking", label: trDash("steps.banking"), icon: <AiOutlineBank fontSize="1.2rem"/>}

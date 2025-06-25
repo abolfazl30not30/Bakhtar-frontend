@@ -39,6 +39,54 @@
     "errorOtpRequired": "کد یکبار مصرف الزامی است",
     "errorOtpInvalid": "کد یکبار مصرف نامعتبر است"
   },
+  "initial": {
+    "legalEntity": "شخصیت تأمین‌کننده",
+    "title": "عنوان",
+    "companyName": "نام شرکت",
+    "companyType": "نوع شركت",
+    "companyNameEn": "نام انگلیسی شرکت",
+    "shopName": "نام فروشگاه",
+    "tradeName": "نام تجاری",
+    "economicCode": "کد اقتصادی",
+    "nationalIdCode": "شناسه ملی",
+    "nationalId": "کد ملی",
+    "registrationNumber": "شماره ثبت",
+    "registrationDate": "تاریخ ثبت",
+    "insuranceNumber": "شماره بیمه کارگاه",
+    "vatNumber": "شماره مالیات بر ارزش افزوده",
+    "taxRegNumber": "Tax registration number",
+    "licenseNumber": "License number",
+    "gender": "جنسیت",
+    "firstName": "نام",
+    "lastName": "نام خانوادگی",
+    "passport": "شماره پاسپورت",
+    "birthDate": "تاریخ تولد",
+    "education": "مدرک تحصیلی",
+    "phone1": "تلفن ۱",
+    "phone2": "تلفن ۲",
+    "phone3": "تلفن ۳",
+    "mobile": "شماره همراه",
+    "fax": "فکس",
+    "website": "وب‌سایت",
+    "email": "ایمیل",
+    "comments": "توضیحات",
+    "yes": "بله",
+    "no": "خیر",
+
+    "button": {
+      "back": "← بازگشت",
+      "next": "ثبت و ادامه →"
+    },
+
+    "toast": {
+      "saved": "ثبت اطلاعات اولیه با موفقیت انجام شد",
+      "updated": "ویرایش اطلاعات اولیه با موفقیت انجام شد"
+    },
+
+    "error": {
+      "required": "این فیلد ضروری است"
+    }
+  },
   "activities": {
     "selectActivityType": "نوع فعالیت",
     "selectGeneralActivity": "فعالیت عمومی",
