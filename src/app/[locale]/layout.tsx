@@ -8,8 +8,8 @@ import {iranSans, robotoCondensed} from '@/utils/fonts';
 import React from "react";
 
 export const metadata: Metadata = {
-    title: "Bakhtar",
-    description: "Connects you directly with professors",
+    title: "Bakhtar Group",
+    description: "Bakhtar",
 };
 
 export default async function LocaleLayout({
