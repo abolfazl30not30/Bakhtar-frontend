@@ -1,25 +1,22 @@
+// utils/themeConfig.ts
+import {ThemeConfig} from 'antd';
 
-import type { ThemeConfig } from 'antd';
-
-
-const theme: ThemeConfig = {
+export const makeTheme = (locale: string): ThemeConfig => ({
     token: {
-        fontFamily: `var(--font-iransans), var(--font-roboto-condensed), sans-serif`,
+        /* فونت متناسب با زبان */
+        fontFamily:
+            locale === 'fa'
+                ? `var(--font-iransans), sans-serif`
+                : `var(--font-roboto-condensed), sans-serif`,
         colorPrimary: '#006A71',
-        colorWarning: '#FFDE60',
+        colorWarning: '#FFDE60'
     },
-    components:{
-        Pagination: {
-            itemBg:"#F7FAFD"
-        },
-        Button:{
+    components: {
+        Pagination: {itemBg: '#F7FAFD'},
+        Button: {
             colorWarning: '#FFDE60',
             colorWarningHover: '#ffe888',
-            colorWarningActive: '#e7ce55',
+            colorWarningActive: '#e7ce55'
         }
-    },
-
-
-};
-
-export default theme;
+    }
+});

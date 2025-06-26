@@ -17,23 +17,26 @@ dayjs.extend(jalaliday);
 export interface LDatePickerProps {
     value?: Dayjs | null;
     onChange?: (d: Dayjs | null) => void;
-    format?: string;
-    status?: StatusType;      // ⬅️ اضافه شد
+    status?: StatusType;
 }
 
 export default function LocaleAwareDatePicker({
                                                   value = null,
                                                   onChange,
-                                                  format = "YYYY/MM/DD",
                                                   status,
                                               }: LDatePickerProps) {
     const locale = useLocale() as "fa" | "en";
 
+    /** انتخاب تقویم، پیکر و فرمت مناسب بر اساس زبان */
     const Picker = locale === "fa" ? JDatePicker : GDatePicker;
     const config = locale === "fa" ? faIR : enUS;
+    const format = locale === "fa" ? "YYYY/MM/DD" : "YYYY-MM-DD";
 
     return (
-        <ConfigProvider locale={config} direction={locale === "fa" ? "rtl" : "ltr"}>
+        <ConfigProvider
+            locale={config}
+            direction={locale === "fa" ? "rtl" : "ltr"}
+        >
             {locale === "fa" && <JalaliLocaleListener />}
             <Picker
                 value={value as unknown}

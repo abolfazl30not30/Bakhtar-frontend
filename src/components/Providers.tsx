@@ -4,7 +4,7 @@ import React from "react";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {AntdRegistry} from "@ant-design/nextjs-registry";
 import {ConfigProvider} from "antd";
-import theme from "../utils/themConfigAnt";
+import {makeTheme} from '@/utils/themConfigAnt';
 import {ToastContainer} from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import {useLocale} from 'next-intl';
@@ -24,7 +24,7 @@ export function Providers({children}: { children: React.ReactNode }) {
     return (
         <QueryClientProvider client={queryClient}>
             <AntdRegistry>
-                <ConfigProvider theme={theme} direction={locale === 'fa' ? 'rtl' : 'ltr'}>
+                <ConfigProvider theme={makeTheme(locale)} direction={locale === 'fa' ? 'rtl' : 'ltr'}>
                     {children}
                     <ToastContainer newestOnTop closeOnClick draggable/>
                 </ConfigProvider>
