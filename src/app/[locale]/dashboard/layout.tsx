@@ -113,12 +113,6 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
                 {/* -------- Drawer (mobile) -------- */}
                 {showDrawerBtn && (
                     <>
-                        <Button
-                            type="text"
-                            icon={<MenuOutlined className="!text-xl"/>}
-                            className="lg:hidden mb-4"
-                            onClick={toggleDrawer}
-                        />
                         <Drawer
                             placement={isRtl ? "right" : "left"}
                             open={open}
@@ -146,8 +140,18 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
 
                 {/* -------- Main -------- */}
                 <div className={clsx("flex-1 min-w-0 p-3 md:p-8", isRtl ? "text-right" : "text-left")}>
+                    {
+                        showDrawerBtn && (<div>
+                            <Button
+                                type="text"
+                                icon={<MenuOutlined className="!text-xl"/>}
+                                className="lg:hidden mb-2"
+                                onClick={toggleDrawer}
+                            />
+                        </div>)
+                    }
                     {/* Header */}
-                    <div className="flex gap-4 flex-col md:flex-row items-center justify-between mb-6">
+                    <div className="flex gap-4 flex-col-reverse md:flex-row items-center justify-between mb-6">
                         <div
                             className={clsx("w-full md:w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium",isRtl ? "bg-gradient-to-l" : "bg-gradient-to-r")}>
                             {STEPS.find((s) => s.key === currentSlug)?.label}

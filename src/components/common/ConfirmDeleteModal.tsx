@@ -3,6 +3,7 @@
 
 import React from "react";
 import { Modal } from "antd";
+import {useTranslations} from "use-intl";
 
 interface ConfirmDeleteModalProps {
     open: boolean;
@@ -19,12 +20,13 @@ export default function ConfirmDeleteModal({
                                                title = "تأیید حذف",
                                                content = "آیا از حذف این مورد مطمئن هستید؟",
                                            }: ConfirmDeleteModalProps) {
+    const t = useTranslations("conformDeleteModal")
     return (
         <Modal
             open={open}
             title={title}
-            okText="بله، حذف شود"
-            cancelText="خیر"
+            okText={t("yes")}
+            cancelText={t("no")}
             onOk={onConfirm}
             onCancel={onCancel}
             centered

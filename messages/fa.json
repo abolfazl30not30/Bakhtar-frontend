@@ -88,6 +88,8 @@
     }
   },
   "activities": {
+    "cancel":"لغو",
+    "file": "فایل",
     "selectActivityType": "نوع فعالیت",
     "selectGeneralActivity": "فعالیت عمومی",
     "selectSpecificActivity": "فعالیت اختصاصی",
@@ -103,14 +105,22 @@
     "toastCreateSuccess": "فعالیت با موفقیت ثبت شد",
     "toastDeleteSuccess": "حذف شد",
     "fetchError": "خطا در واکشی فعالیت‌ها",
+    "confirmDeleteTitle": "حذف سطر",
+    "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
     "validation": {
+      "fileRequired": "فایل الزامی است",
       "activityTypeRequired": "نوع فعالیت الزامی است",
       "generalActivityRequired": "فعالیت عمومی الزامی است",
       "specificActivityRequired": "فعالیت اختصاصی الزامی است",
       "commentsMax": "حداکثر ۵۰۰ کاراکتر"
     },
+    "upload": {
+      "title": "آپلود فایل",
+      "subtitle": "فایل را اینجا بکشید یا کلیک کنید"
+    },
     "vendorType": "نوع تامین کننده"
   },
+
   "staff": {
     "table": {
       "position": "سمت",
@@ -182,6 +192,7 @@
       "brandOrManual": "حداقل یکی از دو فیلد «برند» یا «نام دستی» باید پر شود"
     }
   },
+
   "agencies": {
     "yes": "بله",
     "no": "خیر",
@@ -265,6 +276,35 @@
       "addressRequired": "نشانی الزامی است"
     }
   },
+  "documents": {
+    "table": {
+      "docType": "نوع سند",
+      "file": "فایل",
+      "comments": "توضیحات",
+      "operations": "عملیات"
+    },
+    "upload": {
+      "title": "آپلود فایل",
+      "subtitle": "فایل را اینجا بکشید یا کلیک کنید"
+    },
+    "mandatoryNote": "بارگذاری تصویر (آگهی تأسیس)، (آخرین تغییرات روزنامه رسمی) و (گواهی ارزش افزوده) الزامی است.",
+    "editModeMessage": "شما در حالت ویرایش سند هستید",
+    "exitEdit": "لغو ویرایش",
+    "cancel": "لغو",
+    "submitInsert": "درج اطلاعات",
+    "submitEdit": "ثبت اطلاعات",
+    "toastEditSuccess": "مدرک ویرایش شد",
+    "toastCreateSuccess": "مدرک ذخیره شد",
+    "toastDeleteSuccess": "مدرک حذف شد",
+    "downloadError": "خطا در دانلود فایل",
+    "fetchError": "خطا در بارگذاری مدارک",
+    "confirmDeleteTitle": "حذف مدرک",
+    "confirmDeleteContent": "آیا از حذف این مدرک مطمئن هستید؟",
+    "validation": {
+      "fileRequired": "فایل الزامی است",
+      "docTypeRequired": "نوع سند الزامی است"
+    }
+  },
   "bank": {
     "yes": "بله",
     "table": {
@@ -296,5 +336,9 @@
       "cardRequired": "شماره کارت الزامی است",
       "numbersOnly": "فقط عدد مجاز است"
     }
+  },
+  "conformDeleteModal": {
+    "yes" : "بله حذف شود",
+    "no" : "خير"
   }
 }
