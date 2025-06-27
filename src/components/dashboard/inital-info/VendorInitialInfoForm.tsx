@@ -1886,9 +1886,9 @@ export default function VendorInitialInfoForm() {
 
                 {/* دکمه‌ها */}
                 <div className="flex justify-between pt-6">
-                    <Button htmlType="button" onClick={() => console.log("back")}>
-                        {t("button.back")}
-                    </Button>
+                    {/*<Button htmlType="button" onClick={() => console.log("back")}>*/}
+                    {/*    {t("button.back")}*/}
+                    {/*</Button>*/}
                     <Button type="primary"
                             loading={createVendor.isPending || updateVendor.isPending || formState.isSubmitting}
                             htmlType="submit">

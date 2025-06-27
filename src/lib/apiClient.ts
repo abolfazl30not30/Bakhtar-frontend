@@ -19,16 +19,15 @@ apiClient.interceptors.request.use(async (config) => {
 apiClient.interceptors.response.use(
     (res) => res,
     async (error) => {
-        const { status, data } = error.response ?? {};
+        const { status,data } = error.response ?? {};
         const msg = data?.detail || data?.title || error.message || "Something went wrong";
 
         if (status === 401 || status === 403) {
-            toastError("لطفا دوباره لاگین کنید");
+            toastError('نشست به پایان رسید است-دوباره وارد شوید');
             await signOut({ callbackUrl:"/" });
             if (typeof window !== "undefined") {
                 window.location.replace("/");
             }
-
         } else {
             toastError(msg);
         }

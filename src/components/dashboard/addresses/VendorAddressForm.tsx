@@ -40,6 +40,7 @@ import {
 import { AddressPayloadPartial } from "@/types/types";
 import { useVendorStore } from "@/store/vendorStore";
 import { useLocale, useTranslations } from "next-intl";
+import {PiWarningCircleFill} from "react-icons/pi";
 
 const getStatus = (e?: FieldError) => (e ? "error" : "");
 
@@ -287,6 +288,10 @@ export default function VendorAddressForm() {
             dir={locale === "fa" ? "rtl" : "ltr"}
             className="w-full text-[0.9rem] rtl:text-right ltr:text-left"
         >
+            <div className="mb-5 flex items-center gap-2">
+                <PiWarningCircleFill className="text-[1.5rem] text-main-yellow" />
+                <span className="text-[0.8rem] text-side-green">{t("mandatoryNote")}</span>
+            </div>
             {/* form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {editingId !== null && (
