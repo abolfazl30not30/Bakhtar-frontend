@@ -3,6 +3,9 @@
   "dashboard": {
     "save":       "ذخیره",
     "complete":   "ثبت نهایی",
+    "submitDone" : "ثبت نهایی با موفقیت انجام شد",
+    "submitFailed" : "ثبت نهایی انجام نشد",
+    "saveMassage": "ذخیره موقت اطلاعات با موفقیت انجام شد",
     "steps": {
       "initialInfo": "اطلاعات اولیه",
       "activity":    "حوزه فعالیت",
@@ -92,6 +95,7 @@
     }
   },
   "activities": {
+    "save": "ثبت",
     "cancel":"لغو",
     "file": "فایل",
     "selectActivityType": "نوع فعالیت",
@@ -108,10 +112,12 @@
     "toastEditSuccess": "فعالیت ویرایش شد",
     "toastCreateSuccess": "فعالیت با موفقیت ثبت شد",
     "toastDeleteSuccess": "حذف شد",
+    "toastVendorSuccess": "نوع تأمین کننده به روزرسانی شد",
     "fetchError": "خطا در واکشی فعالیت‌ها",
     "confirmDeleteTitle": "حذف سطر",
     "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
     "validation": {
+      "vendorTypeRequired" : "انتخاب نوع تامین کننده الزامی است",
       "fileRequired": "فایل الزامی است",
       "activityTypeRequired": "نوع فعالیت الزامی است",
       "generalActivityRequired": "فعالیت عمومی الزامی است",
@@ -120,7 +126,7 @@
     },
     "upload": {
       "title": "آپلود فایل",
-      "subtitle": "فایل را اینجا بکشید یا کلیک کنید"
+      "subtitle": "فایل PDF را اینجا بکشید یا کلیک کنید"
     },
     "vendorType": "نوع تامین کننده"
   },
@@ -212,7 +218,7 @@
     "placeholderSelectAgencyType": "انتخاب نوع نمایندگی",
     "upload": {
       "title": "بارگذاری نامه نمایندگی یا اسناد",
-      "subtitle": "فایل را بکشید یا انتخاب کنید"
+      "subtitle": "فایل PDF را بکشید یا انتخاب کنید"
     },
     "questions": {
       "isoCert": "آیا گواهینامه‌های مدیریت کیفیت، زیست‌محیطی و ... را اخذ نموده‌اید؟",
@@ -241,7 +247,9 @@
     }
   },
   "addresses": {
+    "yes": "بله",
     "table": {
+      "primary": "آدرس اصلی",
       "addressType": "نوع آدرس",
       "country": "کشور",
       "province": "استان",
@@ -290,7 +298,7 @@
     },
     "upload": {
       "title": "آپلود فایل",
-      "subtitle": "فایل را اینجا بکشید یا کلیک کنید"
+      "subtitle": "فایل PDF را اینجا بکشید یا کلیک کنید"
     },
     "mandatoryNote": "بارگذاری تصویر (آگهی تأسیس)، (آخرین تغییرات روزنامه رسمی) و (گواهی ارزش افزوده) الزامی است.",
     "editModeMessage": "شما در حالت ویرایش سند هستید",

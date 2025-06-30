@@ -255,6 +255,7 @@ export default function VendorInitialInfoForm() {
             has_guarantee: editingVendor?.has_guarantee ?? false,
             has_warranty: editingVendor?.has_warranty ?? false,
             has_specific_standard: editingVendor?.has_specific_standard ?? false,
+
         };
         if (editingVendor) {
             /* ----------- PUT ----------- */

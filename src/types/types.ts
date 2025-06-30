@@ -156,6 +156,7 @@ export interface Vendor {
     vendor_title: LookupItem;
     education_degree: LookupItem;
     legal_entity_type: LookupItem;
+    vendor_type:LookupItem;
 }
 
 
@@ -171,12 +172,14 @@ export interface VendorCreatePayload
         | "vendor_title"
         | "education_degree"
         | "legal_entity_type"
+        | "vendor_type"
         > {
     gender_id: number;
     vendor_category_id: number;
     vendor_title_id: number;
     education_degree_id: number;
     legal_entity_type_id: number;
+    vendor_type_id:number;
 }
 
 export type VendorPayload = Partial<VendorCreatePayload>;
@@ -352,4 +355,11 @@ export interface ActivityPayload
     activity_type_id: number;
     general_activity_id: number;
     specific_activity_id: number;
+}
+
+export interface SubmitCheckResponse {
+    success: boolean;
+    message: string;
+    message_en: string;
+    details: { key: string; message: string; message_en: string }[];
 }

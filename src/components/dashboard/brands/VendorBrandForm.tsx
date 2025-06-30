@@ -154,7 +154,7 @@ export default function VendorBrandForm() {
     const rows = items.map((r: SupportedBrand) => ({
         id: r.id,
         brand_id: r.brand.id,
-        brand_label: `${r.brand.title} - ${r.brand.en_title}`,
+        brand_label: locale === "fa" ? r.brand.title : r.brand.en_title,
         manual_brand_name: r.manual_brand_name,
         comments: r.comments
     }));
@@ -230,7 +230,7 @@ export default function VendorBrandForm() {
                                     placeholder={t("placeholderSelectBrand")}
                                     options={brands.map((b: LookupItem) => ({
                                         value: b.id,
-                                        label: `${b.title}-${b.en_title}`
+                                        label: locale === "fa" ? b.title : b.en_title
                                     }))}
                                     disabled={!!watchedManual?.trim()}
                                     showSearch

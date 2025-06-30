@@ -19,9 +19,10 @@ import {
 import clsx from "clsx";
 import React, {useState} from "react";
 import useBreakpoint from "antd/es/grid/hooks/useBreakpoint";
-import {toastSuccess} from "@/lib/toast";
+import {toastError, toastSuccess} from "@/lib/toast";
 import useBootstrapVendors from "@/hooks/useBootstrapVendors";
 import {useVendorStore} from "@/store/vendorStore";
+import {useSubmitVendor} from "@/hooks/vendors/useVendors";
 
 
 export default function DashboardLayout({children}: { children: React.ReactNode }) {
@@ -38,11 +39,13 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
     const isRtl = locale === "fa";
     const currentSlug = pathname.split("/").pop() || "initial-info";
 
-    // React.useEffect(() => {
-    //     if (!hasVendor && currentSlug !== "initial-info") {
-    //         router.replace("/dashboard/initial-info");
-    //     }
-    // }, [hasVendor, currentSlug, router]);
+    const [errorKeys, setErrorKeys] = useState<string[]>([]);
+    const submitMut = useSubmitVendor();
+    React.useEffect(() => {
+        if (!hasVendor && currentSlug !== "initial-info") {
+            router.replace("/dashboard/initial-info");
+        }
+    }, [hasVendor, currentSlug, router]);
 
     /* ---------- step list (with translations) ---------- */
     const STEPS = [
@@ -56,28 +59,43 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
         {key: "banking", label: trDash("steps.banking"), icon: <AiOutlineBank fontSize="1.2rem"/>}
     ];
 
+    const KEY_TO_STEP: Record<string, string> = {
+        staffs: "related",
+        bank_informations: "banking",
+        addresses: "addresses",
+        supported_brands: "brands",
+        agency_brands: "agencies",
+        documents: "documents",
+        activities: "activity",
+    };
+
     /* ---------- Menu items (مشترک برای سایدبار و دراور) ---------- */
-    const menuItems = STEPS.map(({key, label, icon}) => ({
-        key,
-        label: (
-            <Link href={`/dashboard/${key}`}>
-                <div className="w-full h-full flex items-center gap-2">
-                    {icon}
-                    <span>{label}</span>
-                </div>
-            </Link>
-        ),
-        disabled: !hasVendor && key !== "initial-info",
-        className: clsx(
-            "!p-4 !mb-2 !border !border-white !rounded-lg !transition-colors",
-            key === currentSlug
-                ? "!bg-main-green !text-white"
-                : "!text-white " +
-                (!hasVendor && key !== "initial-info"
-                    ? "!opacity-40 cursor-not-allowed"
-                    : "!hover:bg-main-green/20")
-        )
-    }));
+    const menuItems = STEPS.map(({ key, label, icon }) => {
+        const hasErr = errorKeys.some((k) => KEY_TO_STEP[k] === key);
+        return {
+            key,
+            label: (
+                <Link href={`/dashboard/${key}`}>
+                    <div className="w-full h-full flex items-center gap-2">
+                        {icon}
+                        <span>{label}</span>
+                    </div>
+                </Link>
+            ),
+            disabled: !hasVendor && key !== "initial-info",
+            className: clsx(
+                "!p-4 !mb-2 !border !rounded-lg !transition-colors",
+                key === currentSlug
+                    ? "!bg-main-green !text-white"
+                    : hasErr
+                        ? "!bg-red-200 !text-red-800"
+                        : "!text-white " +
+                        (!hasVendor && key !== "initial-info"
+                            ? "!opacity-40 cursor-not-allowed"
+                            : "!hover:bg-main-green/20")
+            ),
+        };
+    });
 
     /* ---------- Drawer (responsive) ---------- */
     const [open, setOpen] = useState(false);
@@ -90,6 +108,24 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
     const changeLocale = (lng: string) => {
         if (lng === locale) return;
         router.push(pathname, {locale: lng});
+    };
+
+    const handleComplete = () => {
+        if (!hasVendor) return;
+        submitMut.mutate(vendors[0].id, {
+            onSuccess: (res) => {
+                if (res.success) {
+                    toastSuccess(trDash("submitDone"));          // پیام دلخواه
+                    setErrorKeys([]);
+                } else {
+                    // اخطارها
+                    setErrorKeys(res.details.map((d) => d.key));
+                    toastError(res.message || trDash("submitFailed"));
+                    res.details.map((d) => toastError(d.message))
+                }
+            },
+            onError: () => toastError(trDash("serverError")),
+        });
     };
 
     return (
@@ -178,12 +214,13 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
                             />
 
                             {/* buttons */}
-                            <Button className="!bg-main-green !text-white !rounded-md hover:!bg-main-green/90 transition">
+                            <Button onClick={()=>toastSuccess(trDash("saveMassage"))} className="!bg-main-green !text-white !rounded-md hover:!bg-main-green/90 transition">
                                 {trDash("save")}
                             </Button>
                             <Button
                                 className="!bg-green-700 !text-white !rounded-md hover:!bg-green-700/90 transition"
-                                onClick={() => toastSuccess("ثبت نهایی با موفقیت انجام شد")}
+                                loading={submitMut.isPending}
+                                onClick={handleComplete}          // ⇠ وصل شد
                             >
                                 {trDash("complete")}
                             </Button>

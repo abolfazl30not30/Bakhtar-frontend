@@ -6,6 +6,7 @@ import {
     createVendor,
     updateVendor,
     deleteVendor,
+    submitVendor
 } from "@/api/vendors/vendorService";
 import {
     VendorPayload,
@@ -66,3 +67,8 @@ export const useDeleteVendor = () => {
         },
     });
 };
+
+export const useSubmitVendor = () =>
+    useMutation({
+        mutationFn: (id: number) => submitVendor(id),
+    });
