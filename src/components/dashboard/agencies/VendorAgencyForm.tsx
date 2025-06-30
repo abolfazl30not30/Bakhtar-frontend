@@ -228,7 +228,7 @@ export default function VendorAgencyForm() {
     /* ----- table rows & columns ----- */
     const rows = agencies.map((a: AgencyBrand) => ({
         id: a.id,
-        brand_label: a.brand.title + "-" + a.brand.en_title,
+        brand_label: locale === "fa" ? a.brand.title : a.brand.en_title,
         agency_type_label:
             locale === "fa" ? a.agency_type.title : a.agency_type.en_title,
         start: dayjs(a.start_date).format("YYYY/MM/DD"),
@@ -401,7 +401,7 @@ export default function VendorAgencyForm() {
                                     className="w-full"
                                     options={brands.map(b => ({
                                         value: b.id,
-                                        label: `${b.title}-${b.en_title}`
+                                        label: locale === "fa" ? b.title : b.en_title
                                     }))}
                                     status={getStatus(errors.brand_id)}
                                     placeholder={t("placeholderSelectBrand")}

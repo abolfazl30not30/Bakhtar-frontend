@@ -17,3 +17,6 @@ html[dir="rtl"] .ant-input-affix-wrapper  { direction: rtl; }
 .editing-row {
     @apply bg-yellow-100/60 hover:bg-yellow-100;   /* رنگ ملایم زرد */
 }
+.Toastify__toast-body {
+    font-family: "IranSans","Inter";
+}

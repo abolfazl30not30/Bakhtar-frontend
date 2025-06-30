@@ -3,6 +3,9 @@
   "dashboard": {
     "save":       "Save",
     "complete":   "Complete",
+    "submitDone" : "Final registration completed successfully.",
+    "submitFailed" : "Final registration failed.",
+    "saveMassage": "Temporary data storage was successful.",
     "steps": {
       "initialInfo": "Initial info",
       "activity":    "Business activity",
@@ -92,6 +95,7 @@
     }
   },
   "activities": {
+    "save": "Save",
     "cancel":"cancel",
     "file": "File",
     "selectActivityType": "Activity type",
@@ -108,10 +112,12 @@
     "toastEditSuccess": "Activity updated",
     "toastCreateSuccess": "Activity saved successfully",
     "toastDeleteSuccess": "Deleted",
+    "toastVendorSuccess": "Vendor Type updated successfully",
     "confirmDeleteTitle": "Delete row",
     "confirmDeleteContent": "Are you sure you want to delete this row?",
     "fetchError": "Failed to fetch activities",
     "validation": {
+      "vendorTypeRequired" : "Vendor Type is required",
       "fileRequired": "File is required",
       "activityTypeRequired": "Activity type is required",
       "generalActivityRequired": "General activity is required",
@@ -120,7 +126,7 @@
     },
     "upload": {
       "title": "Upload file",
-      "subtitle": "Drag file here or click"
+      "subtitle": "Drag PDF file here or click"
     },
     "vendorType": "Vendor Type"
   },
@@ -210,7 +216,7 @@
     "placeholderSelectAgencyType": "Select agency type",
     "upload": {
       "title": "Upload agency letter or documents",
-      "subtitle": "Drag file here or click to select"
+      "subtitle": "Drag PDF file here or click to select"
     },
     "questions": {
       "isoCert": "Have you obtained ISO / quality-management or similar certificates?",
@@ -239,7 +245,9 @@
     }
   },
   "addresses": {
+    "yes": "Yes",
     "table": {
+      "primary": "Primary address",
       "addressType": "Address type",
       "country": "Country",
       "province": "Province",
@@ -288,7 +296,7 @@
     },
     "upload": {
       "title": "Upload file",
-      "subtitle": "Drag file here or click"
+      "subtitle": "Drag PDF file here or click"
     },
     "mandatoryNote": "Uploading the establishment notice, latest official gazette changes, and VAT certificate images is mandatory.",
     "editModeMessage": "You are editing a document",
