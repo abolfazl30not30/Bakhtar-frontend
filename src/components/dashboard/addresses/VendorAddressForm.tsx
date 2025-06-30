@@ -9,7 +9,7 @@ import {
     Divider,
     Space,
     Spin,
-    Alert
+    Alert, Checkbox
 } from "antd";
 import { FaPen, FaTrashCan } from "react-icons/fa6";
 import {
@@ -40,6 +40,7 @@ import {
 import { AddressPayloadPartial } from "@/types/types";
 import { useVendorStore } from "@/store/vendorStore";
 import { useLocale, useTranslations } from "next-intl";
+import {PiWarningCircleFill} from "react-icons/pi";
 
 const getStatus = (e?: FieldError) => (e ? "error" : "");
 
@@ -57,6 +58,7 @@ type AddressForm = {
     mobile_number?: string;
     fax?: string;
     address: string;
+    is_primary_address:boolean;
 };
 
 const iranId = 107;
@@ -103,7 +105,8 @@ export default function VendorAddressForm() {
                     phone_number_3: yup.string().optional(),
                     mobile_number: yup.string().optional(),
                     fax: yup.string().optional(),
-                    address: yup.string().required(t("validation.addressRequired"))
+                    address: yup.string().required(t("validation.addressRequired")),
+                    is_primary_address: yup.boolean().default(false)
                 })
                 .required(),
         [t]
@@ -135,7 +138,8 @@ export default function VendorAddressForm() {
             phone_number_3: "",
             mobile_number: "",
             fax: "",
-            address: ""
+            address: "",
+            is_primary_address:false
         }
     });
 
@@ -183,6 +187,7 @@ export default function VendorAddressForm() {
         setValue("mobile_number", rec.mobile_number);
         setValue("fax", rec.fax);
         setValue("address", rec.address);
+        setValue("is_primary_address", rec.is_primary_address || false);
     };
 
     const cancelEdit = () => {
@@ -252,6 +257,11 @@ export default function VendorAddressForm() {
         { title: t("table.postal"), dataIndex: "postal_code" },
         { title: t("table.phone1"), dataIndex: "phone_number" },
         {
+            title: t("table.primary"),
+            dataIndex: "is_primary_address",
+            render: (val: boolean) => (val ? t("yes") : "—")
+        },
+        {
             title: t("table.operations"),
             key: "actions",
             render: (_: unknown, record) => {
@@ -287,6 +297,10 @@ export default function VendorAddressForm() {
             dir={locale === "fa" ? "rtl" : "ltr"}
             className="w-full text-[0.9rem] rtl:text-right ltr:text-left"
         >
+            <div className="mb-5 flex items-center gap-2">
+                <PiWarningCircleFill className="text-[1.5rem] text-main-yellow" />
+                <span className="text-[0.8rem] text-side-green">{t("mandatoryNote")}</span>
+            </div>
             {/* form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {editingId !== null && (
@@ -509,6 +523,21 @@ export default function VendorAddressForm() {
                             render={({ field }) => <Input {...field} />}
                         />
                     </div>
+                    <div className="flex items-center mt-6">
+                        <Controller
+                            name="is_primary_address"
+                            control={control}
+                            render={({ field: { value, onChange, ...rest } }) => (
+                                <Checkbox
+                                    checked={value}
+                                    onChange={e => onChange(e.target.checked)}
+                                    {...rest}
+                                >
+                                    {t("table.primary")}
+                                </Checkbox>
+                            )}
+                        />
+                    </div>
                 </div>
 
                 {/* address textarea */}
@@ -526,11 +555,11 @@ export default function VendorAddressForm() {
                         )}
                     />
                     {errors.address && (
-                        <span className="text-xs text-red-500">
-              {errors.address.message}
-            </span>
+                        <span className="text-xs text-red-500">{errors.address.message}</span>
                     )}
                 </div>
+
+
 
                 {/* buttons */}
                 <div className="flex justify-end gap-2">

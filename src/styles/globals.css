@@ -9,6 +9,12 @@
     --color-main-yellow: #ffde60;   /* bg-main-yellow | text-main-yellow | … */
 }
 
+:root {
+    --font-base-en: var(--font-roboto-condensed), "Segoe UI", Arial, sans-serif;
+
+    /* فونت پایهٔ فارسی */
+    --font-base-fa: var(--font-iransans), Tahoma, sans-serif;
+}
 .ant-tabs-nav-list       { width: 100% !important; }
 .ant-tabs-tab            { flex: 1 1 50% !important; justify-content: center; }
 
@@ -16,4 +22,13 @@ html[dir="rtl"] .ant-btn                  { direction: rtl; }
 html[dir="rtl"] .ant-input-affix-wrapper  { direction: rtl; }
 .editing-row {
     @apply bg-yellow-100/60 hover:bg-yellow-100;   /* رنگ ملایم زرد */
+}
+
+
+html[dir="ltr"] .Toastify__toast-body {
+    font-family: var(--font-base-en);
+}
+
+html[dir="rtl"] .Toastify__toast-body{
+    font-family: var(--font-base-fa);
 }

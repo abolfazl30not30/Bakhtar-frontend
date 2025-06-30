@@ -35,7 +35,7 @@ export function vendorToForm(v: Vendor): FormValues {
         first_name     : v.first_name     ?? "",
         last_name      : v.last_name      ?? "",
         passport_number: v.passport_number?? "",
-
+        national_id:v.national_id ?? "",
 
         phone_number_1 : v.phone_number_1 ?? "",
         phone_number_2 : v.phone_number_2 ?? "",

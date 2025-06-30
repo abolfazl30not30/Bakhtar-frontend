@@ -1,28 +1,14 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import {
-    Alert,
-    Button,
-    Divider,
-    Radio,
-    Select,
-    Space,
-    Spin,
-    Table,
-    Tag,
-    Upload
-} from "antd";
-import { FaPen, FaTrashCan, FaUpload } from "react-icons/fa6";
-import {
-    Controller,
-    useForm
-} from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import dayjs, { Dayjs } from "dayjs";
+import React, {useEffect, useMemo, useState} from "react";
+import {Alert, Button, Divider, Radio, Select, Space, Spin, Table, Tag, Upload} from "antd";
+import {FaPen, FaTrashCan, FaUpload} from "react-icons/fa6";
+import {Controller, useForm} from "react-hook-form";
+import {yupResolver} from "@hookform/resolvers/yup";
+import dayjs, {Dayjs} from "dayjs";
+import type {ObjectSchema} from "yup";
 import * as yup from "yup";
-import type { ObjectSchema } from "yup";
-import type { ColumnsType } from "antd/es/table";
+import type {ColumnsType} from "antd/es/table";
 
 import {
     useAgencyBrands,
@@ -30,18 +16,18 @@ import {
     useDeleteAgencyBrand,
     useUpdateAgencyBrand
 } from "@/hooks/agencyBrands/useAgencyBrands";
-import { useAgencyTypes, useBrands } from "@/hooks/lookup/useLookup";
-import { useUploadFile } from "@/hooks/fileIO/useFile";
-import { downloadFile } from "@/api/files/fileService";
-import { useVendorStore } from "@/store/vendorStore";
-import { toastError, toastSuccess } from "@/lib/toast";
+import {useAgencyTypes, useBrands} from "@/hooks/lookup/useLookup";
+import {useUploadFile} from "@/hooks/fileIO/useFile";
+import {downloadFile} from "@/api/files/fileService";
+import {useVendorStore} from "@/store/vendorStore";
+import {toastError, toastSuccess} from "@/lib/toast";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
-import { AgencyBrand, AgencyBrandPayload } from "@/types/types";
-import { useLocale, useTranslations } from "next-intl";
-import { useUpdateVendor } from "@/hooks/vendors/useVendors";
+import {AgencyBrand, AgencyBrandPayload} from "@/types/types";
+import {useLocale, useTranslations} from "next-intl";
+import {useUpdateVendor} from "@/hooks/vendors/useVendors";
 
-const { Dragger } = Upload;
+const {Dragger} = Upload;
 const getStatus = (err?: unknown) => (err ? "error" : "");
 
 type FormValues = {
@@ -57,7 +43,7 @@ export default function VendorAgencyForm() {
     const locale = useLocale() as "fa" | "en";
 
     /* ----- vendor context ----- */
-    const { vendors, setVendors } = useVendorStore();
+    const {vendors, setVendors} = useVendorStore();
     const editingVendor = vendors.length ? vendors[0] : null;
     const vendorId = editingVendor?.id;
     const updateVendorMut = useUpdateVendor();
@@ -65,8 +51,8 @@ export default function VendorAgencyForm() {
     /* ----- yes / no radios ----- */
     const yesNo = useMemo(
         () => [
-            { label: t("yes"), value: true },
-            { label: t("no"), value: false }
+            {label: t("yes"), value: true},
+            {label: t("no"), value: false}
         ],
         [t]
     );
@@ -113,18 +99,18 @@ export default function VendorAgencyForm() {
         setter(value);
         setVendors(
             vendors.map(v =>
-                v.id === editingVendor.id ? { ...v, [field]: value } : v
+                v.id === editingVendor.id ? {...v, [field]: value} : v
             )
         );
         updateVendorMut.mutate({
             id: editingVendor.id,
-            body: { [field]: value }
+            body: {[field]: value}
         });
     };
 
     /* ----- look-ups ----- */
-    const { data: brands = [] } = useBrands();
-    const { data: agencyTypes = [] } = useAgencyTypes();
+    const {data: brands = []} = useBrands();
+    const {data: agencyTypes = []} = useAgencyTypes();
 
     /* ----- CRUD for agency-brand ----- */
     const {
@@ -171,7 +157,7 @@ export default function VendorAgencyForm() {
         reset,
         watch,
         setValue,
-        formState: { errors }
+        formState: {errors}
     } = useForm<FormValues>({
         resolver: yupResolver(schema),
         defaultValues: {
@@ -207,7 +193,7 @@ export default function VendorAgencyForm() {
 
         if (editingId) {
             updateMut.mutate(
-                { id: editingId, body: payload },
+                {id: editingId, body: payload},
                 {
                     onSuccess: () => {
                         toastSuccess(t("toastEditSuccess"));
@@ -228,7 +214,7 @@ export default function VendorAgencyForm() {
     /* ----- table rows & columns ----- */
     const rows = agencies.map((a: AgencyBrand) => ({
         id: a.id,
-        brand_label: a.brand.title + "-" + a.brand.en_title,
+        brand_label: locale === "fa" ? a.brand.title : a.brand.en_title,
         agency_type_label:
             locale === "fa" ? a.agency_type.title : a.agency_type.en_title,
         start: dayjs(a.start_date).format("YYYY/MM/DD"),
@@ -237,10 +223,10 @@ export default function VendorAgencyForm() {
     }));
 
     const columns: ColumnsType<typeof rows[number]> = [
-        { title: t("table.brand"), dataIndex: "brand_label" },
-        { title: t("table.agencyType"), dataIndex: "agency_type_label" },
-        { title: t("table.start"), dataIndex: "start" },
-        { title: t("table.end"), dataIndex: "end" },
+        {title: t("table.brand"), dataIndex: "brand_label"},
+        {title: t("table.agencyType"), dataIndex: "agency_type_label"},
+        {title: t("table.start"), dataIndex: "start"},
+        {title: t("table.end"), dataIndex: "end"},
         {
             title: t("table.file"),
             dataIndex: "filename",
@@ -270,7 +256,7 @@ export default function VendorAgencyForm() {
                 <Space>
                     <Button
                         type="text"
-                        icon={<FaPen />}
+                        icon={<FaPen/>}
                         disabled={editingId === r.id}
                         onClick={() => {
                             const found = agencies.find(x => x.id === r.id)!;
@@ -286,7 +272,7 @@ export default function VendorAgencyForm() {
                     <Button
                         type="text"
                         danger
-                        icon={<FaTrashCan />}
+                        icon={<FaTrashCan/>}
                         disabled={editingId === r.id}
                         onClick={() => setToDeleteId(r.id)}
                     />
@@ -299,16 +285,11 @@ export default function VendorAgencyForm() {
     return (
         <div dir={locale === "fa" ? "rtl" : "ltr"} className={"w-full text-[0.9rem] rtl:text-right ltr:text-left"}>
             {/* --- Boolean questions section --- */}
-            <div className="flex gap-3 space-y-2 ">
-                <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
                     <span>{t("questions.isoCert")}</span>
-                    <span>{t("questions.iranStd")}</span>
-                    <span>{t("questions.guarantee")}</span>
-                    <span>{t("questions.warranty")}</span>
-                    <span>{t("questions.specStd")}</span>
                 </div>
-
-                <div className="flex flex-col gap-3">
+                <div>
                     <Radio.Group
                         options={yesNo}
                         value={isoCert}
@@ -322,6 +303,11 @@ export default function VendorAgencyForm() {
                             )
                         }
                     />
+                </div>
+                <div>
+                    <span>{t("questions.iranStd")}</span>
+                </div>
+                <div>
                     <Radio.Group
                         options={yesNo}
                         value={iranStd}
@@ -331,6 +317,11 @@ export default function VendorAgencyForm() {
                             handleBoolChange("has_iran_standard", e.target.value, setIranStd)
                         }
                     />
+                </div>
+                <div>
+                    <span>{t("questions.guarantee")}</span>
+                </div>
+                <div>
                     <Radio.Group
                         options={yesNo}
                         value={guarantee}
@@ -340,6 +331,11 @@ export default function VendorAgencyForm() {
                             handleBoolChange("has_guarantee", e.target.value, setGuarantee)
                         }
                     />
+                </div>
+                <div>
+                    <span>{t("questions.warranty")}</span>
+                </div>
+                <div>
                     <Radio.Group
                         options={yesNo}
                         value={warranty}
@@ -349,6 +345,11 @@ export default function VendorAgencyForm() {
                             handleBoolChange("has_warranty", e.target.value, setWarranty)
                         }
                     />
+                </div>
+                <div>
+                    <span>{t("questions.specStd")}</span>
+                </div>
+                <div>
                     <Radio.Group
                         options={yesNo}
                         value={specStd}
@@ -364,8 +365,7 @@ export default function VendorAgencyForm() {
                     />
                 </div>
             </div>
-
-            <Divider />
+            <Divider/>
 
             {/* --- form --- */}
             <form
@@ -395,13 +395,13 @@ export default function VendorAgencyForm() {
                         <Controller
                             name="brand_id"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Select
                                     {...field}
                                     className="w-full"
                                     options={brands.map(b => ({
                                         value: b.id,
-                                        label: `${b.title}-${b.en_title}`
+                                        label: locale === "fa" ? b.title : b.en_title
                                     }))}
                                     status={getStatus(errors.brand_id)}
                                     placeholder={t("placeholderSelectBrand")}
@@ -421,7 +421,7 @@ export default function VendorAgencyForm() {
                         <Controller
                             name="agency_type_id"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <Select
                                     {...field}
                                     className="w-full"
@@ -447,7 +447,7 @@ export default function VendorAgencyForm() {
                         <Controller
                             name="start_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value}
@@ -470,7 +470,7 @@ export default function VendorAgencyForm() {
                         <Controller
                             name="end_date"
                             control={control}
-                            render={({ field, fieldState }) => (
+                            render={({field, fieldState}) => (
                                 <>
                                     <LocaleAwareDatePicker
                                         value={field.value}
@@ -492,19 +492,19 @@ export default function VendorAgencyForm() {
                         <Controller
                             name="filename"
                             control={control}
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <div className="relative">
                                     <Dragger
                                         disabled={uploadMut.isPending}
                                         multiple={false}
                                         showUploadList={false}
                                         beforeUpload={file => {
-                                            uploadMut.mutate(file, { onSuccess: field.onChange });
+                                            uploadMut.mutate(file, {onSuccess: field.onChange});
                                             return false;
                                         }}
                                     >
                                         <div className="flex items-center justify-center gap-2">
-                                            <FaUpload className="my-2 text-main-green" />
+                                            <FaUpload className="my-2 text-main-green"/>
                                             <p>{t("upload.title")}</p>
                                         </div>
                                         <p className="text-xs text-neutral-400">
@@ -514,7 +514,7 @@ export default function VendorAgencyForm() {
 
                                     {uploadMut.isPending && (
                                         <div className="absolute inset-0 bg-white/60 flex items-center justify-center">
-                                            <Spin />
+                                            <Spin/>
                                         </div>
                                     )}
                                 </div>
@@ -527,7 +527,7 @@ export default function VendorAgencyForm() {
                                     className="cursor-pointer text-red-500 mx-2"
                                     onClick={() => setValue("filename", "")}
                                 >
-                                    <FaTrashCan />
+                                    <FaTrashCan/>
                                 </button>
                             </Tag>
                         )}
@@ -555,13 +555,13 @@ export default function VendorAgencyForm() {
                 </div>
             </form>
 
-            <Divider />
+            <Divider/>
 
             {/* --- table --- */}
             {isLoading ? (
-                <Spin />
+                <Spin/>
             ) : isError ? (
-                <Alert type="error" showIcon message={t("fetchError")} />
+                <Alert type="error" showIcon message={t("fetchError")}/>
             ) : (
                 <>
                     <div className="overflow-x-auto">
@@ -569,11 +569,11 @@ export default function VendorAgencyForm() {
                             rowKey="id"
                             columns={columns}
                             dataSource={rows}
-                            pagination={{ pageSize: 5 }}
+                            pagination={{pageSize: 5}}
                             rowClassName={r =>
                                 r.id === editingId ? "bg-yellow-100/60" : ""
                             }
-                            scroll={{ x: true }}
+                            scroll={{x: true}}
                         />
                     </div>
 
@@ -585,8 +585,8 @@ export default function VendorAgencyForm() {
                         onConfirm={() => {
                             if (toDeleteId && vendorId) {
                                 deleteMut.mutate(
-                                    { id: toDeleteId, vendorId },
-                                    { onSuccess: () => toastSuccess(t("toastDeleteSuccess")) }
+                                    {id: toDeleteId, vendorId},
+                                    {onSuccess: () => toastSuccess(t("toastDeleteSuccess"))}
                                 );
                             }
                             setToDeleteId(null);

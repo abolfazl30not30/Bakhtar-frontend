@@ -1,5 +1,6 @@
 import apiClient from "@/lib/apiClient";
 import {
+    SubmitCheckResponse,
     Vendor,
     VendorPayload,
 } from "@/types/types";
@@ -44,3 +45,10 @@ export async function deleteVendor(id: number) {
 
 /** GET /api/v1/vendors/me  (برمی‌گرداند آرایه‌ای از Vendor) */
 export const getMyVendors = fetchList<Vendor[]>("/api/v1/vendors/me");
+
+export async function submitVendor(id: number) {
+    const { data } = await apiClient.get<SubmitCheckResponse>(
+        `/api/v1/vendors/submit/${id}`
+    );
+    return data;
+}

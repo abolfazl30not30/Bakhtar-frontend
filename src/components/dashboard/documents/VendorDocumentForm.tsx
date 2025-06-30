@@ -228,9 +228,7 @@ export default function VendorDocumentForm() {
             {/* mandatory notice */}
             <div className="mb-5 flex items-center gap-2">
                 <PiWarningCircleFill className="text-[1.5rem] text-main-yellow" />
-                <span className="text-[0.8rem] text-side-green">
-          {t("mandatoryNote")}
-        </span>
+                <span className="text-[0.8rem] text-side-green">{t("mandatoryNote")}</span>
             </div>
 
             {/* form */}

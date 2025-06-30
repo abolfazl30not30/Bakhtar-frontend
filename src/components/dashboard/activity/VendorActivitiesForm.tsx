@@ -22,6 +22,7 @@ import {Activity, ActivityPayload, LookupItem,} from "@/types/types";
 import {useVendorStore} from "@/store/vendorStore";
 import {useLocale, useTranslations} from "next-intl";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
+import VendorTypeForm from "@/components/dashboard/vendorType/VendorTypeFrom";
 
 const {Option} = Select;
 const {Dragger} = Upload;
@@ -292,6 +293,11 @@ export default function VendorActivitiesForm() {
             dir={isRtl ? "rtl" : "ltr"}
             className="w-full text-[0.9rem] rtl:text-right ltr:text-left"
         >
+            <div>
+                <VendorTypeForm/>
+            </div>
+
+            <Divider/>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 

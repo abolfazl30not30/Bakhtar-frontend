@@ -255,6 +255,7 @@ export default function VendorInitialInfoForm() {
             has_guarantee: editingVendor?.has_guarantee ?? false,
             has_warranty: editingVendor?.has_warranty ?? false,
             has_specific_standard: editingVendor?.has_specific_standard ?? false,
+
         };
         if (editingVendor) {
             /* ----------- PUT ----------- */
@@ -1886,9 +1887,9 @@ export default function VendorInitialInfoForm() {
 
                 {/* دکمه‌ها */}
                 <div className="flex justify-between pt-6">
-                    <Button htmlType="button" onClick={() => console.log("back")}>
-                        {t("button.back")}
-                    </Button>
+                    {/*<Button htmlType="button" onClick={() => console.log("back")}>*/}
+                    {/*    {t("button.back")}*/}
+                    {/*</Button>*/}
                     <Button type="primary"
                             loading={createVendor.isPending || updateVendor.isPending || formState.isSubmitting}
                             htmlType="submit">
