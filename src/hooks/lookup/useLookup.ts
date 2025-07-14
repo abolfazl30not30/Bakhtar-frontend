@@ -12,7 +12,7 @@ import {
     getDocumentTypes,
     getBrands, getActivityTypes,
     getGeneralActivities,
-    getSpecificActivities, getCountries, getProvinces, getCities,
+    getSpecificActivities, getCountries, getProvinces, getCities, getBanks,
 } from "@/api/lookup/lookupService";
 import { UseQueryResult } from "@tanstack/react-query";
 import {
@@ -47,7 +47,7 @@ export const useStaffPositions   = makeLookupHook("staffPositions",   getStaffPo
 export const useAgencyTypes      = makeLookupHook("agencyTypes",      getAgencyTypes);
 export const useDocumentTypes    = makeLookupHook("documentTypes",    getDocumentTypes);
 export const useBrands           = makeLookupHook("brands",           getBrands);
-
+export const useBanks            = makeLookupHook("banks",           getBanks);
 
 
 

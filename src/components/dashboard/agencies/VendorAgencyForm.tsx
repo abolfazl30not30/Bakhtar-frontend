@@ -26,6 +26,7 @@ import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
 import {AgencyBrand, AgencyBrandPayload} from "@/types/types";
 import {useLocale, useTranslations} from "next-intl";
 import {useUpdateVendor} from "@/hooks/vendors/useVendors";
+import {PiWarningCircleFill} from "react-icons/pi";
 
 const {Dragger} = Upload;
 const getStatus = (err?: unknown) => (err ? "error" : "");
@@ -35,7 +36,7 @@ type FormValues = {
     start_date: Dayjs | null;
     end_date: Dayjs | null;
     agency_type_id?: number;
-    filename?: string;
+    filename: string;
 };
 
 export default function VendorAgencyForm() {
@@ -144,7 +145,7 @@ export default function VendorAgencyForm() {
                         .number()
                         .nullable()
                         .required(t("validation.agencyTypeRequired")),
-                    filename: yup.string().optional()
+                    filename: yup.string().required(t("validation.fileRequired")),
                 })
                 .required(),
         [t]
@@ -366,7 +367,10 @@ export default function VendorAgencyForm() {
                 </div>
             </div>
             <Divider/>
-
+            <div className="mb-5 flex items-center gap-2">
+                <PiWarningCircleFill className="text-[1.5rem] text-main-yellow" />
+                <span className="text-[0.8rem] text-side-green">{t("mandatoryNote")}</span>
+            </div>
             {/* --- form --- */}
             <form
                 onSubmit={handleSubmit(onSubmit)}
@@ -531,10 +535,7 @@ export default function VendorAgencyForm() {
                                 </button>
                             </Tag>
                         )}
-                        {errors.filename && (
-                            <span className="text-xs text-red-500">
-                {errors.filename.message}
-              </span>
+                        {errors.filename && (<span className="text-xs text-red-500">{errors.filename.message}</span>
                         )}
                     </div>
                 </div>

@@ -301,9 +301,7 @@ export default function VendorDocumentForm() {
                                 >
                                     <div className="my-2 flex items-center justify-center gap-2">
                                         <FaUpload className="text-[1rem] text-main-green" />
-                                        <span className="text-[1rem] font-bold">
-                      {t("upload.title")}
-                    </span>
+                                        <span className="text-[1rem] font-bold">{t("upload.title")}</span>
                                     </div>
                                     <p className="ant-upload-hint text-sm text-gray-500">
                                         {t("upload.subtitle")}
@@ -331,10 +329,7 @@ export default function VendorDocumentForm() {
                         </Tag>
                     )}
 
-                    {errors.filename && (
-                        <span className="text-xs text-red-500 block mt-1">
-              {errors.filename.message}
-            </span>
+                    {errors.filename && (<span className="text-xs text-red-500 block mt-1">{errors.filename.message}</span>
                     )}
                 </div>
 

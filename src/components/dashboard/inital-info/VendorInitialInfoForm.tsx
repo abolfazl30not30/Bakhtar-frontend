@@ -11,6 +11,7 @@ import dayjs from "dayjs";
 import LocaleAwareDatePicker from "@/components/LocaleAwareDatePicker";
 import {useCreateVendor, useUpdateVendor,} from "@/hooks/vendors/useVendors";
 import {useVendorStore} from "@/store/vendorStore";
+import { isValidIranNationalId, E164_REGEX } from "@/utils/validators";
 
 import {useRouter} from "next/navigation";
 import {
@@ -124,6 +125,11 @@ export default function VendorInitialInfoForm() {
 
     const required = (schema: yup.AnyObject) => schema.required(t("error.required"));
 
+    const ID_MSG   = t("error.invalidNationalId");
+    const PHONE_MSG= t("error.invalidMobile"   );
+    const ECO_MSG  = t("error.invalidEconomic");
+    const NIC_MSG  = t("error.invalidNICode");
+
     const schemaByType: Record<LEType, yup.AnySchema> = {
         /* فروشگاهی */
         5: yup.object({
@@ -132,11 +138,13 @@ export default function VendorInitialInfoForm() {
             gender_id: required(yup.number()),
             first_name: required(yup.string()),
             last_name: required(yup.string()),
-            national_id: required(yup.string()),
+            national_id: required(yup.string()
+                .test("iran-id", ID_MSG, (v) => !!v && isValidIranNationalId(v))
+            ),
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
-            email: required(yup.string().email()),
             phone_number_1: required(yup.string()),
+            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
         }),
 
         /* حقوقی خارجی */
@@ -150,6 +158,7 @@ export default function VendorInitialInfoForm() {
             registration_date: required(yup.mixed<Dayjs>()),
             phone_number_1: required(yup.string()),
             email: required(yup.string().email()),
+            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
         }),
 
         /* حقوقی داخلی */
@@ -159,14 +168,15 @@ export default function VendorInitialInfoForm() {
             vendor_category_id: required(yup.number()),
             company_english_name: required(yup.string()),
             trade_name: required(yup.string()),
-            economic_code: required(yup.string()),
-            national_id_code: required(yup.string()),
+            economic_code: required(yup.string().matches(/^\d{12}$/, ECO_MSG)),
+            national_id_code: required(yup.string().matches(/^\d{11}$/, NIC_MSG) ),
             registration_number: required(yup.string()),
             registration_date: required(yup.mixed<Dayjs>()),
             workshop_insurance_number: required(yup.string()),
             vat_number: required(yup.string()),
             phone_number_1: required(yup.string()),
             email: required(yup.string().email()),
+            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
         }),
 
         /* حقیقی داخلی */
@@ -175,11 +185,12 @@ export default function VendorInitialInfoForm() {
             gender_id: required(yup.number()),
             first_name: required(yup.string()),
             last_name: required(yup.string()),
-            national_id: required(yup.string()),
+            national_id: required(yup.string().test("iran-id", ID_MSG, (v) => !!v && isValidIranNationalId(v))),
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
             phone_number_1: required(yup.string()),
             email: required(yup.string().email()),
+            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
         }),
 
         /* حقیقی خارجی */
@@ -193,6 +204,7 @@ export default function VendorInitialInfoForm() {
             education_degree_id: required(yup.number()),
             phone_number_1: required(yup.string()),
             email: required(yup.string().email()),
+            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
         }),
     };
 

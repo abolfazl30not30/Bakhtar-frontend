@@ -57,7 +57,9 @@ export const getDocumentTypes = fetchLookup<LookupItem[]>(
 export const getBrands = fetchLookup<LookupItem[]>(
     "/api/v1/lookup/brands"
 );
-
+export const getBanks = fetchLookup<LookupItem[]>(
+    "/api/v1/lookup/banks"
+);
 
 /* لیست نوعِ فعالیت */
 export const getActivityTypes = fetchLookup<LookupItem[]>(

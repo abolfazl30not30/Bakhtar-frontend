@@ -266,7 +266,8 @@ export interface StaffPayload
  * ------------------------------------------------------------- */
 export interface BankInformation {
     id: number;
-    bank_name: string;
+    bank:LookupItem;
+    manual_bank: string;
     branch: string;
     account_number: string;
     iban_number: string;
@@ -277,7 +278,8 @@ export interface BankInformation {
 
 /** دادهٔ POST / PUT */
 export interface BankInformationPayload
-    extends Omit<BankInformation, "id"> {
+    extends Omit<BankInformation, "id" | "bank"> {
+    bank_id: number;
     vendor_id: number;
 }
 

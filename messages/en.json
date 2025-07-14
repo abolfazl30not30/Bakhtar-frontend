@@ -6,12 +6,13 @@
     "submitDone" : "Final registration completed successfully.",
     "submitFailed" : "Final registration failed.",
     "saveMassage": "Temporary data storage was successful.",
+    "logout": "Logout",
     "steps": {
       "initialInfo": "Initial info",
       "activity":    "Business activity",
       "related":     "Related persons",
       "brands":      "Brands",
-      "agencies":    "Agencies",
+      "agencies":    "Agencies and Certificates",
       "addresses":   "Addresses",
       "documents":   "Documents",
       "banking":     "Banking info"
@@ -91,7 +92,11 @@
     },
 
     "error": {
-      "required": "This field is required"
+      "required": "This field is required.",
+      "invalidNationalId": "Invalid national ID.",
+      "invalidMobile": "Invalid mobile number.",
+      "invalidEconomic": "Economic code must be 12 digits.",
+      "invalidNICode": "National ID code must be 11 digits."
     }
   },
   "activities": {
@@ -202,6 +207,7 @@
     }
   },
   "agencies": {
+    "mandatoryNote": "Document upload is required.",
     "yes": "Yes",
     "no": "No",
     "table": {
@@ -215,7 +221,7 @@
     "placeholderSelectBrand": "Select brand",
     "placeholderSelectAgencyType": "Select agency type",
     "upload": {
-      "title": "Upload agency letter or documents",
+      "title": "Upload documents",
       "subtitle": "Drag PDF file here or click to select"
     },
     "questions": {
@@ -241,7 +247,8 @@
       "brandRequired": "Brand is required",
       "startRequired": "Start date is required",
       "endRequired": "End date is required",
-      "agencyTypeRequired": "Agency type is required"
+      "agencyTypeRequired": "Agency type is required",
+      "fileRequired": "Document upload is required"
     }
   },
   "addresses": {
@@ -284,7 +291,8 @@
       "postalInvalid": "Invalid postal code",
       "postalRequired": "Postal code is required",
       "phoneRequired": "Phone 1 is required",
-      "addressRequired": "Address is required"
+      "addressRequired": "Address is required",
+      "mobileRequired": "Mobile phone number is required"
     }
   },
   "documents": {
@@ -345,7 +353,9 @@
       "accountRequired": "Account number is required",
       "ibanRequired": "IBAN is required",
       "cardRequired": "Card number is required",
-      "numbersOnly": "Numbers only"
+      "numbersOnly": "Numbers only",
+      "cardInvalid": "The Card number is not valid",
+      "iban24": "IBAN must be 24 digits"
     }
   },
   "conformDeleteModal": {

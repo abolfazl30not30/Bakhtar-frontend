@@ -55,7 +55,7 @@ type AddressForm = {
     phone_number_1?: string;
     phone_number_2?: string;
     phone_number_3?: string;
-    mobile_number?: string;
+    mobile_number: string;
     fax?: string;
     address: string;
     is_primary_address:boolean;
@@ -103,7 +103,7 @@ export default function VendorAddressForm() {
                     phone_number_1: yup.string().optional(),
                     phone_number_2: yup.string().optional(),
                     phone_number_3: yup.string().optional(),
-                    mobile_number: yup.string().optional(),
+                    mobile_number: yup.string().required(t("validation.mobileRequired")),
                     fax: yup.string().optional(),
                     address: yup.string().required(t("validation.addressRequired")),
                     is_primary_address: yup.boolean().default(false)
@@ -477,11 +477,7 @@ export default function VendorAddressForm() {
                                 <Input {...field} status={getStatus(errors.phone_number)} />
                             )}
                         />
-                        {errors.phone_number && (
-                            <span className="text-xs text-red-500">
-                {errors.phone_number.message}
-              </span>
-                        )}
+                        {errors.phone_number && (<span className="text-xs text-red-500">{errors.phone_number.message}</span>)}
                     </div>
 
                     {/* phone 2 */}
@@ -510,8 +506,9 @@ export default function VendorAddressForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field }) => <Input {...field} />}
+                            render={({ field }) => <Input {...field} status={getStatus(errors.mobile_number)}/>}
                         />
+                        {errors.mobile_number && (<span className="text-xs text-red-500">{errors.mobile_number.message}</span>)}
                     </div>
 
                     {/* fax */}
