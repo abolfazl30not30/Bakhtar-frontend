@@ -323,15 +323,31 @@ export default function VendorActivitiesForm() {
                             render={({field}) => (
                                 <Select
                                     {...field}
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
                                     allowClear
                                     loading={atLoading}
                                     className="w-full"
                                     placeholder={t("placeholderSelect")}
                                     status={getStatus(errors.activity_type_id)}
                                     showSearch
-                                >
-                                    {renderOptions(activityTypes)}
-                                </Select>
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+
+                                    options={activityTypes.map(c => ({
+                                        value: c.id,
+                                        label:
+                                            locale === "fa" ? c.title : c.en_title
+                                    }))}
+                                />
                             )}
                         />
                         {errors.activity_type_id && (<span className="text-xs text-red-500">{errors.activity_type_id.message}</span>
@@ -356,9 +372,20 @@ export default function VendorActivitiesForm() {
                                     status={getStatus(errors.general_activity_id)}
                                     disabled={!selectedActivityType}
                                     showSearch
-                                >
-                                    {renderOptions(generalActivities)}
-                                </Select>
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+
+                                    options={generalActivities.map(c => ({
+                                        value: c.id,
+                                        label:
+                                            locale === "fa" ? c.title : c.en_title
+                                    }))}
+                                />
+
                             )}
                         />
                         {errors.general_activity_id && (<span className="text-xs text-red-500">{errors.general_activity_id.message}</span>
@@ -376,6 +403,12 @@ export default function VendorActivitiesForm() {
                             render={({field}) => (
                                 <Select
                                     {...field}
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
                                     allowClear
                                     loading={saLoading}
                                     className="w-full"
@@ -383,9 +416,19 @@ export default function VendorActivitiesForm() {
                                     status={getStatus(errors.specific_activity_id)}
                                     disabled={!selectedGeneralActivity}
                                     showSearch
-                                >
-                                    {renderOptions(specificActivities)}
-                                </Select>
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+
+                                    options={specificActivities.map(c => ({
+                                        value: c.id,
+                                        label:
+                                            locale === "fa" ? c.title : c.en_title
+                                    }))}
+                                />
                             )}
                         />
                         {errors.specific_activity_id && (<span className="text-xs text-red-500">{errors.specific_activity_id.message}</span>

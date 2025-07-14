@@ -344,7 +344,6 @@ export default function ManagerBoardForm() {
                                     }))}
                                     status={getStatus(errors.position_id)}
                                     allowClear
-                                    showSearch
                                 />
                             )}
                         />
@@ -441,7 +440,6 @@ export default function ManagerBoardForm() {
                                     }))}
                                     status={getStatus(errors.education_degree_id)}
                                     allowClear
-                                    showSearch
                                 />
                             )}
                         />

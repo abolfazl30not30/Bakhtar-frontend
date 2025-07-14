@@ -408,10 +408,17 @@ export default function VendorAgencyForm() {
                                 <Select
                                     {...field}
                                     className="w-full"
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
                                     options={brands.map(b => ({
                                         value: b.id,
                                         label: locale === "fa" ? b.title : b.en_title
                                     }))}
+                                    showSearch
                                     status={getStatus(errors.brand_id)}
                                     placeholder={t("placeholderSelectBrand")}
                                 />

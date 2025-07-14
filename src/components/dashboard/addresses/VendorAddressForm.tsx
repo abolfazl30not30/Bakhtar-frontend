@@ -364,6 +364,13 @@ export default function VendorAddressForm() {
                                     {...field}
                                     loading={cLoading}
                                     className="w-full"
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+                                    showSearch
                                     options={countries.map(c => ({
                                         value: c.id,
                                         label: locale === "fa" ? c.full_name : c.en_full_name
@@ -390,6 +397,13 @@ export default function VendorAddressForm() {
                                     <Select
                                         {...field}
                                         loading={pLoading}
+                                        filterOption={(input, option) =>
+                                            (option?.label ?? "")
+                                                .toString()
+                                                .toLowerCase()
+                                                .includes(input.toLowerCase())
+                                        }
+                                        showSearch
                                         className="w-full"
                                         options={provinces.map(p => ({
                                             value: p.id,
@@ -439,6 +453,13 @@ export default function VendorAddressForm() {
                                         {...field}
                                         loading={cityLoading}
                                         className="w-full"
+                                        filterOption={(input, option) =>
+                                            (option?.label ?? "")
+                                                .toString()
+                                                .toLowerCase()
+                                                .includes(input.toLowerCase())
+                                        }
+                                        showSearch
                                         options={cities.map(c => ({
                                             value: c.id,
                                             label:
