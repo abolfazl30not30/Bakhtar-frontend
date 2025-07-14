@@ -6,12 +6,13 @@
     "submitDone" : "ثبت نهایی با موفقیت انجام شد",
     "submitFailed" : "ثبت نهایی انجام نشد",
     "saveMassage": "ذخیره موقت اطلاعات با موفقیت انجام شد",
+    "logout": "خروج",
     "steps": {
       "initialInfo": "اطلاعات اولیه",
       "activity":    "حوزه فعالیت",
       "related":     "افراد مرتبط",
       "brands":      "برندها",
-      "agencies":    "نمایندگی ها",
+      "agencies":    "گواهینامه ها و نمایندگی ها",
       "addresses":   "آدرس ها",
       "documents":   "مستندات",
       "banking":     "اطلاعات بانکی"
@@ -91,7 +92,11 @@
     },
 
     "error": {
-      "required": "این فیلد ضروری است"
+      "required": "پر کردن این فیلد الزامی است.",
+      "invalidNationalId": "کد ملی معتبر نیست.",
+      "invalidMobile": "شماره همراه معتبر نیست.",
+      "invalidEconomic": "کد اقتصادی باید ۱۲ رقم باشد.",
+      "invalidNICode": "شناسه ملی باید ۱۱ رقم باشد."
     }
   },
   "activities": {
@@ -204,6 +209,7 @@
   },
 
   "agencies": {
+    "mandatoryNote": "بارگذاری سند الزامی است",
     "yes": "بله",
     "no": "خیر",
     "table": {
@@ -217,7 +223,7 @@
     "placeholderSelectBrand": "انتخاب برند",
     "placeholderSelectAgencyType": "انتخاب نوع نمایندگی",
     "upload": {
-      "title": "بارگذاری نامه نمایندگی یا اسناد",
+      "title": "بارگذاری اسناد مثبته",
       "subtitle": "فایل PDF را بکشید یا انتخاب کنید"
     },
     "questions": {
@@ -243,7 +249,8 @@
       "brandRequired": "انتخاب برند الزامی است",
       "startRequired": "تاریخ شروع الزامی است",
       "endRequired": "تاریخ پایان الزامی است",
-      "agencyTypeRequired": "نوع نمایندگی الزامی است"
+      "agencyTypeRequired": "نوع نمایندگی الزامی است",
+      "fileRequired": "باگذاری سند الزامی است"
     }
   },
   "addresses": {
@@ -286,7 +293,8 @@
       "postalInvalid": "کدپستی نامعتبر است",
       "postalRequired": "کدپستی الزامی است",
       "phoneRequired": "تلفن ۱ الزامی است",
-      "addressRequired": "نشانی الزامی است"
+      "addressRequired": "نشانی الزامی است",
+      "mobileRequired": "شماره همراه الزامی است"
     }
   },
   "documents": {
@@ -347,7 +355,10 @@
       "accountRequired": "شماره حساب الزامی است",
       "ibanRequired": "شماره شبا الزامی است",
       "cardRequired": "شماره کارت الزامی است",
-      "numbersOnly": "فقط عدد مجاز است"
+      "numbersOnly": "فقط عدد مجاز است",
+      "cardInvalid": "شماره کارت نا معتبر است",
+      "iban24": "شبا باید ۲۴ رقم باشد"
+
     }
   },
   "conformDeleteModal": {

@@ -15,6 +15,7 @@ apiClient.interceptors.request.use(async (config) => {
     if (token) config.headers.Authorization = `Bearer ${token}`;
     return config;
 });
+
 const getLangFromUrl = () => {
     if (typeof window === "undefined") return "fa";
     const pathLang = window.location.pathname.split("/")[1];
