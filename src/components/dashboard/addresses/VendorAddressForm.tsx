@@ -68,11 +68,6 @@ export default function VendorAddressForm() {
     const t = useTranslations("addresses");
     const locale = useLocale() as "fa" | "en";
 
-    const optionalPhone = yup
-        .string()
-        .matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true })
-        .optional();
-
     /* ---------- yup schema with translations ---------- */
     const schema: ObjectSchema<AddressForm> = useMemo(
         () =>
@@ -106,9 +101,9 @@ export default function VendorAddressForm() {
                     phone_number: yup
                         .string()
                         .required(t("validation.phoneRequired")).matches(E164_REGEX, t("validation.phoneInvalid")),
-                    phone_number_1: optionalPhone,
-                    phone_number_2: optionalPhone,
-                    phone_number_3: optionalPhone,
+                    phone_number_1: yup.string().matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true }).optional(),
+                    phone_number_2: yup.string().matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true }).optional(),
+                    phone_number_3: yup.string().matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true }).optional(),
                     mobile_number: yup.string().required(t("validation.mobileRequired")).matches(E164_REGEX, t("validation.mobileInvalid")),
                     fax: yup.string().optional(),
                     address: yup.string().required(t("validation.addressRequired")),

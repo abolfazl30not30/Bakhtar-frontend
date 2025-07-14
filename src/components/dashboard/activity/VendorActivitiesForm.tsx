@@ -18,12 +18,11 @@ import {
 } from "@/hooks/activities/useActivities";
 import {useUploadFile} from "@/hooks/fileIO/useFile";
 import {downloadFile} from "@/api/files/fileService";
-import {Activity, ActivityPayload, LookupItem,} from "@/types/types";
+import {Activity, ActivityPayload,} from "@/types/types";
 import {useVendorStore} from "@/store/vendorStore";
 import {useLocale, useTranslations} from "next-intl";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
 
-const {Option} = Select;
 const {Dragger} = Upload;
 
 
@@ -218,15 +217,6 @@ export default function VendorActivitiesForm() {
         }
     };
 
-
-    const renderOptions = (list: LookupItem[]) =>
-        list.map(o => (
-            <Option key={o.id} value={o.id}>
-                {locale === "fa" ? o.title : o.en_title}
-            </Option>
-        ));
-
-
     const columns: ColumnsType<typeof rows[number]> = [
         {title: t("selectActivityType"), dataIndex: "activity_type_label"},
         {title: t("selectGeneralActivity"), dataIndex: "general_activity_label"},
@@ -323,12 +313,6 @@ export default function VendorActivitiesForm() {
                             render={({field}) => (
                                 <Select
                                     {...field}
-                                    filterOption={(input, option) =>
-                                        (option?.label ?? "")
-                                            .toString()
-                                            .toLowerCase()
-                                            .includes(input.toLowerCase())
-                                    }
                                     allowClear
                                     loading={atLoading}
                                     className="w-full"
@@ -341,7 +325,6 @@ export default function VendorActivitiesForm() {
                                             .toLowerCase()
                                             .includes(input.toLowerCase())
                                     }
-
                                     options={activityTypes.map(c => ({
                                         value: c.id,
                                         label:
@@ -378,7 +361,6 @@ export default function VendorActivitiesForm() {
                                             .toLowerCase()
                                             .includes(input.toLowerCase())
                                     }
-
                                     options={generalActivities.map(c => ({
                                         value: c.id,
                                         label:
@@ -403,12 +385,6 @@ export default function VendorActivitiesForm() {
                             render={({field}) => (
                                 <Select
                                     {...field}
-                                    filterOption={(input, option) =>
-                                        (option?.label ?? "")
-                                            .toString()
-                                            .toLowerCase()
-                                            .includes(input.toLowerCase())
-                                    }
                                     allowClear
                                     loading={saLoading}
                                     className="w-full"
