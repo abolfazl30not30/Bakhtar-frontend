@@ -115,7 +115,6 @@ interface FormValues {
     comments?: string;
 }
 
-/* ---------- ولیدیشن ---------- */
 
 
 const grid = "flex flex-col md:grid md:grid-cols-3 gap-4";
@@ -126,9 +125,15 @@ export default function VendorInitialInfoForm() {
     const required = (schema: yup.AnyObject) => schema.required(t("error.required"));
 
     const ID_MSG   = t("error.invalidNationalId");
-    const PHONE_MSG= t("error.invalidMobile"   );
+    const MOBILE_MSG= t("error.invalidMobile"   );
     const ECO_MSG  = t("error.invalidEconomic");
     const NIC_MSG  = t("error.invalidNICode");
+    const PHONE_MSG= t("error.invalidPhone"   );
+
+    const optionalPhone = yup
+        .string()
+        .matches(E164_REGEX, { message: PHONE_MSG, excludeEmptyString: true })
+        .notRequired();
 
     const schemaByType: Record<LEType, yup.AnySchema> = {
         /* فروشگاهی */
@@ -143,8 +148,8 @@ export default function VendorInitialInfoForm() {
             ),
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
-            phone_number_1: required(yup.string()),
-            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
+            phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
+            mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
 
         /* حقوقی خارجی */
@@ -156,9 +161,11 @@ export default function VendorInitialInfoForm() {
             license_number: required(yup.string()),
             tax_registration_number: required(yup.string()),
             registration_date: required(yup.mixed<Dayjs>()),
-            phone_number_1: required(yup.string()),
+            phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
+            phone_number_2: optionalPhone,
+            phone_number_3: optionalPhone,
             email: required(yup.string().email()),
-            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
+            mobile_number:yup.string().matches(E164_REGEX,MOBILE_MSG).required(t("error.required"))
         }),
 
         /* حقوقی داخلی */
@@ -174,9 +181,11 @@ export default function VendorInitialInfoForm() {
             registration_date: required(yup.mixed<Dayjs>()),
             workshop_insurance_number: required(yup.string()),
             vat_number: required(yup.string()),
-            phone_number_1: required(yup.string()),
+            phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
+            phone_number_2: optionalPhone,
+            phone_number_3: optionalPhone,
             email: required(yup.string().email()),
-            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
+            mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
 
         /* حقیقی داخلی */
@@ -188,9 +197,9 @@ export default function VendorInitialInfoForm() {
             national_id: required(yup.string().test("iran-id", ID_MSG, (v) => !!v && isValidIranNationalId(v))),
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
-            phone_number_1: required(yup.string()),
+            phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
             email: required(yup.string().email()),
-            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
+            mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
 
         /* حقیقی خارجی */
@@ -202,9 +211,9 @@ export default function VendorInitialInfoForm() {
             passport_number: required(yup.string()),
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
-            phone_number_1: required(yup.string()),
+            phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
             email: required(yup.string().email()),
-            mobile_number:required(yup.string().matches(E164_REGEX,PHONE_MSG))
+            mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
     };
 
@@ -539,7 +548,9 @@ export default function VendorInitialInfoForm() {
                                 render={({field, fieldState}) => (
                                     <>
                                         <Input
+
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -561,6 +572,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -868,6 +880,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -889,6 +902,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -910,6 +924,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -931,6 +946,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1197,6 +1213,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1218,6 +1235,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1239,6 +1257,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1260,6 +1279,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1530,6 +1550,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1551,6 +1572,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1799,6 +1821,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -1820,6 +1843,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />

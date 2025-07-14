@@ -96,7 +96,8 @@
       "invalidNationalId": "Invalid national ID.",
       "invalidMobile": "Invalid mobile number.",
       "invalidEconomic": "Economic code must be 12 digits.",
-      "invalidNICode": "National ID code must be 11 digits."
+      "invalidNICode": "National ID code must be 11 digits.",
+      "invalidPhone": "Invalid phone number."
     }
   },
   "activities": {
@@ -167,14 +168,16 @@
       "positionRequired": "Position is required",
       "firstNameRequired": "First name is required",
       "lastNameRequired": "Last name is required",
-      "nationalIdDigits": "National ID must be 10 digits",
+      "nationalIdDigits": "Invalid National ID",
       "nationalIdRequired": "National ID is required",
       "passportRequired": "Passport number is required",
       "educationDegreeRequired": "Education degree is required",
       "phoneRequired": "Phone is required",
       "mobileRequired": "Mobile number is required",
       "emailInvalid": "Invalid email address",
-      "commentsMax": "Maximum 500 characters"
+      "commentsMax": "Maximum 500 characters",
+      "phoneInvalid": "Invalid phone number",
+      "mobileInvalid": "Invalid mobile number"
     }
   },
   "brands": {
@@ -292,7 +295,9 @@
       "postalRequired": "Postal code is required",
       "phoneRequired": "Phone 1 is required",
       "addressRequired": "Address is required",
-      "mobileRequired": "Mobile phone number is required"
+      "mobileRequired": "Mobile phone number is required",
+      "phoneInvalid": "Invalid phone number",
+      "mobileInvalid": "Invalid mobile number"
     }
   },
   "documents": {
