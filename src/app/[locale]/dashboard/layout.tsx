@@ -23,7 +23,8 @@ import {toastError, toastSuccess} from "@/lib/toast";
 import useBootstrapVendors from "@/hooks/useBootstrapVendors";
 import {useVendorStore} from "@/store/vendorStore";
 import {useSubmitVendor} from "@/hooks/vendors/useVendors";
-
+import { signOut } from "next-auth/react";
+import { FiLogOut } from "react-icons/fi";
 
 export default function DashboardLayout({children}: { children: React.ReactNode }) {
     /* ---------- locale / routing ---------- */
@@ -56,7 +57,7 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
         {key: "brands", label: trDash("steps.brands"), icon: <AiOutlineShopping fontSize="1.2rem"/>},
         {key: "addresses", label: trDash("steps.addresses"), icon: <AiOutlineFileText fontSize="1.2rem"/>},
         {key: "documents", label: trDash("steps.documents"), icon: <AiOutlineFileDone fontSize="1.2rem"/>},
-        {key: "banking", label: trDash("steps.banking"), icon: <AiOutlineBank fontSize="1.2rem"/>}
+        {key: "banking", label: trDash("steps.banking"), icon: <AiOutlineBank fontSize="1.2rem"/>},
     ];
 
     const KEY_TO_STEP: Record<string, string> = {
@@ -70,32 +71,48 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
     };
 
     /* ---------- Menu items (مشترک برای سایدبار و دراور) ---------- */
-    const menuItems = STEPS.map(({ key, label, icon }) => {
-        const hasErr = errorKeys.some((k) => KEY_TO_STEP[k] === key);
-        return {
-            key,
+    const menuItems = [
+        ...STEPS.map(({ key, label, icon }) => {
+            const hasErr = errorKeys.some((k) => KEY_TO_STEP[k] === key);
+            return {
+                key,
+                label: (
+                    <Link href={`/dashboard/${key}`}>
+                        <div className="w-full h-full flex items-center gap-2">
+                            {icon}
+                            <span>{label}</span>
+                        </div>
+                    </Link>
+                ),
+                disabled: !hasVendor && key !== "initial-info",
+                className: clsx(
+                    "!p-4 !mb-2 !border !rounded-lg !transition-colors",
+                    key === currentSlug
+                        ? "!bg-main-green !text-white"
+                        : hasErr
+                            ? "!bg-red-200 !text-red-800"
+                            : "!text-white " +
+                            (!hasVendor && key !== "initial-info"
+                                ? "!opacity-40 cursor-not-allowed"
+                                : "!hover:bg-main-green/20")
+                ),
+            };
+        }),
+
+        {
+            key: "logout",
             label: (
-                <Link href={`/dashboard/${key}`}>
-                    <div className="w-full h-full flex items-center gap-2">
-                        {icon}
-                        <span>{label}</span>
-                    </div>
-                </Link>
+                <button
+                    onClick={() => signOut({ callbackUrl: "/" })}
+                    className="w-full h-full flex items-center gap-2"
+                >
+                    <FiLogOut fontSize="1.2rem" />
+                    <span>{trDash("logout")}</span>
+                </button>
             ),
-            disabled: !hasVendor && key !== "initial-info",
-            className: clsx(
-                "!p-4 !mb-2 !border !rounded-lg !transition-colors",
-                key === currentSlug
-                    ? "!bg-main-green !text-white"
-                    : hasErr
-                        ? "!bg-red-200 !text-red-800"
-                        : "!text-white " +
-                        (!hasVendor && key !== "initial-info"
-                            ? "!opacity-40 cursor-not-allowed"
-                            : "!hover:bg-main-green/20")
-            ),
-        };
-    });
+            className: "!p-4 !mt-4 !border !rounded-lg !text-white hover:!bg-red-500/50 !transition-colors",
+        },
+    ];
 
     /* ---------- Drawer (responsive) ---------- */
     const [open, setOpen] = useState(false);
@@ -118,10 +135,9 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
                     toastSuccess(trDash("submitDone"));          // پیام دلخواه
                     setErrorKeys([]);
                 } else {
-                    // اخطارها
                     setErrorKeys(res.details.map((d) => d.key));
-                    toastError(res.message || trDash("submitFailed"));
-                    res.details.map((d) => toastError(d.message))
+                    toastError((locale === "fa" ? res.message : res.message_en) || trDash("submitFailed"));
+                    res.details.map((d) => toastError(locale === "fa" ? d.message : d.message_en))
                 }
             },
             onError: () => toastError(trDash("serverError")),
@@ -132,7 +148,7 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
         <>
             <div dir={isRtl ? "rtl" : "ltr"} className="flex bg-gray-50">
                 {/* -------- Sidebar (desktop) -------- */}
-                <aside className="hidden lg:block w-64 p-4 flex-shrink-0">
+                <aside className="hidden lg:block w-70 p-4 flex-shrink-0">
                     <div className="shadow-lg p-4 rounded-xl bg-side-green">
                         <div className="flex justify-center bg-white rounded-xl m-4 mb-6">
                             <Image src="/bakhtarLogo.png" alt="Bakhtar" width={130} height={70}/>

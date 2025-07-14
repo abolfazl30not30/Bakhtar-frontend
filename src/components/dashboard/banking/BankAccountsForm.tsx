@@ -1,3 +1,4 @@
+// components/dashboard/banking/BankAccountsForm.tsx
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
@@ -7,37 +8,58 @@ import {
     Checkbox,
     Divider,
     Input,
+    Select,
     Space,
     Spin,
-    Table
+    Table,
 } from "antd";
 import { FaPen, FaTrashCan } from "react-icons/fa6";
 import {
     Controller,
     FieldError,
-    useForm
+    useForm,
 } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import type { ObjectSchema } from "yup";
+import * as yup from "yup";
 import type { ColumnsType } from "antd/es/table";
-import { toastSuccess } from "@/lib/toast";
+
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
+import { toastSuccess } from "@/lib/toast";
 
 import {
     useBankInformations,
     useCreateBankInformation,
+    useUpdateBankInformation,
     useDeleteBankInformation,
-    useUpdateBankInformation
 } from "@/hooks/bankInformations/useBankInformations";
-import { BankAccount, BankInformationPayload } from "@/types/types";
-import { useVendorStore } from "@/store/vendorStore";
-import { useLocale, useTranslations } from "next-intl";
+import { useBanks } from "@/hooks/lookup/useLookup";
 
+import { BankInformationPayload, LookupItem } from "@/types/types";
+import { useVendorStore } from "@/store/vendorStore";
+
+import { useLocale, useTranslations } from "next-intl";
+import {isValidIranCard} from "@/utils/validators";
+
+/* -------------------------------------------------- */
+/* helpers                                            */
+/* -------------------------------------------------- */
 const getStatus = (e?: FieldError) => (e ? "error" : "");
 
-type BankFormValues = Omit<BankAccount, "id">;
+/* فرم فقط مقدار bank_id را نگه می‌دارد (و در ویرایش setValue می‌شود) */
+interface BankFormValues {
+    bank_id?: number;
+    branch: string;
+    account_number: string;
+    iban_number: string;
+    card_number: string;
+    comments?: string;
+    is_primary_account: boolean;
+}
 
+/* -------------------------------------------------- */
+/* component                                          */
+/* -------------------------------------------------- */
 export default function BankAccountsForm() {
     const t = useTranslations("bank");
     const locale = useLocale() as "fa" | "en";
@@ -47,9 +69,7 @@ export default function BankAccountsForm() {
         () =>
             yup
                 .object({
-                    bank_name: yup
-                        .string()
-                        .required(t("validation.bankRequired")),
+                    bank_id: yup.number().required(t("validation.bankRequired")),
                     branch: yup.string().required(t("validation.branchRequired")),
                     account_number: yup
                         .string()
@@ -57,12 +77,18 @@ export default function BankAccountsForm() {
                         .required(t("validation.accountRequired")),
                     iban_number: yup
                         .string()
+                        .matches(/^\d{24}$/, t("validation.iban24"))
                         .required(t("validation.ibanRequired")),
                     card_number: yup
                         .string()
+                        .test(
+                            "iran-card",
+                            t("validation.cardInvalid"),
+                            val => !!val && isValidIranCard(val)
+                        )
                         .required(t("validation.cardRequired")),
-                    comments: yup.string().max(500),
-                    is_primary_account: yup.boolean().default(false)
+                    comments: yup.string().max(500).optional(),
+                    is_primary_account: yup.boolean().default(false),
                 })
                 .required(),
         [t]
@@ -72,13 +98,15 @@ export default function BankAccountsForm() {
     const { vendors } = useVendorStore();
     const vendorId = vendors[0]?.id;
 
+    /* ---------- look-up ---------- */
+    const { data: banks = [], isLoading: banksLoading } = useBanks();
+
     /* ---------- CRUD hooks ---------- */
     const {
-        data: accounts = [],
+        data: items = [],
         isLoading: listLoading,
-        isError: listError
+        isError: listError,
     } = useBankInformations(vendorId);
-
     const createMut = useCreateBankInformation();
     const updateMut = useUpdateBankInformation();
     const deleteMut = useDeleteBankInformation();
@@ -89,18 +117,18 @@ export default function BankAccountsForm() {
         control,
         reset,
         setValue,
-        formState: { errors }
+        formState: { errors },
     } = useForm<BankFormValues>({
         resolver: yupResolver(schema),
         defaultValues: {
-            bank_name: "",
+            bank_id: undefined,
             branch: "",
             account_number: "",
             iban_number: "",
             card_number: "",
             comments: "",
-            is_primary_account: false
-        }
+            is_primary_account: false,
+        },
     });
 
     /* ---------- editing state ---------- */
@@ -109,10 +137,10 @@ export default function BankAccountsForm() {
 
     const startEdit = useCallback(
         (id: number) => {
-            const rec = accounts.find(a => a.id === id);
+            const rec = items.find((a) => a.id === id);
             if (!rec) return;
             setEditingId(id);
-            setValue("bank_name", rec.bank_name);
+            setValue("bank_id", rec.bank.id);
             setValue("branch", rec.branch);
             setValue("account_number", rec.account_number);
             setValue("iban_number", rec.iban_number);
@@ -120,7 +148,7 @@ export default function BankAccountsForm() {
             setValue("comments", rec.comments || "");
             setValue("is_primary_account", rec.is_primary_account || false);
         },
-        [accounts, setValue]
+        [items, setValue]
     );
 
     const cancelEdit = () => {
@@ -131,10 +159,17 @@ export default function BankAccountsForm() {
     /* ---------- submit ---------- */
     const onSubmit = (data: BankFormValues) => {
         if (!vendorId) return;
+
         const payload: BankInformationPayload = {
             vendor_id: vendorId,
+            bank_id: data.bank_id!,
+            manual_bank: "",
+            branch: data.branch,
+            account_number: data.account_number,
+            iban_number: data.iban_number,
+            card_number: data.card_number,
             comments: data.comments ?? "",
-            ...data
+            is_primary_account: data.is_primary_account,
         };
 
         if (editingId !== null) {
@@ -144,7 +179,7 @@ export default function BankAccountsForm() {
                     onSuccess: () => {
                         toastSuccess(t("toastEditSuccess"));
                         cancelEdit();
-                    }
+                    },
                 }
             );
         } else {
@@ -152,14 +187,20 @@ export default function BankAccountsForm() {
                 onSuccess: () => {
                     toastSuccess(t("toastCreateSuccess"));
                     reset();
-                }
+                },
             });
         }
     };
 
-    /* ---------- table ---------- */
-    const columns: ColumnsType<BankAccount> = [
-        { title: t("table.bank"), dataIndex: "bank_name" },
+    /* ---------- table columns ---------- */
+    type Row = typeof items[number];
+
+    const columns: ColumnsType<Row> = [
+        {
+            title: t("table.bank"),
+            render: (_, r) =>
+                locale === "fa" ? r.bank.title : r.bank.en_title,
+        },
         { title: t("table.branch"), dataIndex: "branch" },
         { title: t("table.account"), dataIndex: "account_number" },
         { title: t("table.iban"), dataIndex: "iban_number" },
@@ -167,7 +208,7 @@ export default function BankAccountsForm() {
         {
             title: t("table.primary"),
             dataIndex: "is_primary_account",
-            render: (val: boolean) => (val ? t("yes") : "—")
+            render: (val: boolean) => (val ? t("yes") : "—"),
         },
         {
             title: t("table.operations"),
@@ -196,13 +237,18 @@ export default function BankAccountsForm() {
                         />
                     </Space>
                 );
-            }
-        }
+            },
+        },
     ];
 
     /* ---------- render ---------- */
     return (
-        <div dir={locale === "fa" ? "rtl" : "ltr"} className={"w-full text-[0.9rem] rtl:text-right ltr:text-left"}>
+        <div
+            dir={locale === "fa" ? "rtl" : "ltr"}
+            className={
+                "w-full text-[0.9rem] rtl:text-right ltr:text-left"
+            }
+        >
             {/* form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {editingId !== null && (
@@ -222,19 +268,37 @@ export default function BankAccountsForm() {
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {/* bank name */}
+                    {/* bank select */}
                     <div>
                         <label className="block mb-1">{t("table.bank")}</label>
                         <Controller
-                            name="bank_name"
+                            name="bank_id"
                             control={control}
                             render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.bank_name)} />
+                                <Select
+                                    {...field}
+                                    showSearch
+                                    allowClear
+                                    loading={banksLoading}
+                                    optionFilterProp="children"
+                                    filterOption={(input, option) =>
+                                        (option?.label as string)
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+                                    options={banks.map((b: LookupItem) => ({
+                                        value: b.id,
+                                        label: locale === "fa" ? b.title : b.en_title,
+                                    }))}
+                                    className="w-full"
+                                    status={getStatus(errors.bank_id)}
+                                    onChange={(v) => field.onChange(v ?? null)}
+                                />
                             )}
                         />
-                        {errors.bank_name && (
+                        {errors.bank_id && (
                             <span className="text-xs text-red-500">
-                {errors.bank_name.message}
+                {errors.bank_id.message}
               </span>
                         )}
                     </div>
@@ -283,7 +347,10 @@ export default function BankAccountsForm() {
                             name="iban_number"
                             control={control}
                             render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.iban_number)} />
+                                <Input {...field}
+                                       addonAfter="IR"
+                                       maxLength={24}
+                                       status={getStatus(errors.iban_number)} />
                             )}
                         />
                         {errors.iban_number && (
@@ -318,7 +385,7 @@ export default function BankAccountsForm() {
                             render={({ field: { value, onChange, ...rest } }) => (
                                 <Checkbox
                                     checked={value}
-                                    onChange={e => onChange(e.target.checked)}
+                                    onChange={(e) => onChange(e.target.checked)}
                                     {...rest}
                                 >
                                     {t("table.primary")}
@@ -329,7 +396,7 @@ export default function BankAccountsForm() {
                 </div>
 
                 {/* comments */}
-                <div className="text-[0.9rem]">
+                <div>
                     <label className="block mb-1">{t("table.comments")}</label>
                     <Controller
                         name="comments"
@@ -383,11 +450,11 @@ export default function BankAccountsForm() {
                         <Table
                             rowKey="id"
                             columns={columns}
-                            dataSource={accounts}
+                            dataSource={items}
                             pagination={{ pageSize: 5 }}
                             className="!min-w-[850px]"
                             scroll={{ x: true }}
-                            rowClassName={r =>
+                            rowClassName={(r) =>
                                 r.id === editingId ? "bg-yellow-100/60" : ""
                             }
                         />
@@ -402,7 +469,10 @@ export default function BankAccountsForm() {
                             if (toDeleteId !== null && vendorId) {
                                 deleteMut.mutate(
                                     { id: toDeleteId, vendorId },
-                                    { onSuccess: () => toastSuccess(t("toastDeleteSuccess")) }
+                                    {
+                                        onSuccess: () =>
+                                            toastSuccess(t("toastDeleteSuccess")),
+                                    }
                                 );
                             }
                             setToDeleteId(null);

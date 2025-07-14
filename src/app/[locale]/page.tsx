@@ -410,15 +410,7 @@ export default function AuthPage() {
                     </header>
 
                     <h2 className="text-xl font-bold text-center mb-4">{t('title')}</h2>
-
                     <Tabs defaultActiveKey="email" items={items} className="w-full" />
-
-                    <p className="text-center mt-6 text-sm">
-                        {t('noAccount')}{' '}
-                        <a href="#" className="text-sideGreen hover:underline">
-                            {t('register')}
-                        </a>
-                    </p>
                 </div>
             </div>
         </div>
