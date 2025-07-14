@@ -15,22 +15,48 @@ apiClient.interceptors.request.use(async (config) => {
     if (token) config.headers.Authorization = `Bearer ${token}`;
     return config;
 });
+const getLangFromUrl = () => {
+    if (typeof window === "undefined") return "fa"; // SSR-safe default
+    const pathLang = window.location.pathname.split("/")[1]; // e.g. "en", "fa"
+    return ["en", "fa"].includes(pathLang) ? pathLang : "fa";
+};
+
+const isMultilingualObject = (val: unknown): val is { fa?: string; en?: string } => {
+    return (
+        typeof val === "object" &&
+        val !== null &&
+        !Array.isArray(val) &&
+        ("fa" in val || "en" in val)
+    );
+};
+
 
 apiClient.interceptors.response.use(
     (res) => res,
     async (error) => {
-        const { status,data } = error.response ?? {};
-        const msg = data?.detail || data?.title || error.message || "Something went wrong";
+        const { status, data } = error.response ?? {};
+        const lang = getLangFromUrl();
+
+        console.log("ERROR DETAIL SHAPE:", data?.detail); // 👈 DEBUG LOG
+
+        let msg: string;
+
+        if (isMultilingualObject(data?.detail)) {
+            msg = data.detail[lang] || data.detail["fa"] || data.detail["en"];
+        } else {
+            msg = data?.detail || data?.title || error.message || "خطای نامشخصی رخ داده است.";
+        }
 
         if (status === 401 || status === 403) {
-            toastError('نشست به پایان رسید است-دوباره وارد شوید');
-            await signOut({ callbackUrl:"/" });
+            toastError(lang === "en" ? "Session expired. Please log in again." : "نشست به پایان رسیده است - دوباره وارد شوید");
+            await signOut({ callbackUrl: "/" + lang });
             if (typeof window !== "undefined") {
-                window.location.replace("/");
+                window.location.replace("/" + lang);
             }
         } else {
             toastError(msg);
         }
+
         return Promise.reject(error);
     }
 );
