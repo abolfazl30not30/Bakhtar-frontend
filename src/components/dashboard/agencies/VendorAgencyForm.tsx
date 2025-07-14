@@ -292,6 +292,7 @@ export default function VendorAgencyForm() {
                 </div>
                 <div>
                     <Radio.Group
+                        className="radio-thick"
                         options={yesNo}
                         value={isoCert}
                         disabled={updateMut.isPending}
@@ -310,6 +311,7 @@ export default function VendorAgencyForm() {
                 </div>
                 <div>
                     <Radio.Group
+                        className="radio-thick"
                         options={yesNo}
                         value={iranStd}
                         disabled={updateMut.isPending}
@@ -324,6 +326,7 @@ export default function VendorAgencyForm() {
                 </div>
                 <div>
                     <Radio.Group
+                        className="radio-thick"
                         options={yesNo}
                         value={guarantee}
                         disabled={updateMut.isPending}
@@ -338,6 +341,7 @@ export default function VendorAgencyForm() {
                 </div>
                 <div>
                     <Radio.Group
+                        className="radio-thick"
                         options={yesNo}
                         value={warranty}
                         disabled={updateMut.isPending}
@@ -352,6 +356,7 @@ export default function VendorAgencyForm() {
                 </div>
                 <div>
                     <Radio.Group
+                        className="radio-thick"
                         options={yesNo}
                         value={specStd}
                         disabled={updateMut.isPending}

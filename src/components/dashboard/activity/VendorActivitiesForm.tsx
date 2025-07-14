@@ -8,7 +8,7 @@ import {yupResolver} from "@hookform/resolvers/yup";
 import type {ObjectSchema} from "yup";
 import * as yup from "yup";
 import type {ColumnsType} from "antd/es/table";
-import {toastError, toastSuccess} from "@/lib/toast"; // ⚡
+import {toastError, toastSuccess} from "@/lib/toast";
 import {useActivityTypes, useGeneralActivities, useSpecificActivities,} from "@/hooks/lookup/useLookup";
 import {
     useActivities,
@@ -16,13 +16,12 @@ import {
     useDeleteActivity,
     useUpdateActivity,
 } from "@/hooks/activities/useActivities";
-import {useUploadFile} from "@/hooks/fileIO/useFile"; // ⚡
-import {downloadFile} from "@/api/files/fileService"; // ⚡
+import {useUploadFile} from "@/hooks/fileIO/useFile";
+import {downloadFile} from "@/api/files/fileService";
 import {Activity, ActivityPayload, LookupItem,} from "@/types/types";
 import {useVendorStore} from "@/store/vendorStore";
 import {useLocale, useTranslations} from "next-intl";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
-import VendorTypeForm from "@/components/dashboard/vendorType/VendorTypeFrom";
 
 const {Option} = Select;
 const {Dragger} = Upload;
@@ -293,12 +292,6 @@ export default function VendorActivitiesForm() {
             dir={isRtl ? "rtl" : "ltr"}
             className="w-full text-[0.9rem] rtl:text-right ltr:text-left"
         >
-            <div>
-                <VendorTypeForm/>
-            </div>
-
-            <Divider/>
-
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 
                 {editingId !== null && (

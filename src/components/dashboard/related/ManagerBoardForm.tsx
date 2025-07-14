@@ -41,6 +41,7 @@ import { useVendorStore } from "@/store/vendorStore";
 
 import { useLocale, useTranslations } from "next-intl";
 import clsx from "clsx";
+import {E164_REGEX, isValidIranNationalId} from "@/utils/validators";
 
 /* ---------- helpers ---------- */
 const getStatus = (e?: FieldError) => (e ? "error" : "");
@@ -104,7 +105,7 @@ export default function ManagerBoardForm() {
                         is: () => isDomestic,
                         then: s =>
                             s
-                                .matches(/^\d{10}$/, t("validation.nationalIdDigits"))
+                                .test("iran-id",t("validation.nationalIdDigits"), (v) => !!v && isValidIranNationalId(v))
                                 .required(t("validation.nationalIdRequired")),
                         otherwise: s => s.optional().nullable()
                     }),
@@ -118,10 +119,10 @@ export default function ManagerBoardForm() {
                         .required(t("validation.educationDegreeRequired")),
                     phone_number: yup
                         .string()
-                        .required(t("validation.phoneRequired")),
+                        .required(t("validation.phoneRequired")).matches(E164_REGEX,t("validation.phoneInvalid")),
                     mobile_number: yup
                         .string()
-                        .required(t("validation.mobileRequired")),
+                        .required(t("validation.mobileRequired")).matches(E164_REGEX,t("validation.mobileInvalid")),
                     email: yup.string().email(t("validation.emailInvalid")).optional(),
                     comments: yup
                         .string()
@@ -458,7 +459,7 @@ export default function ManagerBoardForm() {
                             name="phone_number"
                             control={control}
                             render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.phone_number)} />
+                                <Input {...field} type="number" status={getStatus(errors.phone_number)} />
                             )}
                         />
                         {errors.phone_number && (
@@ -478,7 +479,7 @@ export default function ManagerBoardForm() {
                             name="mobile_number"
                             control={control}
                             render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.mobile_number)} />
+                                <Input {...field} type="number" status={getStatus(errors.mobile_number)} />
                             )}
                         />
                         {errors.mobile_number && (

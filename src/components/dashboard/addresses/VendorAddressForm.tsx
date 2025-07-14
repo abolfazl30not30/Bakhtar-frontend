@@ -41,6 +41,7 @@ import { AddressPayloadPartial } from "@/types/types";
 import { useVendorStore } from "@/store/vendorStore";
 import { useLocale, useTranslations } from "next-intl";
 import {PiWarningCircleFill} from "react-icons/pi";
+import {E164_REGEX} from "@/utils/validators";
 
 const getStatus = (e?: FieldError) => (e ? "error" : "");
 
@@ -66,6 +67,11 @@ const iranId = 107;
 export default function VendorAddressForm() {
     const t = useTranslations("addresses");
     const locale = useLocale() as "fa" | "en";
+
+    const optionalPhone = yup
+        .string()
+        .matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true })
+        .optional();
 
     /* ---------- yup schema with translations ---------- */
     const schema: ObjectSchema<AddressForm> = useMemo(
@@ -99,11 +105,11 @@ export default function VendorAddressForm() {
                         .required(t("validation.postalRequired")),
                     phone_number: yup
                         .string()
-                        .required(t("validation.phoneRequired")),
-                    phone_number_1: yup.string().optional(),
-                    phone_number_2: yup.string().optional(),
-                    phone_number_3: yup.string().optional(),
-                    mobile_number: yup.string().required(t("validation.mobileRequired")),
+                        .required(t("validation.phoneRequired")).matches(E164_REGEX, t("validation.phoneInvalid")),
+                    phone_number_1: optionalPhone,
+                    phone_number_2: optionalPhone,
+                    phone_number_3: optionalPhone,
+                    mobile_number: yup.string().required(t("validation.mobileRequired")).matches(E164_REGEX, t("validation.mobileInvalid")),
                     fax: yup.string().optional(),
                     address: yup.string().required(t("validation.addressRequired")),
                     is_primary_address: yup.boolean().default(false)
@@ -486,8 +492,9 @@ export default function VendorAddressForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field }) => <Input {...field} />}
+                            render={({ field }) => <Input {...field} status={getStatus(errors.phone_number_1)} />}
                         />
+                        {errors.phone_number_1 && (<span className="text-xs text-red-500">{errors.phone_number_1.message}</span>)}
                     </div>
 
                     {/* phone 3 */}
@@ -496,8 +503,9 @@ export default function VendorAddressForm() {
                         <Controller
                             name="phone_number_2"
                             control={control}
-                            render={({ field }) => <Input {...field} />}
+                            render={({ field }) => <Input {...field} status={getStatus(errors.phone_number_2)}/>}
                         />
+                        {errors.phone_number_2 && (<span className="text-xs text-red-500">{errors.phone_number_2.message}</span>)}
                     </div>
 
                     {/* mobile */}
