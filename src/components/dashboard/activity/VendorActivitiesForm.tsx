@@ -8,7 +8,7 @@ import {yupResolver} from "@hookform/resolvers/yup";
 import type {ObjectSchema} from "yup";
 import * as yup from "yup";
 import type {ColumnsType} from "antd/es/table";
-import {toastError, toastSuccess} from "@/lib/toast"; // ⚡
+import {toastError, toastSuccess} from "@/lib/toast";
 import {useActivityTypes, useGeneralActivities, useSpecificActivities,} from "@/hooks/lookup/useLookup";
 import {
     useActivities,
@@ -16,13 +16,12 @@ import {
     useDeleteActivity,
     useUpdateActivity,
 } from "@/hooks/activities/useActivities";
-import {useUploadFile} from "@/hooks/fileIO/useFile"; // ⚡
-import {downloadFile} from "@/api/files/fileService"; // ⚡
+import {useUploadFile} from "@/hooks/fileIO/useFile";
+import {downloadFile} from "@/api/files/fileService";
 import {Activity, ActivityPayload, LookupItem,} from "@/types/types";
 import {useVendorStore} from "@/store/vendorStore";
 import {useLocale, useTranslations} from "next-intl";
 import ConfirmDeleteModal from "@/components/common/ConfirmDeleteModal";
-import VendorTypeForm from "@/components/dashboard/vendorType/VendorTypeFrom";
 
 const {Option} = Select;
 const {Dragger} = Upload;
@@ -293,12 +292,6 @@ export default function VendorActivitiesForm() {
             dir={isRtl ? "rtl" : "ltr"}
             className="w-full text-[0.9rem] rtl:text-right ltr:text-left"
         >
-            <div>
-                <VendorTypeForm/>
-            </div>
-
-            <Divider/>
-
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 
                 {editingId !== null && (
@@ -330,15 +323,31 @@ export default function VendorActivitiesForm() {
                             render={({field}) => (
                                 <Select
                                     {...field}
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
                                     allowClear
                                     loading={atLoading}
                                     className="w-full"
                                     placeholder={t("placeholderSelect")}
                                     status={getStatus(errors.activity_type_id)}
                                     showSearch
-                                >
-                                    {renderOptions(activityTypes)}
-                                </Select>
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+
+                                    options={activityTypes.map(c => ({
+                                        value: c.id,
+                                        label:
+                                            locale === "fa" ? c.title : c.en_title
+                                    }))}
+                                />
                             )}
                         />
                         {errors.activity_type_id && (<span className="text-xs text-red-500">{errors.activity_type_id.message}</span>
@@ -363,9 +372,20 @@ export default function VendorActivitiesForm() {
                                     status={getStatus(errors.general_activity_id)}
                                     disabled={!selectedActivityType}
                                     showSearch
-                                >
-                                    {renderOptions(generalActivities)}
-                                </Select>
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+
+                                    options={generalActivities.map(c => ({
+                                        value: c.id,
+                                        label:
+                                            locale === "fa" ? c.title : c.en_title
+                                    }))}
+                                />
+
                             )}
                         />
                         {errors.general_activity_id && (<span className="text-xs text-red-500">{errors.general_activity_id.message}</span>
@@ -383,6 +403,12 @@ export default function VendorActivitiesForm() {
                             render={({field}) => (
                                 <Select
                                     {...field}
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
                                     allowClear
                                     loading={saLoading}
                                     className="w-full"
@@ -390,9 +416,19 @@ export default function VendorActivitiesForm() {
                                     status={getStatus(errors.specific_activity_id)}
                                     disabled={!selectedGeneralActivity}
                                     showSearch
-                                >
-                                    {renderOptions(specificActivities)}
-                                </Select>
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
+
+                                    options={specificActivities.map(c => ({
+                                        value: c.id,
+                                        label:
+                                            locale === "fa" ? c.title : c.en_title
+                                    }))}
+                                />
                             )}
                         />
                         {errors.specific_activity_id && (<span className="text-xs text-red-500">{errors.specific_activity_id.message}</span>

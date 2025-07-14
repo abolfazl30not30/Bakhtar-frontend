@@ -32,3 +32,19 @@ html[dir="ltr"] .Toastify__toast-body {
 html[dir="rtl"] .Toastify__toast-body{
     font-family: var(--font-base-fa);
 }
+/* Chrome, Edge, Safari */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+.radio-thick .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+    border-width: 2px !important;
+    border-color: #006A71 !important;
+    background-color: rgba(0, 106, 113, 0.06);
+}

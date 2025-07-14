@@ -228,6 +228,12 @@ export default function VendorBrandForm() {
                                     className="w-full"
                                     loading={brandsLoading}
                                     placeholder={t("placeholderSelectBrand")}
+                                    filterOption={(input, option) =>
+                                        (option?.label ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .includes(input.toLowerCase())
+                                    }
                                     options={brands.map((b: LookupItem) => ({
                                         value: b.id,
                                         label: locale === "fa" ? b.title : b.en_title

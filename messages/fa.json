@@ -96,7 +96,8 @@
       "invalidNationalId": "کد ملی معتبر نیست.",
       "invalidMobile": "شماره همراه معتبر نیست.",
       "invalidEconomic": "کد اقتصادی باید ۱۲ رقم باشد.",
-      "invalidNICode": "شناسه ملی باید ۱۱ رقم باشد."
+      "invalidNICode": "شناسه ملی باید ۱۱ رقم باشد.",
+      "invalidPhone": "شماره تلفن معتبر نیست"
     }
   },
   "activities": {
@@ -168,14 +169,16 @@
       "positionRequired": "سمت الزامی است",
       "firstNameRequired": "نام الزامی است",
       "lastNameRequired": "نام خانوادگی الزامی است",
-      "nationalIdDigits": "کد ملی باید ۱۰ رقم باشد",
+      "nationalIdDigits": "کد ملی نامعتبر است",
       "nationalIdRequired": "کد ملی الزامی است",
       "passportRequired": "شماره پاسپورت الزامی است",
       "educationDegreeRequired": "مدرک تحصیلی الزامی است",
       "phoneRequired": "شماره تلفن الزامی است",
       "mobileRequired": "شماره همراه الزامی است",
       "emailInvalid": "ایمیل نامعتبر است",
-      "commentsMax": "حداکثر 500 کارکتر وارد شود"
+      "commentsMax": "حداکثر 500 کارکتر وارد شود",
+      "phoneInvalid": "شماره تلفن نا معتبر است",
+      "mobileInvalid": "شماره همراه نا معتبر است"
     }
   },
   "brands": {
@@ -294,7 +297,9 @@
       "postalRequired": "کدپستی الزامی است",
       "phoneRequired": "تلفن ۱ الزامی است",
       "addressRequired": "نشانی الزامی است",
-      "mobileRequired": "شماره همراه الزامی است"
+      "mobileRequired": "شماره همراه الزامی است",
+      "phoneInvalid": "شماره تلفن نا معتبر است",
+      "mobileInvalid": "شماره همراه نا معتبر است"
     }
   },
   "documents": {

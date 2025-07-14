@@ -230,13 +230,13 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
                             />
 
                             {/* buttons */}
-                            <Button onClick={()=>toastSuccess(trDash("saveMassage"))} className="!bg-main-green !text-white !rounded-md hover:!bg-main-green/90 transition">
-                                {trDash("save")}
-                            </Button>
+                            {/*<Button onClick={()=>toastSuccess(trDash("saveMassage"))} className="!bg-main-green !text-white !rounded-md hover:!bg-main-green/90 transition">*/}
+                            {/*    {trDash("save")}*/}
+                            {/*</Button>*/}
                             <Button
                                 className="!bg-green-700 !text-white !rounded-md hover:!bg-green-700/90 transition"
                                 loading={submitMut.isPending}
-                                onClick={handleComplete}          // ⇠ وصل شد
+                                onClick={handleComplete}
                             >
                                 {trDash("complete")}
                             </Button>
