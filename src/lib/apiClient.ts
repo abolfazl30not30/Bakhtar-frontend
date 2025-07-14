@@ -16,8 +16,8 @@ apiClient.interceptors.request.use(async (config) => {
     return config;
 });
 const getLangFromUrl = () => {
-    if (typeof window === "undefined") return "fa"; // SSR-safe default
-    const pathLang = window.location.pathname.split("/")[1]; // e.g. "en", "fa"
+    if (typeof window === "undefined") return "fa";
+    const pathLang = window.location.pathname.split("/")[1];
     return ["en", "fa"].includes(pathLang) ? pathLang : "fa";
 };
 
@@ -37,7 +37,7 @@ apiClient.interceptors.response.use(
         const { status, data } = error.response ?? {};
         const lang = getLangFromUrl();
 
-        console.log("ERROR DETAIL SHAPE:", data?.detail); // 👈 DEBUG LOG
+        console.log("ERROR DETAIL SHAPE:", data?.detail);
 
         let msg: string;
 
