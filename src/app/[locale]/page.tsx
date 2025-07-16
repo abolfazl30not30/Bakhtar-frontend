@@ -138,9 +138,11 @@ export default function AuthPage() {
             email,
             captcha_key: captcha!.captcha_key,
             captcha_text,
-        });
-        toastSuccess(t('sendEmailDone'));
-        setEmailTimer(120);
+        }).then(()=>{
+            toastSuccess(t('sendEmailDone'));
+            setEmailTimer(120);}
+        ).catch(()=>refetch());
+
     };
 
     // Send SMS code
@@ -151,9 +153,11 @@ export default function AuthPage() {
             phonenumber: phone,
             captcha_key: captcha!.captcha_key,
             captcha_text,
-        });
-        toastSuccess(t('sendSmsDone'));
-        setSmsTimer(120);
+        }).then(()=>{
+            toastSuccess(t('sendSmsDone'));
+            setSmsTimer(120);
+        }).catch(()=>{refetch()});
+
     };
 
     // Login handlers

@@ -27,7 +27,7 @@ declare module "next-auth/jwt" {
 const authOptions: NextAuthOptions = {
     secret:process.env.NEXTAUTH_SECRET,
     pages: {
-        signIn: "/", // or "/en/auth"
+        signIn: "/",
     },
     providers: [
         Credentials({
@@ -76,7 +76,7 @@ const authOptions: NextAuthOptions = {
         async signOut({ token }) {
             if (!token?.accessToken) return;
             try {
-                await fetch(`https://avl-dev-demo-api.netflowai.com/api/v1/auth/logout`, {
+                await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/auth/logout`, {
                     method: "POST",
                     headers: {
                         Authorization: `Bearer ${token.accessToken}`,
