@@ -5,7 +5,7 @@ import { toastError } from "@/lib/toast";
 
 
 const apiClient = axios.create({
-    baseURL: `https://avl-dev-demo-api.netflowai.com`,
+    baseURL: process.env.NEXT_PUBLIC_BACKEND_URL,
 });
 
 apiClient.interceptors.request.use(async (config) => {
