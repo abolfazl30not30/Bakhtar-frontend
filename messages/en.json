@@ -97,7 +97,8 @@
       "invalidMobile": "Invalid mobile number.",
       "invalidEconomic": "Economic code must be 12 digits.",
       "invalidNICode": "National ID code must be 11 digits.",
-      "invalidPhone": "Invalid phone number."
+      "invalidPhone": "Invalid phone number.",
+      "invalidFax": "Invalid fax number."
     }
   },
   "activities": {
@@ -297,6 +298,7 @@
       "addressRequired": "Address is required",
       "mobileRequired": "Mobile phone number is required",
       "phoneInvalid": "Invalid phone number",
+      "faxInvalid": "Invalid fax number",
       "mobileInvalid": "Invalid mobile number"
     }
   },
@@ -311,7 +313,11 @@
       "title": "Upload file",
       "subtitle": "Drag PDF file here or click"
     },
-    "mandatoryNote": "Uploading the establishment notice, latest official gazette changes, and VAT certificate images is mandatory.",
+    "mandatoryNote1": "Uploading images of the Certificate of Incorporation, the latest Official Gazette amendments, the VAT certificate, and the Taxpayers Portal registration certificate is mandatory.",
+    "mandatoryNote2": "Uploading an image of the National ID card is mandatory.",
+    "mandatoryNote3": "Uploading images of both the National ID card and the Business License is mandatory.",
+    "mandatoryNote4": "Uploading an image of the Passport is mandatory.",
+    "mandatoryNote5": "Uploading an image of the Trade License is mandatory.",
     "editModeMessage": "You are editing a document",
     "exitEdit": "Exit edit",
     "cancel": "Cancel",
