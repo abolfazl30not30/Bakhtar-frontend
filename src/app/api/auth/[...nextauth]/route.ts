@@ -83,8 +83,7 @@ const authOptions: NextAuthOptions = {
                         "Content-Type": "application/json",
                     },
                 });
-            } catch (err) {
-                console.error("Failed to call /auth/logout:", err);
+            } catch{
             }
         },
     },

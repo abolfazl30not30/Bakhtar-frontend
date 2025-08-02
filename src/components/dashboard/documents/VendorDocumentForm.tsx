@@ -68,7 +68,14 @@ export default function VendorDocumentForm() {
     /* ---------- vendor ---------- */
     const { vendors } = useVendorStore();
     const vendorId = vendors[0]?.id;
-
+    const legalEntityTypeId = vendors[0]?.legal_entity_type?.id;
+    const mandatoryKey = {
+        1: "mandatoryNote4",
+        2: "mandatoryNote5",
+        3: "mandatoryNote1",
+        4: "mandatoryNote2",
+        5: "mandatoryNote3",
+    }[legalEntityTypeId as 1 | 2 | 3 | 4 | 5] ?? "mandatoryNote";
     /* ---------- look-up ---------- */
     const { data: docTypes = [], isLoading: dtLoading } =
         useDocumentTypes();
@@ -228,7 +235,7 @@ export default function VendorDocumentForm() {
             {/* mandatory notice */}
             <div className="mb-5 flex items-center gap-2">
                 <PiWarningCircleFill className="text-[1.5rem] text-main-yellow" />
-                <span className="text-[0.8rem] text-side-green">{t("mandatoryNote")}</span>
+                <span className="text-[0.8rem] text-side-green">{t(mandatoryKey)}</span>
             </div>
 
             {/* form */}

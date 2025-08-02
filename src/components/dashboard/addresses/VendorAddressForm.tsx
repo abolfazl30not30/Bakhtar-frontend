@@ -105,7 +105,7 @@ export default function VendorAddressForm() {
                     phone_number_2: yup.string().matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true }).optional(),
                     phone_number_3: yup.string().matches(E164_REGEX, { message: t("validation.phoneInvalid"), excludeEmptyString: true }).optional(),
                     mobile_number: yup.string().required(t("validation.mobileRequired")).matches(E164_REGEX, t("validation.mobileInvalid")),
-                    fax: yup.string().optional(),
+                    fax: yup.string().matches(E164_REGEX, { message: t("validation.faxInvalid"), excludeEmptyString: true }).optional(),
                     address: yup.string().required(t("validation.addressRequired")),
                     is_primary_address: yup.boolean().default(false)
                 })
@@ -496,7 +496,7 @@ export default function VendorAddressForm() {
                             name="phone_number"
                             control={control}
                             render={({ field }) => (
-                                <Input {...field} status={getStatus(errors.phone_number)} />
+                                <Input {...field} type="number" status={getStatus(errors.phone_number)} />
                             )}
                         />
                         {errors.phone_number && (<span className="text-xs text-red-500">{errors.phone_number.message}</span>)}
@@ -508,7 +508,7 @@ export default function VendorAddressForm() {
                         <Controller
                             name="phone_number_1"
                             control={control}
-                            render={({ field }) => <Input {...field} status={getStatus(errors.phone_number_1)} />}
+                            render={({ field }) => <Input {...field} type="number" status={getStatus(errors.phone_number_1)} />}
                         />
                         {errors.phone_number_1 && (<span className="text-xs text-red-500">{errors.phone_number_1.message}</span>)}
                     </div>
@@ -519,7 +519,7 @@ export default function VendorAddressForm() {
                         <Controller
                             name="phone_number_2"
                             control={control}
-                            render={({ field }) => <Input {...field} status={getStatus(errors.phone_number_2)}/>}
+                            render={({ field }) => <Input {...field} type="number" status={getStatus(errors.phone_number_2)}/>}
                         />
                         {errors.phone_number_2 && (<span className="text-xs text-red-500">{errors.phone_number_2.message}</span>)}
                     </div>
@@ -530,7 +530,7 @@ export default function VendorAddressForm() {
                         <Controller
                             name="mobile_number"
                             control={control}
-                            render={({ field }) => <Input {...field} status={getStatus(errors.mobile_number)}/>}
+                            render={({ field }) => <Input {...field} type="number" status={getStatus(errors.mobile_number)}/>}
                         />
                         {errors.mobile_number && (<span className="text-xs text-red-500">{errors.mobile_number.message}</span>)}
                     </div>
@@ -541,8 +541,9 @@ export default function VendorAddressForm() {
                         <Controller
                             name="fax"
                             control={control}
-                            render={({ field }) => <Input {...field} />}
+                            render={({ field }) => <Input type="number" {...field} status={getStatus(errors.fax)}/>}
                         />
+                        {errors.fax && (<span className="text-xs text-red-500">{errors.fax.message}</span>)}
                     </div>
                     <div className="flex items-center mt-6">
                         <Controller
