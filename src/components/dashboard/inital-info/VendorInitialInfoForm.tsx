@@ -125,14 +125,20 @@ export default function VendorInitialInfoForm() {
     const required = (schema: yup.AnyObject) => schema.required(t("error.required"));
 
     const ID_MSG   = t("error.invalidNationalId");
-    const MOBILE_MSG= t("error.invalidMobile"   );
+    const MOBILE_MSG= t("error.invalidMobile");
     const ECO_MSG  = t("error.invalidEconomic");
     const NIC_MSG  = t("error.invalidNICode");
-    const PHONE_MSG= t("error.invalidPhone"   );
+    const PHONE_MSG= t("error.invalidPhone");
+    const FAX_MSG= t("error.invalidFax");
 
     const optionalPhone = yup
         .string()
         .matches(E164_REGEX, { message: PHONE_MSG, excludeEmptyString: true })
+        .notRequired();
+
+    const optionalFax = yup
+        .string()
+        .matches(E164_REGEX, { message: FAX_MSG, excludeEmptyString: true })
         .notRequired();
 
     const schemaByType: Record<LEType, yup.AnySchema> = {
@@ -149,6 +155,7 @@ export default function VendorInitialInfoForm() {
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
             phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
+            fax:optionalFax,
             mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
 
@@ -164,6 +171,7 @@ export default function VendorInitialInfoForm() {
             phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
             phone_number_2: optionalPhone,
             phone_number_3: optionalPhone,
+            fax:optionalFax,
             email: required(yup.string().email()),
             mobile_number:yup.string().matches(E164_REGEX,MOBILE_MSG).required(t("error.required"))
         }),
@@ -184,6 +192,7 @@ export default function VendorInitialInfoForm() {
             phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
             phone_number_2: optionalPhone,
             phone_number_3: optionalPhone,
+            fax:optionalFax,
             email: required(yup.string().email()),
             mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
@@ -198,6 +207,7 @@ export default function VendorInitialInfoForm() {
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
             phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
+            fax:optionalFax,
             email: required(yup.string().email()),
             mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
@@ -212,6 +222,7 @@ export default function VendorInitialInfoForm() {
             birth_date: required(yup.mixed<Dayjs>()),
             education_degree_id: required(yup.number()),
             phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
+            fax:optionalFax,
             email: required(yup.string().email()),
             mobile_number:yup.string().required(t("error.required")).matches(E164_REGEX,MOBILE_MSG)
         }),
@@ -225,7 +236,6 @@ export default function VendorInitialInfoForm() {
     const {vendors, setVendors} = useVendorStore();
     const locale = useLocale() as 'fa' | 'en';
     const editingVendor = vendors.length > 0 ? vendors[0] : null;
-    console.log("editingVendor", editingVendor);
     const router = useRouter();
 
     const {control, handleSubmit, reset, formState} = useForm<FormValues>({
@@ -796,6 +806,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -838,6 +849,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />
@@ -859,6 +871,7 @@ export default function VendorInitialInfoForm() {
                                     <>
                                         <Input
                                             {...field}
+                                            type="number"
                                             value={field.value ?? ""}
                                             status={fieldState.error ? "error" : ""}
                                         />

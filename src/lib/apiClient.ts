@@ -38,8 +38,6 @@ apiClient.interceptors.response.use(
         const { status, data } = error.response ?? {};
         const lang = getLangFromUrl();
 
-        console.log("ERROR DETAIL SHAPE:", data?.detail);
-
         let msg: string;
 
         if (isMultilingualObject(data?.detail)) {

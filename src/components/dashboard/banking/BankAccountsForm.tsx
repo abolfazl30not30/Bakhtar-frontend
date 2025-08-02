@@ -52,7 +52,7 @@ interface BankFormValues {
     branch: string;
     account_number: string;
     iban_number: string;
-    card_number: string;
+    card_number?: string;
     comments?: string;
     is_primary_account: boolean;
 }
@@ -81,12 +81,11 @@ export default function BankAccountsForm() {
                         .required(t("validation.ibanRequired")),
                     card_number: yup
                         .string()
-                        .test(
-                            "iran-card",
-                            t("validation.cardInvalid"),
-                            val => !!val && isValidIranCard(val)
-                        )
-                        .required(t("validation.cardRequired")),
+                        .test("iran-card", t("validation.cardInvalid"), (val) => {
+                            if (!val || val.trim() === "") return true;
+                            return isValidIranCard(val);
+                        })
+                        .optional(),
                     comments: yup.string().max(500).optional(),
                     is_primary_account: yup.boolean().default(false),
                 })
@@ -167,7 +166,7 @@ export default function BankAccountsForm() {
             branch: data.branch,
             account_number: data.account_number,
             iban_number: data.iban_number,
-            card_number: data.card_number,
+            card_number: data.card_number ?? "",
             comments: data.comments ?? "",
             is_primary_account: data.is_primary_account,
         };
