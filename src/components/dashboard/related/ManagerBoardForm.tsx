@@ -123,7 +123,15 @@ export default function ManagerBoardForm() {
                     mobile_number: yup
                         .string()
                         .required(t("validation.mobileRequired")).matches(E164_REGEX,t("validation.mobileInvalid")),
-                    email: yup.string().email(t("validation.emailInvalid")).optional(),
+                    email: yup
+                        .string()
+                        .transform((v, orig) => (orig === "" ? undefined : v))
+                        .email(t("validation.emailInvalid"))
+                        .when("position_id", {
+                            is: (pid: number | undefined) => pid !== 1 && pid !== 2,
+                            then: s => s.required(t("validation.emailRequired")),
+                            otherwise: s => s.optional(),
+                        }),
                     comments: yup
                         .string()
                         .max(500, t("validation.commentsMax"))
