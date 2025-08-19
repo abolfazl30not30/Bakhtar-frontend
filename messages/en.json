@@ -176,6 +176,7 @@
       "phoneRequired": "Phone is required",
       "mobileRequired": "Mobile number is required",
       "emailInvalid": "Invalid email address",
+      "emailRequired": "Email is required",
       "commentsMax": "Maximum 500 characters",
       "phoneInvalid": "Invalid phone number",
       "mobileInvalid": "Invalid mobile number"

@@ -177,6 +177,7 @@
       "phoneRequired": "شماره تلفن الزامی است",
       "mobileRequired": "شماره همراه الزامی است",
       "emailInvalid": "ایمیل نامعتبر است",
+      "emailRequired": "ايميل الزامی است",
       "commentsMax": "حداکثر 500 کارکتر وارد شود",
       "phoneInvalid": "شماره تلفن نا معتبر است",
       "mobileInvalid": "شماره همراه نا معتبر است"
