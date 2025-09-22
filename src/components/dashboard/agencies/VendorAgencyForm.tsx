@@ -16,6 +16,7 @@ import {
     useDeleteAgencyBrand,
     useUpdateAgencyBrand
 } from "@/hooks/agencyBrands/useAgencyBrands";
+
 import {useAgencyTypes, useBrands} from "@/hooks/lookup/useLookup";
 import {useUploadFile} from "@/hooks/fileIO/useFile";
 import {downloadFile} from "@/api/files/fileService";
@@ -74,6 +75,9 @@ export default function VendorAgencyForm() {
     const [specStd, setSpecStd] = useState<boolean | null>(
         editingVendor?.has_specific_standard ?? null
     );
+    const [historyWithBakhtar, setHistoryWithBakhtar] = useState<boolean | null>(
+        editingVendor?.has_history_with_bakhtar ?? null
+    );
 
     useEffect(() => {
         if (!editingVendor) return;
@@ -82,6 +86,7 @@ export default function VendorAgencyForm() {
         setGuarantee(editingVendor.has_guarantee);
         setWarranty(editingVendor.has_warranty);
         setSpecStd(editingVendor.has_specific_standard);
+        setHistoryWithBakhtar(editingVendor.has_history_with_bakhtar);
     }, [editingVendor]);
 
     type BoolField =
@@ -89,7 +94,8 @@ export default function VendorAgencyForm() {
         | "has_iran_standard"
         | "has_guarantee"
         | "has_warranty"
-        | "has_specific_standard";
+        | "has_specific_standard"
+        | "has_history_with_bakhtar";
 
     const handleBoolChange = (
         field: BoolField,
@@ -366,6 +372,26 @@ export default function VendorAgencyForm() {
                                 "has_specific_standard",
                                 e.target.value,
                                 setSpecStd
+                            )
+                        }
+                    />
+                </div>
+
+                <div>
+                    <span>{t("questions.history")}</span>
+                </div>
+                <div>
+                    <Radio.Group
+                        className="radio-thick"
+                        options={yesNo}
+                        value={historyWithBakhtar}
+                        disabled={updateVendorMut.isPending}
+                        optionType="button"
+                        onChange={e =>
+                            handleBoolChange(
+                                "has_history_with_bakhtar",
+                                e.target.value,
+                                setHistoryWithBakhtar
                             )
                         }
                     />
