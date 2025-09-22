@@ -7,6 +7,10 @@
     "submitFailed" : "Final registration failed.",
     "saveMassage": "Temporary data storage was successful.",
     "logout": "Logout",
+    "confirmLogoutTitle": "Confirm logout",
+    "confirmLogoutContent": "Are you sure you want to log out?",
+    "yes": "Yes",
+    "no": "No",
     "steps": {
       "initialInfo": "Initial info",
       "activity":    "Business activity",
@@ -188,6 +192,9 @@
       "comments": "Comments",
       "operations": "Actions"
     },
+    "placeholderSelectBrandMulti": "Select one or more brands",
+    "toastBatchCreated": "Brands created successfully. count :",
+    "toastBatchSkipped": "This brands were skipped:",
     "placeholderSelectBrand": "Select brand",
     "manualBrand": "Brand name (if not listed)",
     "placeholderManualBrand": "Enter brand name",
@@ -234,7 +241,8 @@
       "iranStd": "Does the product have Iran standard code?",
       "guarantee": "Is there a quality guarantee for the product?",
       "warranty": "Does the product have after-sales service (warranty)?",
-      "specStd": "Is the product produced according to a specific standard?"
+      "specStd": "Is the product produced according to a specific standard?",
+      "history": "Have you previously worked with Bakhtar?"
     },
     "editModeMessage": "You are editing a record",
     "exitEdit": "Exit edit",
