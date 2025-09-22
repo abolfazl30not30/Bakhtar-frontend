@@ -188,7 +188,6 @@ export default function VendorInitialInfoForm() {
             registration_number: required(yup.string()),
             registration_date: required(yup.mixed<Dayjs>()),
             workshop_insurance_number: required(yup.string()),
-            vat_number: required(yup.string()),
             phone_number_1: required(yup.string().matches(E164_REGEX, PHONE_MSG)),
             phone_number_2: optionalPhone,
             phone_number_3: optionalPhone,
@@ -862,26 +861,26 @@ export default function VendorInitialInfoForm() {
                         </div>
 
                         {/* شماره شناسایی مالیات بر ارزش افزوده */}
-                        <div>
-                            <label className="block mb-1">{t("vatNumber")}</label>
-                            <Controller
-                                name="vat_number"
-                                control={control}
-                                render={({field, fieldState}) => (
-                                    <>
-                                        <Input
-                                            {...field}
-                                            type="number"
-                                            value={field.value ?? ""}
-                                            status={fieldState.error ? "error" : ""}
-                                        />
-                                        {fieldState.error && (
-                                            <span className="text-red-500 text-xs">{fieldState.error.message}</span>
-                                        )}
-                                    </>
-                                )}
-                            />
-                        </div>
+                        {/*<div>*/}
+                        {/*    <label className="block mb-1">{t("vatNumber")}</label>*/}
+                        {/*    <Controller*/}
+                        {/*        name="vat_number"*/}
+                        {/*        control={control}*/}
+                        {/*        render={({field, fieldState}) => (*/}
+                        {/*            <>*/}
+                        {/*                <Input*/}
+                        {/*                    {...field}*/}
+                        {/*                    type="number"*/}
+                        {/*                    value={field.value ?? ""}*/}
+                        {/*                    status={fieldState.error ? "error" : ""}*/}
+                        {/*                />*/}
+                        {/*                {fieldState.error && (*/}
+                        {/*                    <span className="text-red-500 text-xs">{fieldState.error.message}</span>*/}
+                        {/*                )}*/}
+                        {/*            </>*/}
+                        {/*        )}*/}
+                        {/*    />*/}
+                        {/*</div>*/}
 
                         {/* تلفن 1 */}
                         <div>

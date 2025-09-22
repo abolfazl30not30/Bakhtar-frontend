@@ -3,9 +3,9 @@ import {
     getSupportedBrandsByVendor,
     createSupportedBrand,
     updateSupportedBrand,
-    deleteSupportedBrand,
+    deleteSupportedBrand, createSupportedBrandsBatch,
 } from "@/api/supportedBrands/supportedBrandService";
-import { SupportedBrandPayload } from "@/types/types";
+import {SupportedBrandPayload, SupportedBrandsBatchRequest, SupportedBrandsBatchResponse} from "@/types/types";
 
 /* ---------- READ ---------- */
 
@@ -56,6 +56,16 @@ export const useDeleteSupportedBrand = () => {
             qc.invalidateQueries({
                 queryKey: ["supportedBrands", vendorId],
             });
+        },
+    });
+};
+
+export const useCreateSupportedBrandsBatch = () => {
+    const qc = useQueryClient();
+    return useMutation<SupportedBrandsBatchResponse, unknown, SupportedBrandsBatchRequest>({
+        mutationFn: (body) => createSupportedBrandsBatch(body),
+        onSuccess: (_res, body) => {
+            qc.invalidateQueries({ queryKey: ["supportedBrands", body.vendor_id] });
         },
     });
 };

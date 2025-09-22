@@ -7,6 +7,10 @@
     "submitFailed" : "ثبت نهایی انجام نشد",
     "saveMassage": "ذخیره موقت اطلاعات با موفقیت انجام شد",
     "logout": "خروج",
+    "confirmLogoutTitle": "تأیید خروج",
+    "confirmLogoutContent": "آیا برای خروج مطمئن هستید؟",
+    "yes": "بله",
+    "no": "خیر",
     "steps": {
       "initialInfo": "اطلاعات اولیه",
       "activity":    "حوزه فعالیت",
@@ -189,6 +193,9 @@
       "comments": "توضیحات",
       "operations": "عملیات"
     },
+    "placeholderSelectBrandMulti": "یک یا چند برند را انتخاب کنید",
+    "toastBatchCreated": "برندها با موفقیت اضافه شدند.تعداد :",
+    "toastBatchSkipped": "این برنده ها اضافه نشدند:",
     "placeholderSelectBrand": "انتخاب برند",
     "manualBrand": "نام برند (در صورت نبودن)",
     "placeholderManualBrand": "نام برند را وارد کنید",
@@ -209,7 +216,7 @@
     "confirmDeleteTitle": "حذف برند",
     "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
     "validation": {
-      "brandOrManual": "حداقل یکی از دو فیلد «برند» یا «نام دستی» باید پر شود"
+      "brandOrManual": "حداقل یک برند باید انتخاب شود"
     }
   },
 
@@ -236,7 +243,8 @@
       "iranStd": "آیا محصول تولیدی دارای کد استاندارد ایران می‌باشد؟",
       "guarantee": "آیا محصول دارای ضمانت‌نامه کیفیت (گارانتی) می‌باشد؟",
       "warranty": "آیا محصول خدمات پس از فروش (وارنتی) دارد؟",
-      "specStd": "آیا محصول بر اساس استاندارد خاصی ارائه می‌شود؟"
+      "specStd": "آیا محصول بر اساس استاندارد خاصی ارائه می‌شود؟",
+      "history": "آیا با باختر همکاری داشته اید؟"
     },
     "editModeMessage": "شما در حالت ویرایش هستید",
     "exitEdit": "خروج از ویرایش",

@@ -1,7 +1,7 @@
 import apiClient from "@/lib/apiClient";
 import {
     SupportedBrand,
-    SupportedBrandPayload,
+    SupportedBrandPayload, SupportedBrandsBatchRequest, SupportedBrandsBatchResponse,
 } from "@/types/types";
 
 /* GET /api/v1/supported_brands/{vendor_id} */
@@ -39,6 +39,16 @@ export async function updateSupportedBrand(
 export async function deleteSupportedBrand(id: number) {
     const { data } = await apiClient.delete<void>(
         `/api/v1/supported_brands/${id}`
+    );
+    return data;
+}
+
+export async function createSupportedBrandsBatch(
+    body: SupportedBrandsBatchRequest
+): Promise<SupportedBrandsBatchResponse> {
+    const { data } = await apiClient.post<SupportedBrandsBatchResponse>(
+        "/api/v1/supported_brands/batch",
+        body
     );
     return data;
 }

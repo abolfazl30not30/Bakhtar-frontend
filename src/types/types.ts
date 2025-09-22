@@ -148,6 +148,7 @@ export interface Vendor {
     has_guarantee: boolean;
     has_warranty: boolean;
     has_specific_standard: boolean;
+    has_history_with_bakhtar:boolean;
     created_at: string;
     updated_at: string;
     user_id: number;
@@ -316,6 +317,31 @@ export interface SupportedBrandPayload
     brand_id: number;
 }
 
+export interface SupportedBrandsBatchRequest {
+    vendor_id: number;
+    brand_ids: number[];
+    comments?: string;
+}
+
+export interface SupportedBrandCreatedItem {
+    manual_brand_name: string;
+    comments: string;
+    id: number;
+    brand: LookupItem;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface SupportedBrandSkippedItem {
+    brand: SupportedBrandCreatedItem;
+    reason: string;
+}
+
+export interface SupportedBrandsBatchResponse {
+    created: SupportedBrandCreatedItem[];
+    skipped: SupportedBrandSkippedItem[];
+}
+
 /* ---------------------------------------------------------------
  *  Agency Brand
  * ------------------------------------------------------------- */
@@ -365,3 +391,53 @@ export interface SubmitCheckResponse {
     message_en: string;
     details: { key: string; message: string; message_en: string }[];
 }
+
+
+// ---------- Persons Types ---------
+
+export interface PersonProfile {
+    first_name: string;
+    last_name: string;
+    national_id: string | null;
+    mobile_number: string;
+    email: string;
+    passport_number: string | null;
+    is_profile_locked: boolean;
+    birth_date: string;
+    id: number;
+    created_at: string;
+    updated_at: string;
+    gender: LookupItem;
+    education_degree: LookupItem;
+}
+
+export interface PersonUpdatePayload {
+    first_name: string;
+    last_name: string;
+    education_degree_id: number;
+    gender_id: number;
+    national_id?: string;
+    mobile_number: string;
+    passport_number?: string;
+    email: string;
+    birth_date: string;
+}
+
+export interface PersonCreatePayload {
+    first_name: string;
+    last_name: string;
+    national_id?: string;
+    passport_number?: string;
+    mobile_number: string;
+    email: string;
+    is_profile_locked: boolean;
+    birth_date: string;
+    education_degree_id: number;
+    gender_id: number;
+}
+
+export type PersonCreateResponse = PersonProfile;
+
+export type PersonSearchRequest = | { mobile_number?: string; national_id: string; passport_number?: never } | { mobile_number?: string; national_id?: never; passport_number: string };
+
+export type PersonSearchResponse = PersonProfile;

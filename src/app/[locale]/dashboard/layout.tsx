@@ -25,6 +25,7 @@ import useBootstrapVendors from "@/hooks/useBootstrapVendors";
 import { useVendorStore } from "@/store/vendorStore";
 import { useSubmitVendor } from "@/hooks/vendors/useVendors";
 import { signOut } from "next-auth/react";
+import ConfirmLogoutModal from "@/components/common/ConfirmLogoutModal";
 
 interface detailsError{
     key:string;
@@ -49,6 +50,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
     const [errorKeys, setErrorKeys] = useState<string[]>([]);
     const [errorMap, setErrorMap] = useState<Record<string, string[]>>({});
+    const [logoutOpen, setLogoutOpen] = useState(false);
 
     const submitMut = useSubmitVendor();
     React.useEffect(() => {
@@ -120,13 +122,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {
             key: "logout",
             label: (
-                <button onClick={() => signOut({ callbackUrl: "/" })} className="w-full h-full flex items-center gap-2">
+                <button
+                    onClick={() => setLogoutOpen(true)}
+                    className="w-full h-full flex items-center gap-2"
+                >
                     <FiLogOut fontSize="1.2rem" />
                     <span>{trDash("logout")}</span>
                 </button>
             ),
             className: "!p-4 !mt-4 !border !rounded-lg !text-white hover:!bg-red-500/50 !transition-colors",
-        },
+        }
     ];
 
     /* ---------- Drawer (responsive) ---------- */
@@ -172,89 +177,100 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     };
 
     return (
-        <div dir={isRtl ? "rtl" : "ltr"} className="flex bg-gray-50">
-            {/* -------- Sidebar (desktop) -------- */}
-            <aside className="hidden lg:block w-70 p-4 flex-shrink-0">
-                <div className="shadow-lg p-4 rounded-xl bg-side-green">
-                    <div className="flex justify-center bg-white rounded-xl m-4 mb-6">
-                        <Image src="/bakhtarLogo.png" alt="Bakhtar" width={130} height={70} />
-                    </div>
-                    <Menu mode="inline" selectedKeys={[currentSlug]} className="!bg-transparent border-none" items={menuItems} />
-                </div>
-            </aside>
-
-            {/* -------- Drawer (mobile) -------- */}
-            {showDrawerBtn && (
-                <Drawer
-                    placement={isRtl ? "right" : "left"}
-                    open={open}
-                    onClose={toggleDrawer}
-                    width={250}
-                    styles={{ body: { padding: 0 } }}
-                    className="!bg-side-green"
-                >
-                    <div className="p-2 bg-side-green h-full">
+        <>
+            <div dir={isRtl ? "rtl" : "ltr"} className="flex bg-gray-50">
+                {/* -------- Sidebar (desktop) -------- */}
+                <aside className="hidden lg:block w-70 p-4 flex-shrink-0">
+                    <div className="shadow-lg p-4 rounded-xl bg-side-green">
                         <div className="flex justify-center bg-white rounded-xl m-4 mb-6">
-                            <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70} />
+                            <Image src="/bakhtarLogo.png" alt="Bakhtar" width={130} height={70} />
                         </div>
-                        <Menu mode="inline" selectedKeys={[currentSlug]} items={menuItems} className="!bg-transparent" onClick={toggleDrawer} />
+                        <Menu mode="inline" selectedKeys={[currentSlug]} className="!bg-transparent border-none" items={menuItems} />
                     </div>
-                </Drawer>
-            )}
+                </aside>
 
-            {/* -------- Main -------- */}
-            <div className={clsx("flex-1 min-w-0 p-3 md:p-8", isRtl ? "text-right" : "text-left")}>
+                {/* -------- Drawer (mobile) -------- */}
                 {showDrawerBtn && (
-                    <Button type="text" icon={<MenuOutlined className="!text-xl" />} className="lg:hidden mb-2" onClick={toggleDrawer} />
+                    <Drawer
+                        placement={isRtl ? "right" : "left"}
+                        open={open}
+                        onClose={toggleDrawer}
+                        width={250}
+                        styles={{ body: { padding: 0 } }}
+                        className="!bg-side-green"
+                    >
+                        <div className="p-2 bg-side-green h-full">
+                            <div className="flex justify-center bg-white rounded-xl m-4 mb-6">
+                                <Image src="/bakhtarLogo.png" alt="Bakhtar" width={150} height={70} />
+                            </div>
+                            <Menu mode="inline" selectedKeys={[currentSlug]} items={menuItems} className="!bg-transparent" onClick={toggleDrawer} />
+                        </div>
+                    </Drawer>
                 )}
 
-                {/* Header */}
-                <div className="flex gap-4 flex-col-reverse md:flex-row items-center justify-between mb-6">
-                    <div
-                        className={clsx(
-                            "w-full md:w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium",
-                            isRtl ? "bg-gradient-to-l" : "bg-gradient-to-r",
-                        )}
-                    >
-                        {STEPS.find((s) => s.key === currentSlug)?.label}
-                    </div>
+                {/* -------- Main -------- */}
+                <div className={clsx("flex-1 min-w-0 p-3 md:p-8", isRtl ? "text-right" : "text-left")}>
+                    {showDrawerBtn && (
+                        <Button type="text" icon={<MenuOutlined className="!text-xl" />} className="lg:hidden mb-2" onClick={toggleDrawer} />
+                    )}
 
-                    <div className="flex items-center gap-2">
-                        {/* locale picker */}
-                        <Select
-                            value={locale}
-                            onChange={changeLocale}
-                            className="w-28"
-                            options={[
-                                {
-                                    value: "fa",
-                                    label: (
-                                        <span className="flex items-center gap-1">
+                    {/* Header */}
+                    <div className="flex gap-4 flex-col-reverse md:flex-row items-center justify-between mb-6">
+                        <div
+                            className={clsx(
+                                "w-full md:w-1/3 px-6 py-2 rounded-md bg-gradient-to-l from-yellow-300 to-bg-gray-50 font-medium",
+                                isRtl ? "bg-gradient-to-l" : "bg-gradient-to-r",
+                            )}
+                        >
+                            {STEPS.find((s) => s.key === currentSlug)?.label}
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                            {/* locale picker */}
+                            <Select
+                                value={locale}
+                                onChange={changeLocale}
+                                className="w-28"
+                                options={[
+                                    {
+                                        value: "fa",
+                                        label: (
+                                            <span className="flex items-center gap-1">
                       <CountryFlag countryCode="IR" svg style={{ width: 20 }} /> FA
                     </span>
-                                    ),
-                                },
-                                {
-                                    value: "en",
-                                    label: (
-                                        <span className="flex items-center gap-1">
+                                        ),
+                                    },
+                                    {
+                                        value: "en",
+                                        label: (
+                                            <span className="flex items-center gap-1">
                       <CountryFlag countryCode="GB" svg style={{ width: 20 }} /> EN
                     </span>
-                                    ),
-                                },
-                            ]}
-                        />
+                                        ),
+                                    },
+                                ]}
+                            />
 
-                        {/* submit button */}
-                        <Button className="!bg-green-700 !text-white !rounded-md hover:!bg-green-700/90 transition" loading={submitMut.isPending} onClick={handleComplete}>
-                            {trDash("complete")}
-                        </Button>
+                            {/* submit button */}
+                            <Button className="!bg-green-700 !text-white !rounded-md hover:!bg-green-700/90 transition" loading={submitMut.isPending} onClick={handleComplete}>
+                                {trDash("complete")}
+                            </Button>
+                        </div>
                     </div>
-                </div>
 
-                {/* page content */}
-                <div className="bg-white rounded-lg shadow p-6">{children}</div>
+                    {/* page content */}
+                    <div className="bg-white rounded-lg shadow p-6">{children}</div>
+                </div>
             </div>
-        </div>
+            <ConfirmLogoutModal
+                open={logoutOpen}
+                onCancel={() => setLogoutOpen(false)}
+                onConfirm={() => {
+                    setLogoutOpen(false);
+                    signOut({ callbackUrl: "/" });
+                }}
+                confirmLoading={false}
+            />
+        </>
     );
 }
