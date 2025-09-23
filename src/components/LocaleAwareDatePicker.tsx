@@ -16,12 +16,14 @@ export interface LDatePickerProps {
     value?: Dayjs | null;
     onChange?: (d: Dayjs | null) => void;
     status?: StatusType;
+    disabled?:boolean;
 }
 
 export default function LocaleAwareDatePicker({
                                                   value = null,
                                                   onChange,
                                                   status,
+                                                  disabled
                                               }: LDatePickerProps) {
 
     const locale = useLocale() as "fa" | "en";
@@ -40,6 +42,7 @@ export default function LocaleAwareDatePicker({
         <ConfigProvider locale={config} direction={locale === "fa" ? "rtl" : "ltr"}>
             {locale === "fa" && <JalaliLocaleListener />}
             <Picker
+                disabled={disabled}
                 value={value as unknown}
                 onChange={onChange}
                 format={format}
