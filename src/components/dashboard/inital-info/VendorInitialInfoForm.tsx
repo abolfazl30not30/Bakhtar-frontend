@@ -13,8 +13,6 @@ import { useVendorStore } from "@/store/vendorStore";
 import { E164_REGEX } from "@/utils/validators";
 import { useRouter } from "next/navigation";
 import {
-    useEducationDegrees,
-    useGenders,
     useLegalEntityTypes,
     useVendorCategories,
     useVendorTitles,
@@ -132,10 +130,8 @@ export default function VendorInitialInfoForm() {
     const editingVendor = vendors.length > 0 ? vendors[0] : null;
 
     /* ---------- lookups ---------- */
-    const { data: genderOpts = [], isLoading: gL } = useGenders();
     const { data: vendorTitleOpts = [], isLoading: tL } = useVendorTitles();
     const { data: vendorCategoryOpts = [], isLoading: cL } = useVendorCategories();
-    const { data: educationDegreeOpts = [], isLoading: eL } = useEducationDegrees();
     const { data: legalEntityOpts = [], isLoading: lL } = useLegalEntityTypes();
 
     const renderOptions = (list?: LookupItem[]) =>
@@ -416,7 +412,9 @@ export default function VendorInitialInfoForm() {
                         <Controller
                             name="person_id"
                             control={control}
-                            render={() => null}
+                            render={({ field }) => (
+                                <input type="hidden" {...field} value={field.value ?? ""} />
+                            )}
                         />
 
                         <div className="flex items-center justify-between mb-2">
