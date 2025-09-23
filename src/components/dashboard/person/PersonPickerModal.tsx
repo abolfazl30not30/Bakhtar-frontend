@@ -421,13 +421,6 @@ export default function PersonPickerModal({
                         showIcon
                         className="!mb-2"
                         message={apiError.fa || apiError.en || t("errors.unknown")}
-                        description={
-                            apiError.code ? (
-                                <span className="text-xs">
-                  {t("errors.code")}: {apiError.code}
-                </span>
-                            ) : undefined
-                        }
                     />
                 )}
 
