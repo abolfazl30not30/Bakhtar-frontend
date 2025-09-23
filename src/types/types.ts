@@ -232,35 +232,6 @@ export interface AddressPayload
     city_id: number;
 }
 export type AddressPayloadPartial = Partial<AddressPayload>;
-/* ---------------------------------------------------------------
- *  Staff
- * ------------------------------------------------------------- */
-export interface Staff {
-    id: number;
-    first_name: string;
-    last_name: string;
-    national_id: string;
-    passport_number: string;
-    phone_number: string;
-    mobile_number: string;
-    email: string;
-    comments: string;
-    gender: LookupItem;
-    education_degree: LookupItem;
-    position: LookupItem;
-}
-
-/** دادهٔ POST / PUT */
-export interface StaffPayload
-    extends Omit<
-        Staff,
-        "id" | "gender" | "education_degree" | "position"
-        > {
-    vendor_id: number;
-    gender_id?: number;
-    education_degree_id: number;
-    position_id: number;
-}
 
 /* ---------------------------------------------------------------
  *  Bank Information
@@ -441,3 +412,35 @@ export type PersonCreateResponse = PersonProfile;
 export type PersonSearchRequest = | { mobile_number?: string; national_id: string; passport_number?: never } | { mobile_number?: string; national_id?: never; passport_number: string };
 
 export type PersonSearchResponse = PersonProfile;
+
+/* ---------------------------------------------------------------
+ *  Staff (READ model)
+ *  GET /api/v1/staffs/{vendor_id}  &  responses from create/update
+ * ------------------------------------------------------------- */
+export interface Staff {
+    id: number;
+    phone_number: string;
+    email: string;
+    comments: string;
+    person: PersonProfile;
+    position: LookupItem;
+    created_at: string;             // ISO
+    updated_at: string;             // ISO
+}
+
+/* ---------------------------------------------------------------
+ *  Staff Payloads (CREATE / UPDATE)
+ *  POST /api/v1/staffs
+ *  PUT  /api/v1/staffs/{id}
+ * ------------------------------------------------------------- */
+export interface StaffCreatePayload {
+    phone_number: string;
+    email: string;
+    comments: string;
+    vendor_id: number;
+    person_id: number;
+    position_id: number;
+}
+
+/* اگر بک‌اند برای PUT هم همین اسکیمای ساخت را می‌خواهد: */
+export type StaffUpdatePayload = StaffCreatePayload;

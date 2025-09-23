@@ -1,5 +1,5 @@
 import apiClient from "@/lib/apiClient";
-import { Staff, StaffPayload } from "@/types/types";
+import { Staff, StaffCreatePayload, StaffUpdatePayload } from "@/types/types";
 
 /* لیست کارکنان یک وندور ─ GET /api/v1/staffs/{vendor_id} */
 export async function getStaffsByVendor(vendorId: number): Promise<Staff[]> {
@@ -8,13 +8,13 @@ export async function getStaffsByVendor(vendorId: number): Promise<Staff[]> {
 }
 
 /* ایجاد کارمند ─ POST /api/v1/staffs */
-export async function createStaff(body: StaffPayload) {
+export async function createStaff(body: StaffCreatePayload) {
     const { data } = await apiClient.post<Staff>("/api/v1/staffs", body);
     return data;
 }
 
 /* ویرایش کارمند ─ PUT /api/v1/staffs/{id} */
-export async function updateStaff(id: number, body: StaffPayload) {
+export async function updateStaff(id: number, body: StaffUpdatePayload) {
     const { data } = await apiClient.put<Staff>(`/api/v1/staffs/${id}`, body);
     return data;
 }

@@ -153,6 +153,10 @@
       "mobile": "شماره همراه",
       "operations": "عملیات"
     },
+    "pickPersonTitle": "ثبت اطلاعات شخص",
+    "pickPersonBtn": "افزودن شخص",
+    "noPersonSelected": "هیچ شخصی ثبت نشده است.",
+    "pleasePickPerson": "ابتدا اطلاعات شخص را ثبت نمایید",
     "nationalId": "کد ملی",
     "passportNumber": "شماره پاسپورت",
     "email": "ایمیل",
@@ -384,5 +388,73 @@
   "conformDeleteModal": {
     "yes" : "بله حذف شود",
     "no" : "خير"
+  },
+  "personPicker": {
+    "mustSelectPerson": "ابتدا یک شخص را انتخاب کنید.",
+    "title": "افزودن شخص",
+    "search": {
+      "title": "جستجوی شخص"
+    },
+    "create": {
+      "title": "اطلاعات شخص "
+    },
+    "result": {
+      "title": "نتیجه جستجو",
+      "empty": "نتیجه‌ای برای نمایش نیست.",
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "mobile": "موبایل",
+      "email": "ایمیل",
+      "nationalOrPassport": "کدملی/پاسپورت",
+      "gender": "جنسیت",
+      "education": "مدرک تحصیلی"
+    },
+    "fields": {
+      "nationalId": "کدملی",
+      "passportNumber": "شماره پاسپورت",
+      "mobile": "شماره موبایل",
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "email": "ایمیل",
+      "birthDateIso": "تاریخ تولد ",
+      "educationDegree": "مدرک تحصیلی",
+      "gender": "جنسیت",
+      "profileLocked": "قفل بودن پروفایل"
+    },
+    "placeholder": {
+      "select": "انتخاب کنید"
+    },
+    "actions": {
+      "search": "جستجو",
+      "reset": "ریست",
+      "selectPerson": "انتخاب شخص",
+      "showCreate": "افزودن شخص",
+      "hideCreate": "بستن فرم افزودن",
+      "create": "ایجاد"
+    },
+    "options": {
+      "yes": "بله",
+      "no": "خیر"
+    },
+    "validation": {
+      "mobileRequired": "شماره موبایل الزامی است.",
+      "mobileInvalid": "فرمت موبایل نامعتبر است (E.164).",
+      "nationalOrIgnore": "کدملی را وارد کنید.",
+      "passportOrIgnore": "شماره پاسپورت را وارد کنید.",
+      "firstNameRequired": "نام الزامی است.",
+      "lastNameRequired": "نام خانوادگی الزامی است.",
+      "emailRequired": "ایمیل الزامی است.",
+      "emailInvalid": "ایمیل نامعتبر است.",
+      "birthRequired": "تاریخ تولد الزامی است.",
+      "educationDegreeRequired": "مدرک تحصیلی الزامی است.",
+      "genderRequired": "جنسیت الزامی است.",
+      "nationalIdRequired": "کدملی الزامی است.",
+      "nationalIdDigits": "کدملی معتبر نیست.",
+      "passportRequired": "شماره پاسپورت الزامی است."
+    },
+    "errors": {
+      "unknown": "خطای ناشناخته رخ داد.",
+      "code": "کد خطا"
+    }
   }
 }

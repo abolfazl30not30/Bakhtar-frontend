@@ -142,6 +142,10 @@
     "vendorType": "Vendor Type"
   },
   "staff": {
+    "pickPersonTitle": "Register person information",
+    "pickPersonBtn": "Add person",
+    "noPersonSelected": "No person has been registered.",
+    "pleasePickPerson": "Please register the person's information first.",
     "table": {
       "position": "Position",
       "firstName": "First name",
@@ -381,5 +385,73 @@
   "conformDeleteModal": {
     "yes" : "Yes",
     "no" : "No"
+  },
+  "personPicker": {
+    "mustSelectPerson": "Please select a person first.",
+    "title": "Search / Add Person",
+    "search": {
+      "title": "Search Person"
+    },
+    "create": {
+      "title": "Add New Person"
+    },
+    "result": {
+      "title": "Search Result",
+      "empty": "There is no result to display.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "mobile": "Mobile",
+      "email": "Email",
+      "nationalOrPassport": "National ID / Passport",
+      "gender": "Gender",
+      "education": "Education degree"
+    },
+    "fields": {
+      "nationalId": "National ID",
+      "passportNumber": "Passport number",
+      "mobile": "Mobile number",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "birthDateIso": "Birth date",
+      "educationDegree": "Education degree",
+      "gender": "Gender",
+      "profileLocked": "Profile locked"
+    },
+    "placeholder": {
+      "select": "Select"
+    },
+    "actions": {
+      "search": "Search",
+      "reset": "Reset",
+      "selectPerson": "Select person",
+      "showCreate": "Add person",
+      "hideCreate": "Close create form",
+      "create": "Create"
+    },
+    "options": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "validation": {
+      "mobileRequired": "Mobile number is required.",
+      "mobileInvalid": "Invalid mobile format (E.164).",
+      "nationalOrIgnore": "Please enter the national ID.",
+      "passportOrIgnore": "Please enter the passport number.",
+      "firstNameRequired": "First name is required.",
+      "lastNameRequired": "Last name is required.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Invalid email address.",
+      "birthRequired": "Birth date is required.",
+      "educationDegreeRequired": "Education degree is required.",
+      "genderRequired": "Gender is required.",
+      "nationalIdRequired": "National ID is required.",
+      "nationalIdDigits": "National ID is not valid.",
+      "passportRequired": "Passport number is required."
+    },
+    "errors": {
+      "unknown": "An unknown error occurred.",
+      "code": "Error code"
+    }
   }
 }

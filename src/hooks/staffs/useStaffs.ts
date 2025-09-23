@@ -5,10 +5,9 @@ import {
     updateStaff,
     deleteStaff,
 } from "@/api/staffs/staffService";
-import { StaffPayload } from "@/types/types";
+import { StaffCreatePayload, StaffUpdatePayload } from "@/types/types";
 
 /* ---------- READ ---------- */
-
 export const useStaffs = (vendorId: number | undefined) =>
     useQuery({
         queryKey: ["staffs", vendorId],
@@ -17,11 +16,10 @@ export const useStaffs = (vendorId: number | undefined) =>
     });
 
 /* ---------- CREATE ---------- */
-
 export const useCreateStaff = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: (body: StaffPayload) => createStaff(body),
+        mutationFn: (body: StaffCreatePayload) => createStaff(body),
         onSuccess: (_res, body) => {
             qc.invalidateQueries({ queryKey: ["staffs", body.vendor_id] });
         },
@@ -29,11 +27,10 @@ export const useCreateStaff = () => {
 };
 
 /* ---------- UPDATE ---------- */
-
 export const useUpdateStaff = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, body }: { id: number; body: StaffPayload }) =>
+        mutationFn: ({ id, body }: { id: number; body: StaffUpdatePayload }) =>
             updateStaff(id, body),
         onSuccess: (_res, { body }) => {
             qc.invalidateQueries({ queryKey: ["staffs", body.vendor_id] });
@@ -42,7 +39,6 @@ export const useUpdateStaff = () => {
 };
 
 /* ---------- DELETE ---------- */
-
 export const useDeleteStaff = () => {
     const qc = useQueryClient();
     return useMutation({
