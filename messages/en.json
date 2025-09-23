@@ -52,6 +52,10 @@
     "errorOtpInvalid": "Invalid OTP code"
   },
   "initial": {
+    "pickPersonTitle": "Register person information",
+    "pickPersonBtn": "Add person",
+    "noPersonSelected": "No person has been registered.",
+    "pleasePickPerson": "Please register the person's information first.",
     "legalEntity": "Supplier legal entity",
     "title": "Title",
     "companyType": "Company Type",

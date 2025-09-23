@@ -119,7 +119,45 @@ export interface CityItem extends Omit<CountryItem, "full_name"> {
 
 export interface Vendor {
     id: number;
-    national_id: string;
+    national_id_code: string;
+    company_name: string;
+    company_english_name: string;
+    trade_name: string;
+    license_number: string;
+    tax_registration_number: string;
+    economic_code: string;
+    registration_number: string;
+    registration_date: string;        // ISO datetime
+    workshop_insurance_number: string;
+    vat_number: string;
+    mobile_number: string;
+    phone_number_1: string;
+    phone_number_2: string;
+    phone_number_3: string;
+    fax: string;
+    website: string;
+    email: string;
+    comments: string;
+    has_iso_certification: boolean;
+    has_iran_standard: boolean;
+    has_guarantee: boolean;
+    has_warranty: boolean;
+    has_specific_standard: boolean;
+    has_history_with_bakhtar: boolean;
+    created_at: string;
+    updated_at: string;
+    user_id: number;
+
+    vendor_category: LookupItem;
+    vendor_type: LookupItem;
+    vendor_title: LookupItem;
+    legal_entity_type: LookupItem;
+
+    person: PersonProfile;
+}
+
+export interface VendorCreatePayload {
+    national_id_code: string;
     company_name: string;
     company_english_name: string;
     trade_name: string;
@@ -130,15 +168,10 @@ export interface Vendor {
     registration_date: string;
     workshop_insurance_number: string;
     vat_number: string;
-    national_id_code: string;
-    first_name: string;
-    last_name: string;
-    birth_date: string;
-    passport_number: string;
+    mobile_number: string;
     phone_number_1: string;
     phone_number_2: string;
     phone_number_3: string;
-    mobile_number: string;
     fax: string;
     website: string;
     email: string;
@@ -148,39 +181,13 @@ export interface Vendor {
     has_guarantee: boolean;
     has_warranty: boolean;
     has_specific_standard: boolean;
-    has_history_with_bakhtar:boolean;
-    created_at: string;
-    updated_at: string;
-    user_id: number;
-    gender: LookupItem;
-    vendor_category: LookupItem;
-    vendor_title: LookupItem;
-    education_degree: LookupItem;
-    legal_entity_type: LookupItem;
-    vendor_type:LookupItem;
-}
+    has_history_with_bakhtar: boolean;
 
-
-export interface VendorCreatePayload
-    extends Omit<
-        Vendor,
-        | "id"
-        | "created_at"
-        | "updated_at"
-        | "user_id"
-        | "gender"
-        | "vendor_category"
-        | "vendor_title"
-        | "education_degree"
-        | "legal_entity_type"
-        | "vendor_type"
-        > {
-    gender_id: number;
+    person_id: number;
     vendor_category_id: number;
     vendor_title_id: number;
-    education_degree_id: number;
     legal_entity_type_id: number;
-    vendor_type_id:number;
+    vendor_type_id: number;
 }
 
 export type VendorPayload = Partial<VendorCreatePayload>;
@@ -442,5 +449,4 @@ export interface StaffCreatePayload {
     position_id: number;
 }
 
-/* اگر بک‌اند برای PUT هم همین اسکیمای ساخت را می‌خواهد: */
 export type StaffUpdatePayload = StaffCreatePayload;

@@ -52,6 +52,10 @@
     "errorOtpInvalid": "کد یکبار مصرف نامعتبر است"
   },
   "initial": {
+    "pickPersonTitle": "ثبت اطلاعات شخص",
+    "pickPersonBtn": "افزودن شخص",
+    "noPersonSelected": "هیچ شخصی ثبت نشده است.",
+    "pleasePickPerson": "ابتدا اطلاعات شخص را ثبت نمایید",
     "legalEntity": "شخصیت تأمین‌کننده",
     "title": "عنوان",
     "companyName": "نام شرکت",
