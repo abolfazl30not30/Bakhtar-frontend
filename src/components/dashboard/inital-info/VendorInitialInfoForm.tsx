@@ -287,7 +287,7 @@ export default function VendorInitialInfoForm() {
                             setPersonError(null);
                         }}/>
                 </div>
-                <div className="mr-10 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm">
+                <div className="mr-0 md:mr-10 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm">
                     <div>
                         <strong>{tPicker("result.firstName")}:</strong> {selectedPerson.first_name}
                     </div>
