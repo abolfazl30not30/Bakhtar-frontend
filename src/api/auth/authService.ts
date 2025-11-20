@@ -1,6 +1,6 @@
 // src/api/auth/authService.ts
 import apiClient from "@/lib/apiClient";
-import {CaptchaKey, LoginPayload, LoginResponse, SendCodePayload} from "@/types/types";
+import {AuthMeResponse, CaptchaKey, LoginPayload, LoginResponse, SendCodePayload} from "@/types/types";
 
 
 export async function getCaptchaKey() {
@@ -31,3 +31,9 @@ export async function login(body: LoginPayload) {
     });
     return data;
 }
+
+export async function getMe(): Promise<AuthMeResponse> {
+    const { data } = await apiClient.get<AuthMeResponse>("/api/v1/auth/me");
+    return data;
+}
+

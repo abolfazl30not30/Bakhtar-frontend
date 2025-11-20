@@ -1,4 +1,4 @@
-// src/app/[locale]/auth/page.tsx
+// src/app/[locale]/page.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -25,6 +25,9 @@ import {
 } from '@/hooks/useAuth';
 import CaptchaField from '@/components/auth/CaptchaField';
 import { toastSuccess } from '@/lib/toast';
+import { useQueryClient } from "@tanstack/react-query";
+import { getMe } from "@/api/auth/authService";
+import type { AuthMeResponse } from "@/types/types";
 
 // Form data types
 interface EmailForm {
@@ -44,6 +47,7 @@ export default function AuthPage() {
     const locale = useLocale() as 'fa' | 'en';
     const router = useRouter();
     const pathname = usePathname();
+    const queryClient = useQueryClient();
     const changeLocale = (l: 'fa' | 'en') =>
         router.replace(pathname, { locale: l });
 
@@ -164,13 +168,53 @@ export default function AuthPage() {
     const onEmailLogin = handleEmailSubmit((d) =>
         otpLogin.mutate(
             { email: d.email, otp: d.otp },
-            { onSuccess: () => router.push(`${locale}/dashboard`) }
+            {
+                onSuccess: async () => {
+                    try {
+                        const me = await queryClient.fetchQuery<AuthMeResponse>({
+                            queryKey: ["me"],
+                            queryFn: getMe,
+                        });
+
+                        const hasRoles = me.roles && me.roles.length > 0;
+
+                        router.push(
+                            hasRoles
+                                ? `${locale}/admin/dashboard`
+                                : `${locale}/dashboard`
+                        );
+                    } catch (e) {
+                        router.push(`${locale}/dashboard`);
+                    }
+                },
+            }
         )
     );
+
+
     const onPhoneLogin = handlePhoneSubmit((d) =>
         otpLogin.mutate(
             { phonenumber: d.phone, otp: d.otpPhone },
-            { onSuccess: () => router.push(`${locale}/dashboard`) }
+            {
+                onSuccess: async () => {
+                    try {
+                        const me = await queryClient.fetchQuery<AuthMeResponse>({
+                            queryKey: ["me"],
+                            queryFn: getMe,
+                        });
+
+                        const hasRoles = me.roles && me.roles.length > 0;
+
+                        router.push(
+                            hasRoles
+                                ? `${locale}/admin/dashboard`
+                                : `${locale}/dashboard`
+                        );
+                    } catch (e) {
+                        router.push(`${locale}/dashboard`);
+                    }
+                },
+            }
         )
     );
 

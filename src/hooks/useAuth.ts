@@ -5,10 +5,10 @@ import {
     sendMobileCreate,
     sendEmailCreate,
     login,
-    getCaptchaBlob
+    getCaptchaBlob, getMe
 } from "@/api/auth/authService";
 import { signIn } from "next-auth/react";
-import {CaptchaKey, LoginPayload, LoginResponse, SendCodePayload} from "@/types/types";
+import {AuthMeResponse, CaptchaKey, LoginPayload, LoginResponse, SendCodePayload} from "@/types/types";
 import React from "react";
 
 export function useCaptcha() {
@@ -41,6 +41,14 @@ export function useCaptchaImage(captchaKey: string | undefined) {
     return queryResult;
 }
 
+export function useMe() {
+    return useQuery<AuthMeResponse, Error>({
+        queryKey: ["me"],
+        queryFn: getMe,
+        staleTime: 5 * 60 * 1000,
+    });
+}
+
 export function useSendMobileCode() {
     return useMutation({
         mutationFn: (body: SendCodePayload) => sendMobileCreate(body),
@@ -58,13 +66,13 @@ export function useOtpLogin() {
     return useMutation<LoginResponse, Error, LoginPayload>({
         mutationFn: (body) => login(body),
         onSuccess: async (res, variables) => {
-            /* pump token into next-auth */
             await signIn("credentials", {
                 redirect: false,
                 ...variables,
                 accessToken: res.access_token,
             });
-            qc.invalidateQueries({ queryKey: ["profile"] });
+            qc.invalidateQueries({ queryKey: ["me"] });
         },
     });
 }
+

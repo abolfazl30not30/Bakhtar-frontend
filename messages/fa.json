@@ -460,5 +460,20 @@
       "unknown": "خطای ناشناخته رخ داد.",
       "code": "کد خطا"
     }
+  },
+  "admin": {
+    "sidebar": {
+      "inbox": "کارتابل",
+      "basicInfo": "اطلاعات پایه",
+      "persons": "اشخاص",
+      "companies": "اطلاعات شرکت ها",
+      "searchProductGroup": "سرچ گروه کالایی"
+    },
+    "user": {
+      "noRole": "بدون نقش"
+    },
+    "userMenu": {
+      "logout": "خروج"
+    }
   }
 }

@@ -457,5 +457,20 @@
       "unknown": "An unknown error occurred.",
       "code": "Error code"
     }
+  },
+  "admin": {
+    "sidebar": {
+      "inbox": "Inbox",
+      "basicInfo": "Basic info",
+      "persons": "Persons",
+      "companies": "Companies",
+      "searchProductGroup": "Search product group"
+    },
+    "user": {
+      "noRole": "No role"
+    },
+    "userMenu": {
+      "logout": "Logout"
+    }
   }
 }

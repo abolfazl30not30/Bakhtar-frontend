@@ -450,3 +450,17 @@ export interface StaffCreatePayload {
 }
 
 export type StaffUpdatePayload = StaffCreatePayload;
+
+export interface RoleType extends LookupItem {
+    description: string | null;
+}
+
+export interface UserRole {
+    role_type: RoleType;
+}
+
+export interface AuthMeResponse {
+    id: number;
+    is_banned: boolean;
+    roles: UserRole[];
+}
