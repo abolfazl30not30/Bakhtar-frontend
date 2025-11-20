@@ -10,7 +10,7 @@ import {
     AiOutlineFileText,
     AiOutlineTeam,
     AiOutlineHome,
-    AiOutlineSearch, AiOutlineUser,
+    AiOutlineSearch,
 } from "react-icons/ai";
 import { IoChevronDownSharp } from "react-icons/io5";
 import { Button, Drawer, Menu, Select, Dropdown } from "antd";

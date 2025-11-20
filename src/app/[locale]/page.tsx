@@ -183,7 +183,7 @@ export default function AuthPage() {
                                 ? `${locale}/admin/dashboard`
                                 : `${locale}/dashboard`
                         );
-                    } catch (e) {
+                    } catch{
                         router.push(`${locale}/dashboard`);
                     }
                 },
@@ -210,7 +210,7 @@ export default function AuthPage() {
                                 ? `${locale}/admin/dashboard`
                                 : `${locale}/dashboard`
                         );
-                    } catch (e) {
+                    } catch  {
                         router.push(`${locale}/dashboard`);
                     }
                 },
