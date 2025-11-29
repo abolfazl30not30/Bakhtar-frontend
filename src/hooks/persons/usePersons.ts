@@ -1,20 +1,27 @@
+// src/hooks/persons/usePersons.ts
+
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
     getMyProfile,
     updateMyProfile,
     searchPerson,
     createPerson,
+    searchPersonCartable,
 } from "@/api/persons/personService";
 import {
     PersonUpdatePayload,
     PersonSearchRequest,
     PersonSearchResponse,
     PersonCreatePayload,
+    PersonCreateResponse,
+    PersonProfile,
+    PersonCartableSearchRequest,
+    PersonCartableSearchResponse,
 } from "@/types/types";
 
 /* ---------- READ: my profile ---------- */
 export const useProfile = () =>
-    useQuery({
+    useQuery<PersonProfile>({
         queryKey: ["profile"],
         queryFn: () => getMyProfile(),
     });
@@ -22,8 +29,8 @@ export const useProfile = () =>
 /* ---------- UPDATE: my profile ---------- */
 export const useUpdateProfile = () => {
     const qc = useQueryClient();
-    return useMutation({
-        mutationFn: (body: PersonUpdatePayload) => updateMyProfile(body),
+    return useMutation<PersonProfile, unknown, PersonUpdatePayload>({
+        mutationFn: (body) => updateMyProfile(body),
         onSuccess: () => {
             qc.invalidateQueries({ queryKey: ["profile"] });
         },
@@ -39,10 +46,21 @@ export const useSearchPerson = () =>
 /* ---------- CREATE: person ---------- */
 export const useCreatePerson = () => {
     const qc = useQueryClient();
-    return useMutation({
-        mutationFn: (body: PersonCreatePayload) => createPerson(body),
+    return useMutation<PersonCreateResponse, unknown, PersonCreatePayload>({
+        mutationFn: (body) => createPerson(body),
         onSuccess: () => {
+            // بسته به منطق خودت می‌تونی keyها رو تغییر بدی
             qc.invalidateQueries({ queryKey: ["profile"] });
         },
     });
 };
+
+/* ---------- SEARCH: person cartable (imperative) ---------- */
+export const useSearchPersonCartable = () =>
+    useMutation<
+        PersonCartableSearchResponse,
+        unknown,
+        PersonCartableSearchRequest
+    >({
+        mutationFn: (req) => searchPersonCartable(req),
+    });

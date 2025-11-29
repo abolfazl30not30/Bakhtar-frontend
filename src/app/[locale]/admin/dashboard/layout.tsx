@@ -71,7 +71,7 @@ export default function AdminDashboardLayout({
                                                  children,
                                              }: AdminDashboardLayoutProps) {
     const locale = useLocale();
-    const t = useTranslations("admin"); // 👈 namespace: admin
+    const t = useTranslations("admin");
     const isRtl = locale === "fa";
     const pathname = usePathname();
     const router = useRouter();
@@ -322,7 +322,7 @@ export default function AdminDashboardLayout({
                     </header>
 
                     {/* ====== Content ====== */}
-                    <section className="flex-1 mt-2">
+                    <section className="flex-1 min-w-0 mt-2">
                         <div className="bg-white rounded-lg shadow p-4 md:p-6">
                             {children}
                         </div>

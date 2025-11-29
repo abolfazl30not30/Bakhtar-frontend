@@ -472,5 +472,192 @@
     "userMenu": {
       "logout": "Logout"
     }
+  },
+  "adminBaseInfo": {
+    "sidebar": {
+      "title": "Base information list",
+      "unknown": "Base information"
+    },
+    "lookupNames": {
+      "legalEntityTypes": "Legal entity types",
+      "activityTypes": "Activity types",
+      "generalActivities": "General activities",
+      "specificActivities": "Specific activities",
+      "countries": "Countries",
+      "provinces": "Provinces",
+      "cities": "Cities",
+      "vendorCategories": "Vendor categories",
+      "vendorTitles": "Vendor titles",
+      "vendorTypes": "Vendor types",
+      "addressTypes": "Address types",
+      "genders": "Genders",
+      "educationDegrees": "Education degrees",
+      "staffPositions": "Staff positions",
+      "agencyTypes": "Agency types",
+      "documentTypes": "Document types",
+      "brands": "Brands",
+      "banks": "Banks"
+    },
+    "actions": {
+      "add": "Add",
+      "save": "Save",
+      "create": "Create",
+      "cancel": "Cancel"
+    },
+    "table": {
+      "fetchError": "Failed to fetch data.",
+      "empty": "No data to display.",
+      "columns": {
+        "id": "ID",
+        "titleFa": "Title (FA)",
+        "titleEn": "Title (EN)",
+        "actions": "Actions",
+        "isBrandRequired": "Brand required",
+        "activityType": "Activity type",
+        "generalActivity": "General activity",
+        "code": "Code",
+        "nameFa": "Name (FA)",
+        "fullNameFa": "Full name (FA)",
+        "fullNameEn": "Full name (EN)",
+        "country": "Country",
+        "province": "Province",
+        "isLegalEntity": "Legal entity",
+        "isDomestic": "Domestic",
+        "isStore": "Is store"
+      }
+    },
+    "toast": {
+      "createSuccess": "Record created successfully.",
+      "editSuccess": "Record updated successfully."
+    },
+    "delete": {
+      "title": "Delete record",
+      "content": "Are you sure you want to delete this record?",
+      "success": "Record deleted successfully."
+    },
+    "filters": {
+      "selectActivityType": "Please select an activity type.",
+      "selectGeneralActivity": "Please select a general activity.",
+      "selectCountry": "Please select a country.",
+      "selectProvince": "Please select a province.",
+      "activityTypePlaceholder": "Select activity type",
+      "generalActivityPlaceholder": "Select general activity",
+      "countryPlaceholder": "Select country",
+      "provincePlaceholder": "Select province"
+    },
+    "form": {
+      "titleFa": "Title (FA)",
+      "titleEn": "Title (EN)",
+      "isLegalEntity": "Is legal entity",
+      "isDomestic": "Is domestic",
+      "isStore": "Is store",
+      "isBrandRequired": "Brand selection is required",
+      "activityType": "Activity type",
+      "generalActivity": "General activity",
+      "code": "Code",
+      "nameFa": "Name (FA)",
+      "fullNameFa": "Full name (FA)",
+      "fullNameEn": "Full name (EN)",
+      "country": "Country",
+      "province": "Province"
+    },
+    "validation": {
+      "titleFaRequired": "Persian title is required.",
+      "titleEnRequired": "English title is required.",
+      "activityTypeRequired": "Activity type is required.",
+      "generalActivityRequired": "General activity is required.",
+      "codeRequired": "Code is required.",
+      "nameFaRequired": "Persian name is required.",
+      "fullNameFaRequired": "Persian full name is required.",
+      "fullNameEnRequired": "English full name is required.",
+      "countryRequired": "Country is required.",
+      "provinceRequired": "Province is required."
+    },
+    "common": {
+      "yes": "Yes",
+      "no": "No"
+    }
+  },
+  "persons": {
+    "common": {
+      "select": "Select"
+    },
+    "actions": {
+      "search": "Search"
+    },
+    "filters": {
+      "name": "Name",
+      "namePlaceholder": "Name",
+      "legalEntityType": "Legal entity type",
+      "activityType": "Activity type",
+      "generalActivity": "General activity",
+      "specificActivity": "Specific activity",
+      "vendorType": "Vendor type",
+      "position": "Position",
+      "brand": "Brand",
+      "firstName": "First name",
+      "firstNamePlaceholder": "e.g. \"John\"",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "e.g. \"Doe\"",
+      "educationDegree": "Education degree",
+      "gender": "Gender",
+      "searchText": "Search text",
+      "searchTextPlaceholder": "Mobile, email, national ID, etc.",
+      "activityComment": "Activity comment",
+      "activityCommentPlaceholder": "Comments about the activity",
+      "brandComment": "Brand comment",
+      "brandCommentPlaceholder": "Comments related to the brand",
+      "hide": "Hide filters",
+      "show": "Show filters",
+      "agencyType": "Agency Type"
+    },
+    "sort": {
+      "label": "Sort by",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "fullName": "Full name",
+      "id": "ID",
+      "asc": "Ascending",
+      "desc": "Descending",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "gender": "Gender",
+      "educationDegree": "Education Degree",
+      "vendorCompanyName": "Vendor Company Name",
+      "vendorType": "Vendor Type",
+      "legalEntityType": "Legal Entity Type",
+      "position": "Position"
+    },
+    "table": {
+      "columns": {
+        "trackingCode": "Vendor unique code",
+        "nationalId": "National ID",
+        "fullName": "Full name",
+        "position": "Position",
+        "mobile": "Mobile",
+        "email": "Email",
+        "companyName": "Company / Store name",
+        "legalEntityType": "Vendor legal entity",
+        "vendorType": "Vendor type",
+        "actions": "Actions",
+        "educationDegree": "Education degree",
+        "vendorTitle": "Vendor title",
+        "tradeName": "Trade name"
+      },
+      "actions": {
+        "viewProfile": "View profile"
+      },
+      "fetchError": "Failed to load persons data.",
+      "empty": "No records to display.",
+      "settings": {
+        "button": "Settings",
+        "title": "Table settings",
+        "columnName": "Column name",
+        "status": "Status",
+        "hide": "Hide",
+        "show": "Show",
+        "apply": "Apply changes"
+      }
+    }
   }
 }

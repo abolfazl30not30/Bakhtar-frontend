@@ -1,8 +1,8 @@
-// app/[locale]/dashboard/initial-info/page.tsx
+//src/app/[locale]/admin/dashboard/basic-info/page.tsx
+import BaseInfoPage from "@/components/admin/BaseInfo/BaseInfoPage";
 
-export default function InitialInfoPage() {
+export default function BasicInfo() {
     return (
-        <div className="text-center text-gray-500">
-        </div>
+            <BaseInfoPage/>
     );
 }

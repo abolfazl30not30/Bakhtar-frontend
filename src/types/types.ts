@@ -85,6 +85,8 @@ export interface BankAccount {
     comments?: string;
     is_primary_account: boolean;
 }
+
+
 export interface LookupItem {
     id: number;
     title: string;
@@ -104,7 +106,7 @@ export interface CountryItem {
     code: string;
     name: string;
     full_name: string;
-    en_full_name:string;
+    en_full_name: string;
 }
 
 export interface ProvinceItem extends Omit<CountryItem, "full_name"> {
@@ -116,6 +118,60 @@ export interface CityItem extends Omit<CountryItem, "full_name"> {
     full_name: string;
     province_id: number;
 }
+
+/* ---------- Lookup payloads (for create / update) ---------- */
+
+export interface ActivityTypePayload {
+    title: string;
+    en_title: string;
+    is_brand_required: boolean;
+}
+
+export interface GeneralActivityPayload {
+    title: string;
+    en_title: string;
+    activity_type_id: number;
+}
+
+export interface SpecificActivityPayload {
+    title: string;
+    en_title: string;
+    general_activity_id: number;
+}
+
+export interface CountryPayload {
+    code: string;
+    name: string;
+    full_name: string;
+    en_full_name: string;
+}
+
+export interface ProvincePayload {
+    code: string;
+    name: string;
+    full_name: string;
+    en_full_name: string;
+    country_id: number;
+}
+
+export interface CityPayload {
+    code: string;
+    name: string;
+    full_name: string;
+    en_full_name: string;
+    province_id: number;
+}
+
+export interface LegalEntityTypePayload {
+    title: string;
+    en_title: string;
+    is_legal_entity: boolean;
+    is_domestic: boolean;
+    is_store: boolean;
+}
+
+export type SimpleLookupPayload = Omit<LookupItem, "id">;
+
 
 export interface Vendor {
     id: number;
@@ -419,6 +475,132 @@ export type PersonCreateResponse = PersonProfile;
 export type PersonSearchRequest = | { mobile_number?: string; national_id: string; passport_number?: never } | { mobile_number?: string; national_id?: never; passport_number: string };
 
 export type PersonSearchResponse = PersonProfile;
+
+
+// ---------- Person cartable search ----------
+
+export type PersonCartableSortBy =
+    | "id"
+    | "first_name"
+    | "last_name"
+    | "full_name"
+    | "created_at"
+    | "updated_at"
+    | "gender"
+    | "education_degree"
+    | "vendor_company_name"
+    | "vendor_type"
+    | "legal_entity_type"
+    | "position";
+
+
+/* ---------- vendor.activities ---------- */
+
+export interface PersonCartableVendorActivity {
+    id: number;
+    filename: string;
+    comments: string;
+    activity_type: LookupItem | null;
+    general_activity: LookupItem | null;
+    specific_activity: LookupItem | null;
+    created_at: string;
+    updated_at: string;
+}
+
+/* ---------- vendor.agency_brands ---------- */
+
+export interface PersonCartableAgencyBrand {
+    id: number;
+    filename: string;
+    manual_brand_name: string;
+    start_date: string; // ISO datetime
+    end_date: string;   // ISO datetime
+    brand: LookupItem | null;
+    agency_type: LookupItem | null;
+    created_at: string;
+    updated_at: string;
+}
+
+/* ---------- vendor ---------- */
+
+export interface PersonCartableStaffVendor {
+    id: number;
+    company_name: string | null;
+    company_english_name: string | null;
+    trade_name: string | null;
+    vendor_category: LookupItem | null;
+    vendor_type: LookupItem | null;
+    vendor_title: LookupItem | null;
+    legal_entity_type: LookupItem | null;
+    agency_brands: PersonCartableAgencyBrand[];
+    activities: PersonCartableVendorActivity[];
+    tracking_code: string | null;
+}
+
+/* ---------- staff ---------- */
+
+export interface PersonCartableStaff {
+    id: number;
+    phone_number: string | null;
+    email: string | null;
+    comments: string | null;
+    position: LookupItem | null;
+    vendor: PersonCartableStaffVendor | null;
+}
+
+/* ---------- item ---------- */
+
+export interface PersonCartableItem {
+    id: number;
+    first_name: string | null;
+    last_name: string | null;
+    mobile_number: string | null;
+    email: string | null;
+    national_id: string | null;
+    passport_number: string | null;
+    education_degree: LookupItem | null;
+    staffs: PersonCartableStaff[];
+}
+
+/* ---------- request / response ---------- */
+export type SortOrder = "asc" | "desc";
+
+export type Locale = "fa" | "en";
+
+export interface PersonCartableSearchBody {
+    name?: string;
+    legal_entity_type_id?: number;
+    vendor_type_id?: number;
+    position_id?: number;
+    agency_type_id?: number;
+    search?: string;
+    first_name?: string;
+    last_name?: string;
+    activity_type_id?: number;
+    general_activity_id?: number;
+    specific_activity_id?: number;
+    activity_comment?: string;
+    brand_id?: number;
+    brand_comment?: string;
+    education_degree_id?: number;
+    gender_id?: number;
+    sort_by?: PersonCartableSortBy;
+    sort_order?: SortOrder;
+}
+
+export interface PersonCartableSearchRequest extends PersonCartableSearchBody {
+    page?: number;
+    size?: number;
+}
+
+export interface PersonCartableSearchResponse {
+    items: PersonCartableItem[];
+    total: number;
+    page: number;
+    size: number;
+    pages: number;
+}
+
 
 /* ---------------------------------------------------------------
  *  Staff (READ model)
