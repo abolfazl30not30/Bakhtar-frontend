@@ -663,5 +663,82 @@
         "apply": "اعمال تغییرات"
       }
     }
+  },
+  "companies": {
+    "common": {
+      "select": "انتخاب کنید"
+    },
+    "actions": {
+      "search": "جستجو"
+    },
+    "filters": {
+      "legalEntityType": "شخصیت حقوقی تامین کننده",
+      "activityType": "نوع فعالیت",
+      "generalActivity": "فعالیت عمومی",
+      "specificActivity": "فعالیت اختصاصی",
+      "mobile": "شماره همراه",
+      "mobilePlaceholder": "مثال: 09123456789",
+      "phone": "شماره تلفن",
+      "phonePlaceholder": "مثال: 02112345678",
+      "agencyType": "نوع نمایندگی",
+      "brand": "برند",
+      "brandComment": "توضیحات ارائه شده در برند",
+      "brandCommentPlaceholder": "توضیحات مرتبط با برند",
+      "activityComment": "توضیحات ارائه شده در حوزه فعالیت",
+      "activityCommentPlaceholder": "توضیحات ارائه‌شده در مورد حوزه فعالیت",
+      "nameSearch": "نام شرکت/نام فروشگاه/نام و نام خانوادگی/نام تجاری/نام انگلیسی شرکت",
+      "nameSearchPlaceholder": "عبارت را وارد کنید",
+      "address": "آدرس",
+      "addressPlaceholder": "آدرس را وارد کنید",
+      "otherFieldsSearch": "سایر فیلدها (شناسه ملی-کد اقتصادی-شماره بیمه کارگاه-شماره ثبت)",
+      "otherFieldsSearchPlaceholder": "عبارت را وارد کنید",
+      "hide": "بستن فیلترها",
+      "show": "باز کردن فیلترها"
+    },
+    "sort": {
+      "label": "مرتب‌سازی بر اساس",
+      "createdAt": "تاریخ ایجاد",
+      "updatedAt": "تاریخ به‌روزرسانی",
+      "trackingCode": "کد انحصاری وندور",
+      "companyName": "نام شرکت/فروشگاه",
+      "companyEnglishName": "نام انگلیسی شرکت",
+      "tradeName": "نام تجاری",
+      "legalEntityType": "شخصیت حقوقی تامین کننده",
+      "vendorTitle": "عنوان",
+      "vendorType": "نوع تامین کننده",
+      "vendorCategory": "دسته‌بندی تامین‌کننده",
+      "personFullName": "نام و نام خانوادگی",
+      "asc": "صعودی",
+      "desc": "نزولی"
+    },
+    "table": {
+      "columns": {
+        "trackingCode": "کد انحصاری وندور",
+        "legalEntityType": "شخصیت حقوقی تامین کننده",
+        "vendorTitle": "عنوان",
+        "displayName": "نام شرکت/نام و نام خانوادگی/نام فروشگاه",
+        "tradeName": "نام تجاری",
+        "country": "کشور",
+        "province": "استان",
+        "activity": "حوزه فعالیت",
+        "registrationDate": "تاریخ ثبت",
+        "updatedAt": "تاریخ آخرین ویرایش",
+        "actions": "عملیات"
+      },
+      "actions": {
+        "viewDetails": "جزئیات..."
+      },
+      "fetchError": "خطا در دریافت اطلاعات شرکت‌ها.",
+      "empty": "هیچ رکوردی برای نمایش وجود ندارد.",
+      "settings": {
+        "button": "تنظیمات",
+        "title": "تنظیمات جدول",
+        "columnName": "نام ستون",
+        "status": "حالت",
+        "hide": "عدم نمایش",
+        "show": "نمایش",
+        "apply": "اعمال تغییرات"
+      }
+    }
   }
 }

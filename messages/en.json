@@ -659,5 +659,82 @@
         "apply": "Apply changes"
       }
     }
+  },
+  "companies": {
+    "common": {
+      "select": "Select"
+    },
+    "actions": {
+      "search": "Search"
+    },
+    "filters": {
+      "legalEntityType": "Vendor legal entity",
+      "activityType": "Activity type",
+      "generalActivity": "General activity",
+      "specificActivity": "Specific activity",
+      "mobile": "Mobile",
+      "mobilePlaceholder": "e.g. 09123456789",
+      "phone": "Phone",
+      "phonePlaceholder": "e.g. 02112345678",
+      "agencyType": "Agency type",
+      "brand": "Brand",
+      "brandComment": "Brand comment",
+      "brandCommentPlaceholder": "Comments related to the brand",
+      "activityComment": "Activity comment",
+      "activityCommentPlaceholder": "Comments about the activity",
+      "nameSearch": "Company/Store/Full name/Trade name/Company English name",
+      "nameSearchPlaceholder": "Enter search text",
+      "address": "Address",
+      "addressPlaceholder": "Enter address",
+      "otherFieldsSearch": "Other fields (National ID / Economic code / Workshop insurance / Registration no.)",
+      "otherFieldsSearchPlaceholder": "Enter search text",
+      "hide": "Hide filters",
+      "show": "Show filters"
+    },
+    "sort": {
+      "label": "Sort by",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "trackingCode": "Vendor unique code",
+      "companyName": "Company / Store name",
+      "companyEnglishName": "Company name (English)",
+      "tradeName": "Trade name",
+      "legalEntityType": "Vendor legal entity",
+      "vendorTitle": "Vendor title",
+      "vendorType": "Vendor type",
+      "vendorCategory": "Vendor category",
+      "personFullName": "Full name",
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "table": {
+      "columns": {
+        "trackingCode": "Vendor unique code",
+        "legalEntityType": "Vendor legal entity",
+        "vendorTitle": "Vendor title",
+        "displayName": "Company / Full name / Store name",
+        "tradeName": "Trade name",
+        "country": "Country",
+        "province": "Province",
+        "activity": "Activity",
+        "registrationDate": "Registration date",
+        "updatedAt": "Last updated",
+        "actions": "Actions"
+      },
+      "actions": {
+        "viewDetails": "Details..."
+      },
+      "fetchError": "Failed to load companies data.",
+      "empty": "No records to display.",
+      "settings": {
+        "button": "Settings",
+        "title": "Table settings",
+        "columnName": "Column name",
+        "status": "Status",
+        "hide": "Hide",
+        "show": "Show",
+        "apply": "Apply changes"
+      }
+    }
   }
 }

@@ -601,6 +601,172 @@ export interface PersonCartableSearchResponse {
     pages: number;
 }
 
+// ---------- Vendor cartable search ----------
+
+export type VendorCartableSortBy =
+    | "id"
+    | "created_at"
+    | "updated_at"
+    | "tracking_code"
+    | "company_name"
+    | "company_english_name"
+    | "trade_name"
+    | "legal_entity_type"
+    | "vendor_category"
+    | "vendor_type"
+    | "vendor_title"
+    | "person_first_name"
+    | "person_last_name"
+    | "person_full_name";
+
+export interface VendorCartableSearchBody {
+    legal_entity_type_id?: number;
+    activity_type_id?: number;
+    general_activity_id?: number;
+    specific_activity_id?: number;
+    activity_comment?: string;
+
+    agency_type_id?: number;
+    brand_id?: number;
+    brand_comment?: string;
+
+    address_type_id?: number;
+    country_id?: number;
+    province_id?: number;
+    city_id?: number;
+    address?: string;
+
+    phone_number?: string;
+    mobile_number?: string;
+
+    name_search?: string;
+    other_fields_search?: string;
+
+    sort_by?: VendorCartableSortBy;
+    sort_order?: SortOrder;
+}
+
+export interface VendorCartableSearchRequest extends VendorCartableSearchBody {
+    page?: number;
+    size?: number;
+}
+
+export interface VendorCartableUser {
+    id: number;
+    phonenumber: string | null;
+    email: string | null;
+    is_banned: boolean;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface VendorCartableSupportedBrand {
+    id: number;
+    brand: LookupItem | null;
+    manual_brand_name: string | null;
+    comments: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface VendorCartableAgencyBrand {
+    id: number;
+    brand: LookupItem | null;
+    manual_brand_name: string | null;
+    agency_type: LookupItem | null;
+    start_date: string | null;
+    end_date: string | null;
+    filename: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface VendorCartableStaff {
+    id: number;
+    phone_number: string | null;
+    email: string | null;
+    comments: string | null;
+    position: LookupItem | null;
+    person: PersonProfile | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface VendorCartableActivity {
+    id: number;
+    activity_type: LookupItem | null;
+    general_activity: LookupItem | null;
+    specific_activity: LookupItem | null;
+    comments: string | null;
+    filename: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface VendorCartableItem {
+    id: number;
+    tracking_code: string | null;
+
+    vendor_category: LookupItem | null;
+    vendor_type: LookupItem | null;
+    vendor_title: LookupItem | null;
+    legal_entity_type: LookupItem | null;
+
+    national_id_code: string | null;
+    company_name: string | null;
+    company_english_name: string | null;
+    trade_name: string | null;
+    license_number: string | null;
+    tax_registration_number: string | null;
+    economic_code: string | null;
+    registration_number: string | null;
+    registration_date: string | null;
+    workshop_insurance_number: string | null;
+    vat_number: string | null;
+
+    mobile_number: string | null;
+    phone_number_1: string | null;
+    phone_number_2: string | null;
+    phone_number_3: string | null;
+    fax: string | null;
+    website: string | null;
+    email: string | null;
+    comments: string | null;
+
+    has_iso_certification: boolean;
+    has_iran_standard: boolean;
+    has_guarantee: boolean;
+    has_warranty: boolean;
+    has_specific_standard: boolean;
+    has_history_with_bakhtar: boolean;
+    is_submitted: boolean;
+
+    person: PersonProfile | null;
+    user_id: number;
+    user: VendorCartableUser;
+
+    addresses: unknown[];
+    supported_brands: VendorCartableSupportedBrand[];
+    agency_brands: VendorCartableAgencyBrand[];
+    documents: unknown[];
+    bank_informations: unknown[];
+    staffs: VendorCartableStaff[];
+    activities: VendorCartableActivity[];
+    vendor_activitiy_types: unknown[];
+    approvals: unknown[];
+
+    created_at: string;
+    updated_at: string;
+}
+
+export interface VendorCartableSearchResponse {
+    items: VendorCartableItem[];
+    total: number;
+    page: number;
+    size: number;
+    pages: number;
+}
+
 
 /* ---------------------------------------------------------------
  *  Staff (READ model)

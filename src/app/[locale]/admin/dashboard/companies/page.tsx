@@ -1,9 +1,9 @@
-// app/[locale]/dashboard/initial-info/page.tsx
+import CompaniesPage from "@/components/admin/Companies/CompaniesPage";
 
-export default function InitialInfoPage() {
+export default function Companies() {
     return (
         <div className="text-center text-gray-500">
-            این صفحه در حال توسعه است
+            <CompaniesPage/>
         </div>
     );
 }

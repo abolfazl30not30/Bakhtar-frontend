@@ -3,6 +3,8 @@ import {
     SubmitCheckResponse,
     Vendor,
     VendorPayload,
+    VendorCartableSearchRequest,
+    VendorCartableSearchResponse,
 } from "@/types/types";
 
 /* helper یک خطی برای GET لیستی */
@@ -50,5 +52,29 @@ export async function submitVendor(id: number) {
     const { data } = await apiClient.get<SubmitCheckResponse>(
         `/api/v1/vendors/submit/${id}`
     );
+    return data;
+}
+
+/* ---------- POST /api/v1/vendors/cartable/search ---------- */
+/**
+ * page و size → در query
+ * سایر فیلدها (شامل sort_by و sort_order) → در body
+ */
+export async function searchVendorCartable(
+    req: VendorCartableSearchRequest
+): Promise<VendorCartableSearchResponse> {
+    const { page, size = 50, ...body } = req;
+
+    const { data } = await apiClient.post<VendorCartableSearchResponse>(
+        "/api/v1/vendors/cartable/search",
+        body,
+        {
+            params: {
+                page,
+                size,
+            },
+        }
+    );
+
     return data;
 }
