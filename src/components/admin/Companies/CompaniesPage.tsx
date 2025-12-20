@@ -411,7 +411,7 @@ export default function CompaniesPage() {
       key: "actions",
       render: (_: unknown, record) => (
         <div className={clsx("flex gap-2", isRtl ? "justify-start" : "justify-end")}>
-          <Link href={`/${locale}/admin/dashboard/companies/${record.id}`}>
+          <Link href={`/${locale}/admin/dashboard/companies/${record.id}?from=companies`}>
             <Button size="small" type="link">
               {t("table.actions.viewDetails")}
             </Button>

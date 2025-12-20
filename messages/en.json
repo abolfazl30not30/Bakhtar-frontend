@@ -1,10 +1,9 @@
-
 {
   "dashboard": {
-    "save":       "Save",
-    "complete":   "Complete",
-    "submitDone" : "Final registration completed successfully.",
-    "submitFailed" : "Final registration failed.",
+    "save": "Save",
+    "complete": "Complete",
+    "submitDone": "Final registration completed successfully.",
+    "submitFailed": "Final registration failed.",
     "saveMassage": "Temporary data storage was successful.",
     "logout": "Logout",
     "confirmLogoutTitle": "Confirm logout",
@@ -13,13 +12,13 @@
     "no": "No",
     "steps": {
       "initialInfo": "Initial info",
-      "activity":    "Business activity",
-      "related":     "Related persons",
-      "brands":      "Brands",
-      "agencies":    "Agencies and Certificates",
-      "addresses":   "Addresses",
-      "documents":   "Documents",
-      "banking":     "Banking info"
+      "activity": "Business activity",
+      "related": "Related persons",
+      "brands": "Brands",
+      "agencies": "Agencies and Certificates",
+      "addresses": "Addresses",
+      "documents": "Documents",
+      "banking": "Banking info"
     }
   },
   "api": {
@@ -88,17 +87,14 @@
     "comments": "Comments",
     "yes": "Yes",
     "no": "No",
-
     "button": {
       "back": "Back",
       "next": "Save & continue"
     },
-
     "toast": {
       "saved": "Initial information saved successfully",
       "updated": "Initial information updated successfully"
     },
-
     "error": {
       "required": "This field is required.",
       "invalidNationalId": "Invalid national ID.",
@@ -111,7 +107,7 @@
   },
   "activities": {
     "save": "Save",
-    "cancel":"cancel",
+    "cancel": "cancel",
     "file": "File",
     "selectActivityType": "Activity type",
     "selectGeneralActivity": "General activity",
@@ -132,7 +128,7 @@
     "confirmDeleteContent": "Are you sure you want to delete this row?",
     "fetchError": "Failed to fetch activities",
     "validation": {
-      "vendorTypeRequired" : "Vendor Type is required",
+      "vendorTypeRequired": "Vendor Type is required",
       "fileRequired": "File is required",
       "activityTypeRequired": "Activity type is required",
       "generalActivityRequired": "General activity is required",
@@ -387,8 +383,8 @@
     }
   },
   "conformDeleteModal": {
-    "yes" : "Yes",
-    "no" : "No"
+    "yes": "Yes",
+    "no": "No"
   },
   "personPicker": {
     "mustSelectPerson": "Please select a person first.",
@@ -736,8 +732,65 @@
         "apply": "Apply changes"
       }
     }
-  }
-  ,
+  },
+  "personDetails": {
+    "actions": {
+      "back": "Back"
+    },
+    "header": {
+      "fullName": "Full name",
+      "educationDegree": "Education degree",
+      "nationalId": "National ID",
+      "mobile": "Mobile number"
+    },
+    "table": {
+      "fetchError": "Failed to fetch vendors list.",
+      "empty": "No records to display.",
+      "actions": {
+        "details": "Details"
+      },
+      "columns": {
+        "trackingCode": "Vendor Tracking Code",
+        "position": "Position",
+        "displayName": "Company/Person/Store Name",
+        "legalEntityType": "Supplier Legal Entity Type",
+        "city": "City",
+        "province": "Province",
+        "activity": "Activity Area",
+        "actions": "Actions"
+      },
+      "settings": {
+        "button": "Settings",
+        "title": "Table settings",
+        "columnName": "Column",
+        "status": "Status",
+        "hide": "Hide",
+        "show": "Show",
+        "apply": "Apply"
+      }
+    }
+  },
+  "companyDetails": {
+    "header": {
+      "vendorName": "Vendor name"
+    },
+    "actions": {
+      "back": "Back"
+    },
+    "errors": {
+      "fetch": "Failed to load data"
+    },
+    "sections": {
+      "baseInfo": "Basic information",
+      "activities": "Activities",
+      "relatedPersons": "Related persons",
+      "agencies": "Agencies",
+      "brands": "Brands",
+      "addresses": "Addresses",
+      "documents": "Documents",
+      "banking": "Banking"
+    }
+  },
   "searchProductGroup": {
     "common": {
       "select": "Select"

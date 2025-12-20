@@ -3,7 +3,8 @@
 import React from "react";
 import { Alert, Button, Collapse, Spin } from "antd";
 import clsx from "clsx";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 
 import { useVendor } from "@/hooks/vendors/useVendors";
 import { Link } from "@/i18n/navigation";
@@ -24,6 +25,16 @@ type Props = {
 export default function CompanyDetailsPage({ vendorId }: Props) {
   const locale = useLocale();
   const isRtl = locale === "fa";
+  const t = useTranslations("companyDetails");
+  const searchParams = useSearchParams();
+
+  const from = searchParams.get("from");
+  const fromPersonId = searchParams.get("personId");
+
+  const backHref =
+    from === "persons" && fromPersonId
+      ? `/admin/dashboard/persons/${fromPersonId}`
+      : "/admin/dashboard/companies";
 
   const vendorQuery = useVendor(vendorId);
   const vendor = vendorQuery.data;
@@ -39,14 +50,13 @@ export default function CompanyDetailsPage({ vendorId }: Props) {
       {/* Header like screenshot (simple + clean) */}
       <div className="mb-4 flex items-center justify-between">
         <div className="min-w-0">
-          <div className="text-xs text-gray-500">{isRtl ? "نام وندور" : "Vendor name"}</div>
+          <div className="text-xs text-gray-500">{t("header.vendorName")}</div>
           <div className="text-lg font-semibold truncate">{title}</div>
         </div>
         <div className="flex items-center gap-2">
-          <Link href="/admin/dashboard/companies">
-            <Button size="small">{isRtl ? "بازگشت" : "Back"}</Button>
+          <Link href={backHref}>
+            <Button>{t("actions.back")}</Button>
           </Link>
-          <div className="text-xs text-gray-500">{isRtl ? `شناسه: ${vendorId}` : `ID: ${vendorId}`}</div>
         </div>
       </div>
 
@@ -56,7 +66,7 @@ export default function CompanyDetailsPage({ vendorId }: Props) {
           <Spin />
         </div>
       ) : vendorQuery.isError ? (
-        <Alert type="error" showIcon message={isRtl ? "خطا در دریافت اطلاعات" : "Failed to load data"} />
+        <Alert type="error" showIcon message={t("errors.fetch")} />
       ) : (
         <div className="space-y-3">
           <Collapse
@@ -65,42 +75,42 @@ export default function CompanyDetailsPage({ vendorId }: Props) {
             items={[
               {
                 key: "base",
-                label: isRtl ? "اطلاعات اولیه" : "Basic information",
+                label: t("sections.baseInfo"),
                 children: <BaseInfoSection vendor={vendor!} />,
               },
               {
                 key: "activities",
-                label: isRtl ? "حوزه فعالیت" : "Activities",
+                label: t("sections.activities"),
                 children: <ActivitiesSection vendorId={vendorId} />,
               },
               {
                 key: "related",
-                label: isRtl ? "افراد مرتبط" : "Related persons",
+                label: t("sections.relatedPersons"),
                 children: <RelatedPersonsSection vendorId={vendorId} />,
               },
               {
                 key: "agencies",
-                label: isRtl ? "نمایندگی ها" : "Agencies",
+                label: t("sections.agencies"),
                 children: <AgenciesSection vendorId={vendorId} />,
               },
               {
                 key: "brands",
-                label: isRtl ? "برند ها" : "Brands",
+                label: t("sections.brands"),
                 children: <BrandsSection vendorId={vendorId} />,
               },
               {
                 key: "addresses",
-                label: isRtl ? "آدرس ها" : "Addresses",
+                label: t("sections.addresses"),
                 children: <AddressesSection vendorId={vendorId} />,
               },
               {
                 key: "documents",
-                label: isRtl ? "مستندات" : "Documents",
+                label: t("sections.documents"),
                 children: <DocumentsSection vendorId={vendorId} />,
               },
               {
                 key: "banking",
-                label: isRtl ? "اطلاعات بانکی" : "Banking",
+                label: t("sections.banking"),
                 children: <BankingSection vendorId={vendorId} />,
               },
             ]}

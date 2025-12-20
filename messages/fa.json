@@ -1,10 +1,9 @@
-
 {
   "dashboard": {
-    "save":       "ذخیره",
-    "complete":   "ثبت نهایی",
-    "submitDone" : "ثبت نهایی با موفقیت انجام شد",
-    "submitFailed" : "ثبت نهایی انجام نشد",
+    "save": "ذخیره",
+    "complete": "ثبت نهایی",
+    "submitDone": "ثبت نهایی با موفقیت انجام شد",
+    "submitFailed": "ثبت نهایی انجام نشد",
     "saveMassage": "ذخیره موقت اطلاعات با موفقیت انجام شد",
     "logout": "خروج",
     "confirmLogoutTitle": "تأیید خروج",
@@ -13,13 +12,13 @@
     "no": "خیر",
     "steps": {
       "initialInfo": "اطلاعات اولیه",
-      "activity":    "حوزه فعالیت",
-      "related":     "افراد مرتبط",
-      "brands":      "برندها",
-      "agencies":    "گواهینامه ها و نمایندگی ها",
-      "addresses":   "آدرس ها",
-      "documents":   "مستندات",
-      "banking":     "اطلاعات بانکی"
+      "activity": "حوزه فعالیت",
+      "related": "افراد مرتبط",
+      "brands": "برندها",
+      "agencies": "گواهینامه ها و نمایندگی ها",
+      "addresses": "آدرس ها",
+      "documents": "مستندات",
+      "banking": "اطلاعات بانکی"
     }
   },
   "api": {
@@ -88,17 +87,14 @@
     "comments": "توضیحات",
     "yes": "بله",
     "no": "خیر",
-
     "button": {
       "back": "بازگشت",
       "next": "ثبت و ادامه"
     },
-
     "toast": {
       "saved": "ثبت اطلاعات اولیه با موفقیت انجام شد",
       "updated": "ویرایش اطلاعات اولیه با موفقیت انجام شد"
     },
-
     "error": {
       "required": "پر کردن این فیلد الزامی است.",
       "invalidNationalId": "کد ملی معتبر نیست.",
@@ -111,7 +107,7 @@
   },
   "activities": {
     "save": "ثبت",
-    "cancel":"لغو",
+    "cancel": "لغو",
     "file": "فایل",
     "selectActivityType": "نوع فعالیت",
     "selectGeneralActivity": "فعالیت عمومی",
@@ -132,7 +128,7 @@
     "confirmDeleteTitle": "حذف سطر",
     "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
     "validation": {
-      "vendorTypeRequired" : "انتخاب نوع تامین کننده الزامی است",
+      "vendorTypeRequired": "انتخاب نوع تامین کننده الزامی است",
       "fileRequired": "فایل الزامی است",
       "activityTypeRequired": "نوع فعالیت الزامی است",
       "generalActivityRequired": "فعالیت عمومی الزامی است",
@@ -145,7 +141,6 @@
     },
     "vendorType": "نوع تامین کننده"
   },
-
   "staff": {
     "table": {
       "position": "سمت",
@@ -227,7 +222,6 @@
       "brandOrManual": "حداقل یک برند باید انتخاب شود"
     }
   },
-
   "agencies": {
     "mandatoryNote": "بارگذاری سند الزامی است",
     "yes": "بله",
@@ -386,12 +380,11 @@
       "numbersOnly": "فقط عدد مجاز است",
       "cardInvalid": "شماره کارت نا معتبر است",
       "iban24": "شبا باید ۲۴ رقم باشد"
-
     }
   },
   "conformDeleteModal": {
-    "yes" : "بله حذف شود",
-    "no" : "خير"
+    "yes": "بله حذف شود",
+    "no": "خير"
   },
   "personPicker": {
     "mustSelectPerson": "ابتدا یک شخص را انتخاب کنید.",
@@ -630,7 +623,6 @@
       "vendorType": "نوع وندور",
       "legalEntityType": "شخصیت حقوقی تأمین کننده",
       "position": "سمت"
-
     },
     "table": {
       "columns": {
@@ -740,8 +732,65 @@
         "apply": "اعمال تغییرات"
       }
     }
-  }
-  ,
+  },
+  "personDetails": {
+    "actions": {
+      "back": "بازگشت"
+    },
+    "header": {
+      "fullName": "نام و نام خانوادگی",
+      "educationDegree": "مدرک تحصیلی",
+      "nationalId": "کد ملی",
+      "mobile": "شماره همراه"
+    },
+    "table": {
+      "fetchError": "خطا در دریافت لیست وندورها.",
+      "empty": "هیچ رکوردی برای نمایش وجود ندارد.",
+      "actions": {
+        "details": "جزئیات"
+      },
+      "columns": {
+        "trackingCode": "کد انحصاری وندور",
+        "position": "سمت",
+        "displayName": "نام شرکت/نام و نام خانوادگی/نام فروشگاه",
+        "legalEntityType": "شخصیت حقوقی تامین کننده",
+        "city": "شهر",
+        "province": "استان",
+        "activity": "حوزه فعالیت",
+        "actions": "عملیات"
+      },
+      "settings": {
+        "button": "تنظیمات",
+        "title": "تنظیمات جدول",
+        "columnName": "نام ستون",
+        "status": "وضعیت",
+        "hide": "مخفی",
+        "show": "نمایش",
+        "apply": "اعمال"
+      }
+    }
+  },
+  "companyDetails": {
+    "header": {
+      "vendorName": "نام وندور"
+    },
+    "actions": {
+      "back": "بازگشت"
+    },
+    "errors": {
+      "fetch": "خطا در دریافت اطلاعات"
+    },
+    "sections": {
+      "baseInfo": "اطلاعات اولیه",
+      "activities": "حوزه فعالیت",
+      "relatedPersons": "افراد مرتبط",
+      "agencies": "نمایندگی‌ها",
+      "brands": "برندها",
+      "addresses": "آدرس‌ها",
+      "documents": "مستندات",
+      "banking": "اطلاعات بانکی"
+    }
+  },
   "searchProductGroup": {
     "common": {
       "select": "انتخاب کنید"
