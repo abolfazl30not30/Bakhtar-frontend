@@ -57,7 +57,7 @@
     "noPersonSelected": "هیچ شخصی ثبت نشده است.",
     "pleasePickPerson": "ابتدا اطلاعات شخص را ثبت نمایید",
     "legalEntity": "شخصیت تأمین‌کننده",
-    "title": "",
+    "title": "عنوان",
     "companyName": "نام شرکت",
     "companyType": "نوع شركت",
     "companyNameEn": "نام انگلیسی شرکت",
@@ -739,6 +739,54 @@
         "show": "نمایش",
         "apply": "اعمال تغییرات"
       }
+    }
+  }
+  ,
+  "searchProductGroup": {
+    "common": {
+      "select": "انتخاب کنید"
+    },
+    "actions": {
+      "search": "جستجو"
+    },
+    "filters": {
+      "legalEntityType": "شخصیت حقوقی تامین کننده",
+      "activityType": "نوع فعالیت",
+      "generalActivity": "فعالیت عمومی",
+      "specificActivity": "فعالیت اختصاصی",
+      "agencyType": "نوع نمایندگی",
+      "addressType": "نوع آدرس",
+      "country": "کشور",
+      "province": "استان",
+      "city": "شهر",
+      "mobile": "شماره همراه",
+      "mobilePlaceholder": "مثال: 09123456789",
+      "phone": "شماره تلفن",
+      "phonePlaceholder": "مثال: 02112345678",
+      "brand": "برند",
+      "brandComment": "توضیحات ارائه شده در برند",
+      "brandCommentPlaceholder": "توضیحات مرتبط با برند",
+      "activityComment": "توضیحات ارائه شده در حوزه فعالیت",
+      "activityCommentPlaceholder": "توضیحات ارائه‌شده در مورد حوزه فعالیت",
+      "nameSearch": "نام شرکت/نام فروشگاه/نام و نام خانوادگی/نام تجاری/نام انگلیسی شرکت",
+      "nameSearchPlaceholder": "عبارت را وارد کنید",
+      "otherFieldsSearch": "سایر فیلدها (شناسه ملی-کد اقتصادی-شماره بیمه کارگاه-شماره ثبت)",
+      "otherFieldsSearchPlaceholder": "عبارت را وارد کنید",
+      "hide": "بستن فیلترها",
+      "show": "باز کردن فیلترها"
+    },
+    "results": {
+      "title": "نتایج جستجو",
+      "detailsButton": "جزئیات",
+      "empty": "نتیجه‌ای برای نمایش نیست.",
+      "fetchError": "خطا در دریافت نتایج."
+    },
+    "details": {
+      "selectPrompt": "برای نمایش جزئیات، یک آیتم از لیست را انتخاب کنید.",
+      "mainAddress": "آدرس اصلی",
+      "activities": "حوزه فعالیت",
+      "brands": "برندها",
+      "addresses": "آدرس‌ها"
     }
   }
 }

@@ -737,4 +737,52 @@
       }
     }
   }
+  ,
+  "searchProductGroup": {
+    "common": {
+      "select": "Select"
+    },
+    "actions": {
+      "search": "Search"
+    },
+    "filters": {
+      "legalEntityType": "Vendor legal entity",
+      "activityType": "Activity type",
+      "generalActivity": "General activity",
+      "specificActivity": "Specific activity",
+      "agencyType": "Agency type",
+      "addressType": "Address type",
+      "country": "Country",
+      "province": "Province",
+      "city": "City",
+      "mobile": "Mobile",
+      "mobilePlaceholder": "e.g. 09123456789",
+      "phone": "Phone",
+      "phonePlaceholder": "e.g. 02112345678",
+      "brand": "Brand",
+      "brandComment": "Brand comment",
+      "brandCommentPlaceholder": "Comments related to the brand",
+      "activityComment": "Activity comment",
+      "activityCommentPlaceholder": "Comments about the activity",
+      "nameSearch": "Company/Store/Full name/Trade name/Company English name",
+      "nameSearchPlaceholder": "Enter search text",
+      "otherFieldsSearch": "Other fields (National ID / Economic code / Workshop insurance / Registration no.)",
+      "otherFieldsSearchPlaceholder": "Enter search text",
+      "hide": "Hide filters",
+      "show": "Show filters"
+    },
+    "results": {
+      "title": "Search results",
+      "detailsButton": "Details",
+      "empty": "No results to display.",
+      "fetchError": "Failed to load results."
+    },
+    "details": {
+      "selectPrompt": "Select an item from the list to see details.",
+      "mainAddress": "Primary address",
+      "activities": "Activities",
+      "brands": "Brands",
+      "addresses": "Addresses"
+    }
+  }
 }

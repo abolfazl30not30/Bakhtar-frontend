@@ -4,10 +4,14 @@ import React from "react";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import { useLocale, useTranslations } from "next-intl";
-import type { Vendor } from "@/types/types";
+import type { Vendor, LookupItem, PersonProfile } from "@/types/types";
 
 type Props = {
-  vendor: Vendor;
+  vendor: Omit<Vendor, "person" | "legal_entity_type" | "vendor_title"> & {
+    person?: PersonProfile | null;
+    legal_entity_type?: LookupItem | null;
+    vendor_title?: LookupItem | null;
+  };
 };
 
 const fmtDate = (iso?: string | null) => {
@@ -64,10 +68,10 @@ export default function BaseInfoSection({ vendor }: Props) {
 
   const t = useTranslations("initial");
 
-  // backend ممکن است null بدهد → safe read
-  const v: any = vendor as any;
-  const leId: number | undefined = v?.legal_entity_type?.id;
-  const person = v?.person as any | null | undefined;
+  // backend ممکن است null بدهد → safe read (بدون any)
+  const v = vendor;
+  const leId: number | undefined = v.legal_entity_type?.id;
+  const person = v.person ?? null;
 
   // labels from translations (fallback if some are empty)
   const L = {

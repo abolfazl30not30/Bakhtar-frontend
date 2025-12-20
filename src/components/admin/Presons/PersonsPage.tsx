@@ -95,6 +95,40 @@ const COLUMN_CONFIG: { key: ColumnKey; labelKey: string }[] = [
 
 type ColumnVisibility = Record<ColumnKey, boolean>;
 
+const PERSONS_TABLE_COLUMNS_STORAGE_KEY = "avl.admin.persons.table.columns.v1";
+
+const DEFAULT_COLUMN_VISIBILITY: ColumnVisibility = {
+    trackingCode: true,
+    nationalId: true,
+    fullName: true,
+    position: true,
+    mobile: true,
+    email: false,
+    companyName: true,
+    legalEntityType: true,
+    educationDegree: true,
+    vendorTitle: false,
+    tradeName: false,
+};
+
+function loadPersonsColumnVisibility(): ColumnVisibility {
+    if (typeof window === "undefined") return DEFAULT_COLUMN_VISIBILITY;
+    try {
+        const raw = window.localStorage.getItem(PERSONS_TABLE_COLUMNS_STORAGE_KEY);
+        if (!raw) return DEFAULT_COLUMN_VISIBILITY;
+        const parsed = JSON.parse(raw) as Record<string, unknown>;
+        if (!parsed || typeof parsed !== "object") return DEFAULT_COLUMN_VISIBILITY;
+
+        const next: ColumnVisibility = { ...DEFAULT_COLUMN_VISIBILITY };
+        (Object.keys(DEFAULT_COLUMN_VISIBILITY) as ColumnKey[]).forEach((k) => {
+            if (typeof parsed[k] === "boolean") next[k] = parsed[k] as boolean;
+        });
+        return next;
+    } catch {
+        return DEFAULT_COLUMN_VISIBILITY;
+    }
+}
+
 /* پاک‌سازی فیلترها: حذف فیلدهای undefined/"" تا body خالی نشود */
 function buildFilters(values: FilterFormValues): FilterFormValues {
     const cleaned: Record<string, unknown> = {};
@@ -130,20 +164,20 @@ export default function PersonsPage() {
     const [lastFilters, setLastFilters] = useState<FilterFormValues>({});
 
     const [settingsOpen, setSettingsOpen] = useState(false);
-    const [columnVisibility, setColumnVisibility] =
-        useState<ColumnVisibility>(() => ({
-            trackingCode: true,
-            nationalId: true,
-            fullName: true,
-            position: true,
-            mobile: true,
-            email: false,
-            companyName: true,
-            legalEntityType: true,
-            educationDegree: true,
-            vendorTitle: false,
-            tradeName: false,
-        }));
+    const [columnVisibility, setColumnVisibility] = useState<ColumnVisibility>(() =>
+        loadPersonsColumnVisibility()
+    );
+
+    useEffect(() => {
+        try {
+            window.localStorage.setItem(
+                PERSONS_TABLE_COLUMNS_STORAGE_KEY,
+                JSON.stringify(columnVisibility)
+            );
+        } catch {
+            // ignore storage errors (private mode / quota)
+        }
+    }, [columnVisibility]);
 
     const searchCartable = useSearchPersonCartable();
 
@@ -402,6 +436,15 @@ export default function PersonsPage() {
             label: locale === "fa" ? x.title : x.en_title || x.title,
         }));
 
+    const selectSearchProps = {
+        showSearch: true,
+        optionFilterProp: "label" as const,
+        filterOption: (input: string, option?: { label?: React.ReactNode }) => {
+            const text = String(option?.label ?? "").toLowerCase();
+            return text.includes(input.trim().toLowerCase());
+        },
+    };
+
     /* ---------- render ---------- */
 
     return (
@@ -429,6 +472,7 @@ export default function PersonsPage() {
                             <Form.Item name="position_id" label={t("filters.position")}>
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     loading={positionsQuery.isLoading}
                                     options={mapLookupOptions(positionsQuery.data)}
                                     placeholder={t("common.select")}
@@ -441,6 +485,7 @@ export default function PersonsPage() {
                             >
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     loading={activityTypesQuery.isLoading}
                                     options={mapLookupOptions(activityTypesQuery.data)}
                                     placeholder={t("common.select")}
@@ -453,6 +498,7 @@ export default function PersonsPage() {
                             >
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     disabled={!activityTypeId}
                                     loading={generalActivitiesQuery.isLoading}
                                     options={mapLookupOptions(generalActivitiesQuery.data)}
@@ -469,6 +515,7 @@ export default function PersonsPage() {
                             >
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     disabled={!generalActivityId}
                                     loading={specificActivitiesQuery.isLoading}
                                     options={mapLookupOptions(specificActivitiesQuery.data)}
@@ -488,6 +535,7 @@ export default function PersonsPage() {
                             <Form.Item name="gender_id" label={t("filters.gender")}>
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     loading={gendersQuery.isLoading}
                                     options={mapLookupOptions(gendersQuery.data)}
                                     placeholder={t("common.select")}
@@ -500,6 +548,7 @@ export default function PersonsPage() {
                             >
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     loading={educationDegreesQuery.isLoading}
                                     options={mapLookupOptions(educationDegreesQuery.data)}
                                     placeholder={t("common.select")}
@@ -515,6 +564,7 @@ export default function PersonsPage() {
                             >
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     loading={agencyTypesQuery.isLoading}
                                     options={mapLookupOptions(agencyTypesQuery.data)}
                                     placeholder={t("common.select")}
@@ -524,6 +574,7 @@ export default function PersonsPage() {
                             <Form.Item name="brand_id" label={t("filters.brand")}>
                                 <Select
                                     allowClear
+                                    {...selectSearchProps}
                                     loading={brandsQuery.isLoading}
                                     options={mapLookupOptions(brandsQuery.data)}
                                     placeholder={t("common.select")}

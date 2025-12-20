@@ -767,6 +767,19 @@ export interface VendorCartableSearchResponse {
     pages: number;
 }
 
+// ---------- Vendors by person_id ----------
+
+/** آیتم‌های این endpoint با ساختار کارتابل وندور یکسان است */
+export type VendorByPersonIdItem = VendorCartableItem;
+
+export interface VendorByPersonIdResponse {
+    items: VendorByPersonIdItem[];
+    total: number;
+    page: number;
+    size: number;
+    pages: number;
+}
+
 
 /* ---------------------------------------------------------------
  *  Staff (READ model)

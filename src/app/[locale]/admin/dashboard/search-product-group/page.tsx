@@ -1,9 +1,9 @@
-// app/[locale]/dashboard/initial-info/page.tsx
+import SearchProductGroupPage from "@/components/admin/SearchProductGroup/SearchProductGroupPage";
 
-export default function InitialInfoPage() {
+export default function SearchProductGroup() {
     return (
         <div className="text-center text-gray-500">
-            این صفحه در حال توسعه است
+            <SearchProductGroupPage/>
         </div>
     );
 }

@@ -5,6 +5,7 @@ import {
     VendorPayload,
     VendorCartableSearchRequest,
     VendorCartableSearchResponse,
+    VendorByPersonIdResponse,
 } from "@/types/types";
 
 /* helper یک خطی برای GET لیستی */
@@ -51,6 +52,21 @@ export const getMyVendors = fetchList<Vendor[]>("/api/v1/vendors/me");
 export async function submitVendor(id: number) {
     const { data } = await apiClient.get<SubmitCheckResponse>(
         `/api/v1/vendors/submit/${id}`
+    );
+    return data;
+}
+
+/* ---------- GET /api/v1/vendors/by_person_id/{person_id} ---------- */
+export async function getVendorsByPersonId(
+    personId: number,
+    page = 1,
+    size = 50
+): Promise<VendorByPersonIdResponse> {
+    const { data } = await apiClient.get<VendorByPersonIdResponse>(
+        `/api/v1/vendors/by_person_id/${personId}`,
+        {
+            params: { page, size },
+        }
     );
     return data;
 }

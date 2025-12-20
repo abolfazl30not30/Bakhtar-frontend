@@ -6,7 +6,6 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import clsx from "clsx";
 import {
-    AiOutlineAppstore,
     AiOutlineFileText,
     AiOutlineTeam,
     AiOutlineHome,
@@ -35,18 +34,13 @@ type AdminMenuItem = {
 };
 
 const ADMIN_MENU_ITEMS: AdminMenuItem[] = [
-    {
-        key: "inbox",
-        href: "/admin/dashboard/inbox",
-        icon: <AiOutlineAppstore fontSize="1.2rem" />,
-        labelKey: "sidebar.inbox",
-    },
-    {
-        key: "basic-info",
-        href: "/admin/dashboard/basic-info",
-        icon: <AiOutlineFileText fontSize="1.2rem" />,
-        labelKey: "sidebar.basicInfo",
-    },
+    // {
+    //     key: "inbox",
+    //     href: "/admin/dashboard/inbox",
+    //     icon: <AiOutlineAppstore fontSize="1.2rem" />,
+    //     labelKey: "sidebar.inbox",
+    // },
+
     {
         key: "persons",
         href: "/admin/dashboard/persons",
@@ -64,6 +58,12 @@ const ADMIN_MENU_ITEMS: AdminMenuItem[] = [
         href: "/admin/dashboard/search-product-group",
         icon: <AiOutlineSearch fontSize="1.2rem" />,
         labelKey: "sidebar.searchProductGroup",
+    },
+    {
+        key: "basic-info",
+        href: "/admin/dashboard/basic-info",
+        icon: <AiOutlineFileText fontSize="1.2rem" />,
+        labelKey: "sidebar.basicInfo",
     },
 ];
 

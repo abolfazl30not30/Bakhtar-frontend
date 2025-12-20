@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import dayjs from "dayjs";
+import jalaliday from "jalaliday";
 import {
   Alert,
   Button,
@@ -35,6 +37,7 @@ import {
 } from "@/hooks/lookup/useLookup";
 
 import type {
+  Address,
   SortOrder,
   VendorCartableSearchRequest,
   VendorCartableSearchResponse,
@@ -42,6 +45,8 @@ import type {
 } from "@/types/types";
 
 type VendorCartableItem = VendorCartableSearchResponse["items"][number];
+
+dayjs.extend(jalaliday);
 
 interface FilterFormValues {
   legal_entity_type_id?: number;
@@ -86,6 +91,39 @@ const COLUMN_CONFIG: { key: ColumnKey; labelKey: string }[] = [
 
 type ColumnVisibility = Record<ColumnKey, boolean>;
 
+const COMPANIES_TABLE_COLUMNS_STORAGE_KEY = "avl.admin.companies.table.columns.v1";
+
+const DEFAULT_COLUMN_VISIBILITY: ColumnVisibility = {
+  trackingCode: true,
+  legalEntityType: true,
+  vendorTitle: true,
+  displayName: true,
+  tradeName: true,
+  country: true,
+  province: true,
+  activity: true,
+  registrationDate: false,
+  updatedAt: false,
+};
+
+function loadCompaniesColumnVisibility(): ColumnVisibility {
+  if (typeof window === "undefined") return DEFAULT_COLUMN_VISIBILITY;
+  try {
+    const raw = window.localStorage.getItem(COMPANIES_TABLE_COLUMNS_STORAGE_KEY);
+    if (!raw) return DEFAULT_COLUMN_VISIBILITY;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return DEFAULT_COLUMN_VISIBILITY;
+
+    const next: ColumnVisibility = { ...DEFAULT_COLUMN_VISIBILITY };
+    (Object.keys(DEFAULT_COLUMN_VISIBILITY) as ColumnKey[]).forEach((k) => {
+      if (typeof parsed[k] === "boolean") next[k] = parsed[k] as boolean;
+    });
+    return next;
+  } catch {
+    return DEFAULT_COLUMN_VISIBILITY;
+  }
+}
+
 function buildFilters(values: FilterFormValues): FilterFormValues {
   const cleaned: Record<string, unknown> = {};
   Object.entries(values).forEach(([key, value]) => {
@@ -102,6 +140,15 @@ function pickLookupTitle(
   return locale === "fa" ? item.title || "—" : item.en_title || item.title || "—";
 }
 
+const fmtLocaleDate = (locale: string, iso?: string | null) => {
+  if (!iso) return "—";
+  const d = dayjs(iso);
+  if (!d.isValid()) return iso;
+  const withCalendar = d as unknown as { calendar: (c: "jalali" | "gregory") => dayjs.Dayjs };
+  const localized = locale === "fa" ? withCalendar.calendar("jalali") : withCalendar.calendar("gregory");
+  return localized.format("YYYY/MM/DD");
+};
+
 function getDisplayName(locale: string, record: VendorCartableItem) {
   const person = record.person;
   const fullName = person
@@ -117,10 +164,22 @@ function getDisplayName(locale: string, record: VendorCartableItem) {
   );
 }
 
+function isAddress(x: unknown): x is Address {
+  return (
+    typeof x === "object" &&
+    x !== null &&
+    "address" in x &&
+    "is_primary_address" in x
+  );
+}
+
 function getFirstAddress(record: VendorCartableItem) {
   // پاسخ API ممکن است Address[] باشد یا آرایه‌ای از آبجکت‌های مشابه؛ با احتیاط می‌خوانیم
-  const list = (record.addresses as unknown[]) ?? [];
-  return (Array.isArray(list) && list.length > 0 ? (list[0] as any) : undefined) as any;
+  const list = record.addresses ?? [];
+  const parsed = Array.isArray(list) ? list.filter(isAddress) : [];
+  if (!parsed.length) return undefined;
+  const primary = parsed.find((a) => a.is_primary_address);
+  return primary ?? parsed[0];
 }
 
 function getActivityLabel(locale: string, record: VendorCartableItem) {
@@ -149,18 +208,20 @@ export default function CompaniesPage() {
   const [lastFilters, setLastFilters] = useState<FilterFormValues>({});
 
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibility>(() => ({
-    trackingCode: true,
-    legalEntityType: true,
-    vendorTitle: true,
-    displayName: true,
-    tradeName: true,
-    country: true,
-    province: true,
-    activity: true,
-    registrationDate: false,
-    updatedAt: false,
-  }));
+  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibility>(() =>
+    loadCompaniesColumnVisibility()
+  );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        COMPANIES_TABLE_COLUMNS_STORAGE_KEY,
+        JSON.stringify(columnVisibility)
+      );
+    } catch {
+      // ignore storage errors (private mode / quota)
+    }
+  }, [columnVisibility]);
 
   const searchCartable = useSearchVendorCartable();
 
@@ -182,6 +243,15 @@ export default function CompaniesPage() {
       value: x.id,
       label: locale === "fa" ? x.title : x.en_title || x.title,
     }));
+
+  const selectSearchProps = {
+    showSearch: true,
+    optionFilterProp: "label" as const,
+    filterOption: (input: string, option?: { label?: React.ReactNode }) => {
+      const text = String(option?.label ?? "").toLowerCase();
+      return text.includes(input.trim().toLowerCase());
+    },
+  };
 
   /* ---------- search helper ---------- */
   const doSearch = (
@@ -323,7 +393,7 @@ export default function CompaniesPage() {
         title: t("table.columns.registrationDate"),
         key: "registrationDate",
         dataIndex: "registration_date",
-        render: (v: string | null) => v ?? "—",
+        render: (v: string | null) => fmtLocaleDate(locale, v),
       });
     }
 
@@ -332,7 +402,7 @@ export default function CompaniesPage() {
         title: t("table.columns.updatedAt"),
         key: "updatedAt",
         dataIndex: "updated_at",
-        render: (v: string) => v ?? "—",
+        render: (v: string | null) => fmtLocaleDate(locale, v),
       });
     }
 
@@ -374,6 +444,7 @@ export default function CompaniesPage() {
               >
                 <Select
                   allowClear
+                  {...selectSearchProps}
                   loading={legalEntityTypesQuery.isLoading}
                   options={mapLookupOptions(legalEntityTypesQuery.data)}
                   placeholder={t("common.select")}
@@ -383,6 +454,7 @@ export default function CompaniesPage() {
               <Form.Item name="activity_type_id" label={t("filters.activityType")}>
                 <Select
                   allowClear
+                  {...selectSearchProps}
                   loading={activityTypesQuery.isLoading}
                   options={mapLookupOptions(activityTypesQuery.data)}
                   placeholder={t("common.select")}
@@ -392,6 +464,7 @@ export default function CompaniesPage() {
               <Form.Item name="general_activity_id" label={t("filters.generalActivity")}>
                 <Select
                   allowClear
+                  {...selectSearchProps}
                   disabled={!activityTypeId}
                   loading={generalActivitiesQuery.isLoading}
                   options={mapLookupOptions(generalActivitiesQuery.data)}
@@ -405,6 +478,7 @@ export default function CompaniesPage() {
               >
                 <Select
                   allowClear
+                  {...selectSearchProps}
                   disabled={!generalActivityId}
                   loading={specificActivitiesQuery.isLoading}
                   options={mapLookupOptions(specificActivitiesQuery.data)}
@@ -426,6 +500,7 @@ export default function CompaniesPage() {
               <Form.Item name="agency_type_id" label={t("filters.agencyType")}>
                 <Select
                   allowClear
+                  {...selectSearchProps}
                   loading={agencyTypesQuery.isLoading}
                   options={mapLookupOptions(agencyTypesQuery.data)}
                   placeholder={t("common.select")}
@@ -435,6 +510,7 @@ export default function CompaniesPage() {
               <Form.Item name="brand_id" label={t("filters.brand")}>
                 <Select
                   allowClear
+                  {...selectSearchProps}
                   loading={brandsQuery.isLoading}
                   options={mapLookupOptions(brandsQuery.data)}
                   placeholder={t("common.select")}
