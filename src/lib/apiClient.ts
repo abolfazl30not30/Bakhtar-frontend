@@ -55,7 +55,6 @@ apiClient.interceptors.response.use(
         } else {
             toastError(msg);
         }
-
         return Promise.reject(error);
     }
 );

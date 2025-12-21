@@ -1,10 +1,9 @@
-
 {
   "dashboard": {
-    "save":       "ذخیره",
-    "complete":   "ثبت نهایی",
-    "submitDone" : "ثبت نهایی با موفقیت انجام شد",
-    "submitFailed" : "ثبت نهایی انجام نشد",
+    "save": "ذخیره",
+    "complete": "ثبت نهایی",
+    "submitDone": "ثبت نهایی با موفقیت انجام شد",
+    "submitFailed": "ثبت نهایی انجام نشد",
     "saveMassage": "ذخیره موقت اطلاعات با موفقیت انجام شد",
     "logout": "خروج",
     "confirmLogoutTitle": "تأیید خروج",
@@ -13,13 +12,13 @@
     "no": "خیر",
     "steps": {
       "initialInfo": "اطلاعات اولیه",
-      "activity":    "حوزه فعالیت",
-      "related":     "افراد مرتبط",
-      "brands":      "برندها",
-      "agencies":    "گواهینامه ها و نمایندگی ها",
-      "addresses":   "آدرس ها",
-      "documents":   "مستندات",
-      "banking":     "اطلاعات بانکی"
+      "activity": "حوزه فعالیت",
+      "related": "افراد مرتبط",
+      "brands": "برندها",
+      "agencies": "گواهینامه ها و نمایندگی ها",
+      "addresses": "آدرس ها",
+      "documents": "مستندات",
+      "banking": "اطلاعات بانکی"
     }
   },
   "api": {
@@ -88,17 +87,14 @@
     "comments": "توضیحات",
     "yes": "بله",
     "no": "خیر",
-
     "button": {
       "back": "بازگشت",
       "next": "ثبت و ادامه"
     },
-
     "toast": {
       "saved": "ثبت اطلاعات اولیه با موفقیت انجام شد",
       "updated": "ویرایش اطلاعات اولیه با موفقیت انجام شد"
     },
-
     "error": {
       "required": "پر کردن این فیلد الزامی است.",
       "invalidNationalId": "کد ملی معتبر نیست.",
@@ -111,7 +107,7 @@
   },
   "activities": {
     "save": "ثبت",
-    "cancel":"لغو",
+    "cancel": "لغو",
     "file": "فایل",
     "selectActivityType": "نوع فعالیت",
     "selectGeneralActivity": "فعالیت عمومی",
@@ -132,7 +128,7 @@
     "confirmDeleteTitle": "حذف سطر",
     "confirmDeleteContent": "آیا از حذف این سطر مطمئن هستید؟",
     "validation": {
-      "vendorTypeRequired" : "انتخاب نوع تامین کننده الزامی است",
+      "vendorTypeRequired": "انتخاب نوع تامین کننده الزامی است",
       "fileRequired": "فایل الزامی است",
       "activityTypeRequired": "نوع فعالیت الزامی است",
       "generalActivityRequired": "فعالیت عمومی الزامی است",
@@ -145,7 +141,6 @@
     },
     "vendorType": "نوع تامین کننده"
   },
-
   "staff": {
     "table": {
       "position": "سمت",
@@ -227,7 +222,6 @@
       "brandOrManual": "حداقل یک برند باید انتخاب شود"
     }
   },
-
   "agencies": {
     "mandatoryNote": "بارگذاری سند الزامی است",
     "yes": "بله",
@@ -386,12 +380,11 @@
       "numbersOnly": "فقط عدد مجاز است",
       "cardInvalid": "شماره کارت نا معتبر است",
       "iban24": "شبا باید ۲۴ رقم باشد"
-
     }
   },
   "conformDeleteModal": {
-    "yes" : "بله حذف شود",
-    "no" : "خير"
+    "yes": "بله حذف شود",
+    "no": "خير"
   },
   "personPicker": {
     "mustSelectPerson": "ابتدا یک شخص را انتخاب کنید.",
@@ -459,6 +452,390 @@
     "errors": {
       "unknown": "خطای ناشناخته رخ داد.",
       "code": "کد خطا"
+    }
+  },
+  "admin": {
+    "sidebar": {
+      "inbox": "کارتابل",
+      "basicInfo": "اطلاعات پایه",
+      "persons": "اشخاص",
+      "companies": "اطلاعات شرکت ها",
+      "searchProductGroup": "سرچ گروه کالایی"
+    },
+    "user": {
+      "noRole": "بدون نقش"
+    },
+    "userMenu": {
+      "logout": "خروج"
+    }
+  },
+  "adminBaseInfo": {
+    "sidebar": {
+      "title": "لیست اطلاعات پایه",
+      "unknown": "اطلاعات پایه"
+    },
+    "lookupNames": {
+      "legalEntityTypes": "انواع شخصیت حقوقی",
+      "activityTypes": "انواع فعالیت",
+      "generalActivities": "فعالیت‌های عمومی",
+      "specificActivities": "فعالیت‌های اختصاصی",
+      "countries": "کشورها",
+      "provinces": "استان‌ها",
+      "cities": "شهرها",
+      "vendorCategories": "دسته‌بندی فروشندگان",
+      "vendorTitles": "عناوین فروشنده",
+      "vendorTypes": "انواع فروشنده",
+      "addressTypes": "انواع آدرس",
+      "genders": "جنسیت‌ها",
+      "educationDegrees": "درجات تحصیلی",
+      "staffPositions": "سمت‌های پرسنل",
+      "agencyTypes": "انواع نمایندگی",
+      "documentTypes": "انواع مدارک",
+      "brands": "برندها",
+      "banks": "بانک‌ها"
+    },
+    "actions": {
+      "add": "افزودن",
+      "save": "ذخیره",
+      "create": "ایجاد",
+      "cancel": "انصراف"
+    },
+    "table": {
+      "fetchError": "خطا در دریافت اطلاعات",
+      "empty": "داده‌ای برای نمایش وجود ندارد.",
+      "columns": {
+        "id": "شناسه",
+        "titleFa": "عنوان (فارسی)",
+        "titleEn": "عنوان (انگلیسی)",
+        "actions": "عملیات",
+        "isBrandRequired": "نیاز به انتخاب برند",
+        "activityType": "نوع فعالیت",
+        "generalActivity": "فعالیت عمومی",
+        "code": "کد",
+        "nameFa": "نام (فارسی)",
+        "fullNameFa": "نام کامل (فارسی)",
+        "fullNameEn": "نام کامل (انگلیسی)",
+        "country": "کشور",
+        "province": "استان",
+        "isLegalEntity": "شخصیت حقوقی",
+        "isDomestic": "داخلی است",
+        "isStore": "فروشگاه است"
+      }
+    },
+    "toast": {
+      "createSuccess": "رکورد با موفقیت ایجاد شد.",
+      "editSuccess": "رکورد با موفقیت ویرایش شد."
+    },
+    "delete": {
+      "title": "حذف رکورد",
+      "content": "آیا از حذف این رکورد مطمئن هستید؟",
+      "success": "رکورد با موفقیت حذف شد."
+    },
+    "filters": {
+      "selectActivityType": "لطفاً نوع فعالیت را انتخاب کنید.",
+      "selectGeneralActivity": "لطفاً فعالیت عمومی را انتخاب کنید.",
+      "selectCountry": "لطفاً کشور را انتخاب کنید.",
+      "selectProvince": "لطفاً استان را انتخاب کنید.",
+      "activityTypePlaceholder": "انتخاب نوع فعالیت",
+      "generalActivityPlaceholder": "انتخاب فعالیت عمومی",
+      "countryPlaceholder": "انتخاب کشور",
+      "provincePlaceholder": "انتخاب استان"
+    },
+    "form": {
+      "titleFa": "عنوان (فارسی)",
+      "titleEn": "عنوان (انگلیسی)",
+      "isLegalEntity": "شخصیت حقوقی است",
+      "isDomestic": "داخلی است",
+      "isStore": "فروشگاه است",
+      "isBrandRequired": "انتخاب برند الزامی است",
+      "activityType": "نوع فعالیت",
+      "generalActivity": "فعالیت عمومی",
+      "code": "کد",
+      "nameFa": "نام (فارسی)",
+      "fullNameFa": "نام کامل (فارسی)",
+      "fullNameEn": "نام کامل (انگلیسی)",
+      "country": "کشور",
+      "province": "استان"
+    },
+    "validation": {
+      "titleFaRequired": "وارد کردن عنوان فارسی الزامی است.",
+      "titleEnRequired": "وارد کردن عنوان انگلیسی الزامی است.",
+      "activityTypeRequired": "انتخاب نوع فعالیت الزامی است.",
+      "generalActivityRequired": "انتخاب فعالیت عمومی الزامی است.",
+      "codeRequired": "وارد کردن کد الزامی است.",
+      "nameFaRequired": "وارد کردن نام فارسی الزامی است.",
+      "fullNameFaRequired": "وارد کردن نام کامل فارسی الزامی است.",
+      "fullNameEnRequired": "وارد کردن نام کامل انگلیسی الزامی است.",
+      "countryRequired": "انتخاب کشور الزامی است.",
+      "provinceRequired": "انتخاب استان الزامی است."
+    },
+    "common": {
+      "yes": "بله",
+      "no": "خیر"
+    }
+  },
+  "persons": {
+    "common": {
+      "select": "انتخاب کنید"
+    },
+    "actions": {
+      "search": "جستجو"
+    },
+    "filters": {
+      "name": "نام و نام خانوادگی ",
+      "namePlaceholder": "نام و نام خانوادگی",
+      "legalEntityType": "نوع شخصیت حقوقی",
+      "activityType": "نوع فعالیت",
+      "generalActivity": "فعالیت عمومی",
+      "specificActivity": "فعالیت اختصاصی",
+      "vendorType": "نوع تأمین‌کننده",
+      "position": "سمت",
+      "brand": "برند",
+      "firstName": "نام",
+      "firstNamePlaceholder": "مثلاً \"علی\"",
+      "lastName": "نام خانوادگی",
+      "lastNamePlaceholder": "مثلاً \"رضایی\"",
+      "educationDegree": "مدرک تحصیلی",
+      "gender": "جنسیت",
+      "searchText": "عبارت جستجو",
+      "searchTextPlaceholder": "شماره موبایل، ایمیل، کد ملی و ...",
+      "activityComment": "توضیحات فعالیت",
+      "activityCommentPlaceholder": "توضیحات ارائه‌شده در مورد فعالیت",
+      "brandComment": "توضیحات برند",
+      "brandCommentPlaceholder": "توضیحات مرتبط با برند",
+      "hide": "بستن فیلترها",
+      "show": "باز کردن فیلترها",
+      "agencyType": "نوع نمایندگی"
+    },
+    "sort": {
+      "label": "مرتب‌سازی بر اساس",
+      "createdAt": "تاریخ ایجاد",
+      "updatedAt": "تاریخ به‌روزرسانی",
+      "fullName": "نام و نام خانوادگی",
+      "id": "شناسه",
+      "asc": "صعودی",
+      "desc": "نزولی",
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "gender": "جنسیت",
+      "educationDegree": "مدرک تحصیلی",
+      "vendorCompanyName": "نام شرکت",
+      "vendorType": "نوع وندور",
+      "legalEntityType": "شخصیت حقوقی تأمین کننده",
+      "position": "سمت"
+    },
+    "table": {
+      "columns": {
+        "trackingCode": "کد انحصاری وندور",
+        "nationalId": "کد ملی",
+        "fullName": "نام و نام خانوادگی",
+        "position": "سمت",
+        "mobile": "موبایل",
+        "email": "ایمیل",
+        "companyName": "نام شرکت / نام فروشگاه",
+        "legalEntityType": "شخصیت حقوقی تأمین‌کننده",
+        "vendorType": "نوع تأمین‌کننده",
+        "actions": "عملیات",
+        "educationDegree": "مدرک تحصیلی",
+        "vendorTitle": "عنوان",
+        "tradeName": "نام تجاری"
+      },
+      "actions": {
+        "viewProfile": "مشاهده پروفایل"
+      },
+      "fetchError": "خطا در دریافت اطلاعات اشخاص.",
+      "empty": "هیچ رکوردی برای نمایش وجود ندارد.",
+      "settings": {
+        "button": "تنظیمات",
+        "title": "تنظیمات جدول",
+        "columnName": "نام ستون",
+        "status": "حالت",
+        "hide": "عدم نمایش",
+        "show": "نمایش",
+        "apply": "اعمال تغییرات"
+      }
+    }
+  },
+  "companies": {
+    "common": {
+      "select": "انتخاب کنید"
+    },
+    "actions": {
+      "search": "جستجو"
+    },
+    "filters": {
+      "legalEntityType": "شخصیت حقوقی تامین کننده",
+      "activityType": "نوع فعالیت",
+      "generalActivity": "فعالیت عمومی",
+      "specificActivity": "فعالیت اختصاصی",
+      "mobile": "شماره همراه",
+      "mobilePlaceholder": "مثال: 09123456789",
+      "phone": "شماره تلفن",
+      "phonePlaceholder": "مثال: 02112345678",
+      "agencyType": "نوع نمایندگی",
+      "brand": "برند",
+      "brandComment": "توضیحات ارائه شده در برند",
+      "brandCommentPlaceholder": "توضیحات مرتبط با برند",
+      "activityComment": "توضیحات ارائه شده در حوزه فعالیت",
+      "activityCommentPlaceholder": "توضیحات ارائه‌شده در مورد حوزه فعالیت",
+      "nameSearch": "نام شرکت/نام فروشگاه/نام و نام خانوادگی/نام تجاری/نام انگلیسی شرکت",
+      "nameSearchPlaceholder": "عبارت را وارد کنید",
+      "address": "آدرس",
+      "addressPlaceholder": "آدرس را وارد کنید",
+      "otherFieldsSearch": "سایر فیلدها (شناسه ملی-کد اقتصادی-شماره بیمه کارگاه-شماره ثبت)",
+      "otherFieldsSearchPlaceholder": "عبارت را وارد کنید",
+      "hide": "بستن فیلترها",
+      "show": "باز کردن فیلترها"
+    },
+    "sort": {
+      "label": "مرتب‌سازی بر اساس",
+      "createdAt": "تاریخ ایجاد",
+      "updatedAt": "تاریخ به‌روزرسانی",
+      "trackingCode": "کد انحصاری وندور",
+      "companyName": "نام شرکت/فروشگاه",
+      "companyEnglishName": "نام انگلیسی شرکت",
+      "tradeName": "نام تجاری",
+      "legalEntityType": "شخصیت حقوقی تامین کننده",
+      "vendorTitle": "عنوان",
+      "vendorType": "نوع تامین کننده",
+      "vendorCategory": "دسته‌بندی تامین‌کننده",
+      "personFullName": "نام و نام خانوادگی",
+      "asc": "صعودی",
+      "desc": "نزولی"
+    },
+    "table": {
+      "columns": {
+        "trackingCode": "کد انحصاری وندور",
+        "legalEntityType": "شخصیت حقوقی تامین کننده",
+        "vendorTitle": "عنوان",
+        "displayName": "نام شرکت/نام و نام خانوادگی/نام فروشگاه",
+        "tradeName": "نام تجاری",
+        "country": "کشور",
+        "province": "استان",
+        "activity": "حوزه فعالیت",
+        "registrationDate": "تاریخ ثبت",
+        "updatedAt": "تاریخ آخرین ویرایش",
+        "actions": "عملیات"
+      },
+      "actions": {
+        "viewDetails": "جزئیات..."
+      },
+      "fetchError": "خطا در دریافت اطلاعات شرکت‌ها.",
+      "empty": "هیچ رکوردی برای نمایش وجود ندارد.",
+      "settings": {
+        "button": "تنظیمات",
+        "title": "تنظیمات جدول",
+        "columnName": "نام ستون",
+        "status": "حالت",
+        "hide": "عدم نمایش",
+        "show": "نمایش",
+        "apply": "اعمال تغییرات"
+      }
+    }
+  },
+  "personDetails": {
+    "actions": {
+      "back": "بازگشت"
+    },
+    "header": {
+      "fullName": "نام و نام خانوادگی",
+      "educationDegree": "مدرک تحصیلی",
+      "nationalId": "کد ملی",
+      "mobile": "شماره همراه"
+    },
+    "table": {
+      "fetchError": "خطا در دریافت لیست وندورها.",
+      "empty": "هیچ رکوردی برای نمایش وجود ندارد.",
+      "actions": {
+        "details": "جزئیات"
+      },
+      "columns": {
+        "trackingCode": "کد انحصاری وندور",
+        "position": "سمت",
+        "displayName": "نام شرکت/نام و نام خانوادگی/نام فروشگاه",
+        "legalEntityType": "شخصیت حقوقی تامین کننده",
+        "city": "شهر",
+        "province": "استان",
+        "activity": "حوزه فعالیت",
+        "actions": "عملیات"
+      },
+      "settings": {
+        "button": "تنظیمات",
+        "title": "تنظیمات جدول",
+        "columnName": "نام ستون",
+        "status": "وضعیت",
+        "hide": "مخفی",
+        "show": "نمایش",
+        "apply": "اعمال"
+      }
+    }
+  },
+  "companyDetails": {
+    "header": {
+      "vendorName": "نام وندور"
+    },
+    "actions": {
+      "back": "بازگشت"
+    },
+    "errors": {
+      "fetch": "خطا در دریافت اطلاعات"
+    },
+    "sections": {
+      "baseInfo": "اطلاعات اولیه",
+      "activities": "حوزه فعالیت",
+      "relatedPersons": "افراد مرتبط",
+      "agencies": "نمایندگی‌ها",
+      "brands": "برندها",
+      "addresses": "آدرس‌ها",
+      "documents": "مستندات",
+      "banking": "اطلاعات بانکی"
+    }
+  },
+  "searchProductGroup": {
+    "common": {
+      "select": "انتخاب کنید"
+    },
+    "actions": {
+      "search": "جستجو"
+    },
+    "filters": {
+      "legalEntityType": "شخصیت حقوقی تامین کننده",
+      "activityType": "نوع فعالیت",
+      "generalActivity": "فعالیت عمومی",
+      "specificActivity": "فعالیت اختصاصی",
+      "agencyType": "نوع نمایندگی",
+      "addressType": "نوع آدرس",
+      "country": "کشور",
+      "province": "استان",
+      "city": "شهر",
+      "mobile": "شماره همراه",
+      "mobilePlaceholder": "مثال: 09123456789",
+      "phone": "شماره تلفن",
+      "phonePlaceholder": "مثال: 02112345678",
+      "brand": "برند",
+      "brandComment": "توضیحات ارائه شده در برند",
+      "brandCommentPlaceholder": "توضیحات مرتبط با برند",
+      "activityComment": "توضیحات ارائه شده در حوزه فعالیت",
+      "activityCommentPlaceholder": "توضیحات ارائه‌شده در مورد حوزه فعالیت",
+      "nameSearch": "نام شرکت/نام فروشگاه/نام و نام خانوادگی/نام تجاری/نام انگلیسی شرکت",
+      "nameSearchPlaceholder": "عبارت را وارد کنید",
+      "otherFieldsSearch": "سایر فیلدها (شناسه ملی-کد اقتصادی-شماره بیمه کارگاه-شماره ثبت)",
+      "otherFieldsSearchPlaceholder": "عبارت را وارد کنید",
+      "hide": "بستن فیلترها",
+      "show": "باز کردن فیلترها"
+    },
+    "results": {
+      "title": "نتایج جستجو",
+      "detailsButton": "جزئیات",
+      "empty": "نتیجه‌ای برای نمایش نیست.",
+      "fetchError": "خطا در دریافت نتایج."
+    },
+    "details": {
+      "selectPrompt": "برای نمایش جزئیات، یک آیتم از لیست را انتخاب کنید.",
+      "mainAddress": "آدرس اصلی",
+      "activities": "حوزه فعالیت",
+      "brands": "برندها",
+      "addresses": "آدرس‌ها"
     }
   }
 }
